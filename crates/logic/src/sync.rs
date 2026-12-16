@@ -90,6 +90,43 @@ impl plenty_sync::settings_copy::SettingsFile for Copy {
     }
 }
 
+/// A record's id once the phone has joined, for one made before (`crate::rekey`): News keeps everything by person, so
+/// `<this phone's own id>.…` (`before`, `crate::act::me` before joining) becomes the person's, and a folder made here
+/// (`<person>.folder.<n>`) takes the phone's prefix before its number, as one made after joining does.
+pub fn joined_id(id: &str, before: &str, person: &str, prefix: &str) -> Option<String> {
+    if before.is_empty() || person.is_empty() || before == person {
+        return None;
+    }
+    let rest = id.strip_prefix(before)?.strip_prefix('.')?;
+    let rest = match rest.strip_prefix("folder.") {
+        Some(n) if crate::rekey::device_part(n).is_none() => format!("folder.{prefix}{n}"),
+        _ => rest.to_string(),
+    };
+    Some(format!("{person}.{rest}"))
+}
+
+/// Records made before joining take the person's ids (`crate::rekey`).
+pub fn own_ids(k: &Kept, prefix: &str) -> Result<crate::rekey::Moves, String> {
+    let (before, person) = (k.state.me.clone(), k.state.person.clone());
+    crate::rekey::on_join(&k.store, news::COLLECTION, prefix, |id, _| {
+        joined_id(id, &before, &person, prefix)
+    })
+}
+
+/// Before the first push to a server: what's there comes down first (the person's records from their other phones),
+/// then the records made before joining take the person's ids. Nothing is sent until that's done.
+fn ready(client: &Client, k: &Kept) -> Result<(), String> {
+    let prefix = client.prefix().unwrap_or_default();
+    if !crate::rekey::due(&k.store, news::COLLECTION, &prefix) {
+        return Ok(());
+    }
+    let mut report = plenty_sync::Report::default();
+    Engine::new(client, &Source { k })
+        .pull(&mut report)
+        .map_err(|e| e.message)?;
+    own_ids(k, &prefix).map(|_| ())
+}
+
 /// One round with the server: what was sent and fetched, or the problem in plain words.
 pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize, usize), String> {
     let _ = client.hello();
@@ -99,6 +136,10 @@ pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize,
             k.state.person = id;
             let _ = k.save();
         }
+    }
+    if let Err(e) = ready(client, k) {
+        crate::keep::SyncInfo::change(&dir, |i| i.problem = e.clone());
+        return Err(e);
     }
     let report = match Engine::new(client, &Source { k }).sync() {
         Ok(r) => r,
@@ -134,6 +175,49 @@ pub fn round(client: &Client, k: &mut Kept, phone: &dyn Phone) -> Result<(usize,
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn records_made_before_joining_sync_under_the_persons_ids() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut k = Kept::open(dir.path()).unwrap();
+        k.state.me = "p1a2b3c".into();
+        k.state.person = "per_aaaaaaaa".into();
+        k.put("p1a2b3c.folder.1", json!({"name": "Tech"}), 1)
+            .unwrap();
+        k.put(
+            "p1a2b3c.feed.k1",
+            json!({"url": "https://example.org/feed", "name": "Example", "folder": "p1a2b3c.folder.1"}),
+            1,
+        )
+        .unwrap();
+        let p = "dev_abcdefgh.";
+        own_ids(&k, p).unwrap();
+        let mut sent: Vec<String> = k
+            .store
+            .pending(news::COLLECTION)
+            .unwrap()
+            .into_iter()
+            .map(|x| x.change.id)
+            .collect();
+        sent.sort();
+        let folder = format!("per_aaaaaaaa.folder.{p}1");
+        assert_eq!(
+            sent,
+            vec!["per_aaaaaaaa.feed.k1".to_string(), folder.clone()]
+        );
+        // the feed is still in its folder
+        let feed = k
+            .store
+            .get(news::COLLECTION, "per_aaaaaaaa.feed.k1")
+            .unwrap()
+            .unwrap();
+        assert_eq!(feed.data["folder"], json!(folder));
+        assert_eq!(
+            joined_id("per_bbbbbbbb.feed.k2", "p1a2b3c", "per_aaaaaaaa", p),
+            None
+        );
+    }
 
     #[test]
     fn every_kind_has_its_switch() {

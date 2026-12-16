@@ -8,6 +8,7 @@
 //! - [`fetch`]: checking feeds politely, finding feeds on a website, the full story; [`pictures`]: pictures in
 //!   stories and their cache.
 //! - [`sync`]: Plenty Connect's round and the settings copy; [`devices`]: Sync with another device.
+//! - [`rekey`]: records made before joining Plenty Connect take the person's ids when the phone joins.
 //! - [`data`]: Your data, Backups, OPML in and out.
 //! - [`pages`]: News' own Settings pages; [`widgets`]: the Today and unread widgets and the notifications.
 //! - [`words`]: every word a person sees.
@@ -32,6 +33,7 @@ pub mod keep;
 pub mod pages;
 pub mod phone;
 pub mod pictures;
+pub mod rekey;
 pub mod sync;
 pub mod widgets;
 pub mod words;
