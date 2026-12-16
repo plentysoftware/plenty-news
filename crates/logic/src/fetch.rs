@@ -134,7 +134,14 @@ pub fn check(
     let unlocked_on = k.settings.on("online_unlocked");
     let mut done = Checked::default();
     let mut fresh: Vec<(String, Vec<Cached>)> = Vec::new();
-    for row in &all.feeds {
+    // The longest-waiting feed first (never checked first of all): two feeds on one website take turns under the
+    // 15 minutes, instead of the first always winning and the second never being read (the Pixel check, 17 Dec)
+    let mut order: Vec<&_> = all.feeds.iter().collect();
+    {
+        let cache = k.cache();
+        order.sort_by_key(|r| cache.checks.get(&r.key).map(|s| s.checked).unwrap_or(0));
+    }
+    for row in order {
         if only.is_some_and(|o| o != row.key) {
             continue;
         }
@@ -517,6 +524,9 @@ pub enum Found {
 pub fn find(net: &dyn Net, address: &str, typed: bool, unlocked_on: bool) -> Found {
     let url = check::from_feed_scheme(address.trim());
     let h = [("User-Agent", USER_AGENT)];
+    if matches!(check::may_fetch(&url, typed, unlocked_on), Allowed::PausedUnlocked) {
+        return Found::Nothing(crate::w("nw_find_paused"));
+    }
     let Some((r, at)) = get(net, &url, MAX_FEED_BYTES as u64, typed, unlocked_on, &h) else {
         return Found::Nothing(crate::w("nw_find_no_answer"));
     };

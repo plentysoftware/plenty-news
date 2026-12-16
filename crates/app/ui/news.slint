@@ -44,7 +44,10 @@ component StoryRowView inherits Rectangle {
     VerticalLayout {
     // the top story's picture (Cards with pictures), once it has come
     if root.item.big && root.item.has-picture: Rectangle {
-        height: min(self.width * 9 / 16, 240px);
+        // a layout reads min and preferred sizes (not `height`), so the row grows to hold the picture
+        min-height: min(root.width * 9 / 16, 240px);
+        preferred-height: min(root.width * 9 / 16, 240px);
+        max-height: min(root.width * 9 / 16, 240px);
         clip: true;
         border-radius: 12px * PlentyTheme.corner;
         Image {
@@ -910,7 +913,7 @@ export component NewsWindow inherits PlentyWindow {
         themes: root.rd-themes;
         font-label: root.rd-font-label;
         fonts: root.rd-fonts;
-        main-label: "";
+        main-label: root.w-close;
         close-label: root.w-close;
         size <=> root.rd-size;
         spacing <=> root.rd-spacing;
