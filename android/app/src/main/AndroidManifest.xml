@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- the feed websites you add (and their pictures and full-story pages, when on), and your own Plenty Connect server -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sync with another device on the same Wi-Fi -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- new stories from chosen feeds, watch words, and Reading aloud (asked for when first needed) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- reading aloud with the screen off: plenty-shell's foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- checking feeds in the background (WorkManager) after a restart -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- only for Scan a QR code with a feed link and Plenty Core's QR code join (asked for when first used) -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="news">
+        <!-- the Rust library plenty-shell loads when the app isn't open (checks, sync, widgets, notifications) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_news" />
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_news" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- the share sheet's "News": save a page to read later, or follow its website (handover 5.14) -->
+            <intent-filter android:label="@string/nw_share">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- feed: and rss: links -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="feed" />
+                <data android:scheme="rss" />
+            </intent-filter>
+            <!-- OPML files to bring feeds in -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/x-opml" />
+                <data android:mimeType="text/x-opml+xml" />
+                <data android:mimeType="application/xml" />
+                <data android:mimeType="text/xml" />
+            </intent-filter>
+        </activity>
+        <!-- the Today widget and the small unread widget: plenty-shell's PlentyWidget with list rows -->
+        <receiver android:name="org.plentysoftware.news.TodayWidget" android:exported="true" android:label="@string/nw_widget_today">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/nw_widget_today_info" />
+        </receiver>
+        <receiver android:name="org.plentysoftware.news.UnreadWidget" android:exported="true" android:label="@string/nw_widget_unread">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/nw_widget_unread_info" />
+        </receiver>
+        <service android:name="org.plentysoftware.shell.PlentyWidgetRows" android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity android:name="org.plentysoftware.shell.PlentyWidgetTap" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>

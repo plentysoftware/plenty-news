@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty News</string>
+    <string name="app_home_name">News</string>
+    <string name="nw_share">News</string>
+    <string name="nw_widget_today">Today</string>
+    <string name="nw_widget_unread">Unread stories</string>
+    <string name="nw_widget_today_description">Today\'s stories, newest first</string>
+    <string name="nw_widget_unread_description">How many stories you haven\'t read</string>
+    <color name="nw_icon_background">#FF2F4A5E</color>
+</resources>
