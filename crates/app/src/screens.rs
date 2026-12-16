@@ -1484,12 +1484,7 @@ pub fn show_page(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) 
             if unlocked {
                 items.push(item(3, "", &w("nw_unlocked_title"), &w("nw_unlocked_text")));
             }
-            items.push(item(
-                1,
-                "",
-                &f.title,
-                &posts_a_day(f.per_day()),
-            ));
+            items.push(item(1, "", &f.title, &posts_a_day(f.per_day())));
             items.push(item(0, "", &w("nw_latest"), ""));
             let zone = tz(phone);
             for i in f.items.iter().take(3) {
