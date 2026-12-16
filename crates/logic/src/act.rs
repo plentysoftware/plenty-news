@@ -539,7 +539,7 @@ mod tests {
             false
         )
         .is_err());
-        let gone = unsubscribe(&k, &p, &[key.clone()]);
+        let gone = unsubscribe(&k, &p, std::slice::from_ref(&key));
         assert!(k.all().feeds.is_empty());
         assert_eq!(k.bin().len(), 1);
         put_back(&k, &p, &gone);
@@ -564,9 +564,9 @@ mod tests {
         )
         .unwrap();
         assert_eq!(k.all().in_folder(Some(&f)).len(), 1);
-        let gone = delete_folders(&k, &p, &[f.clone()]);
+        let gone = delete_folders(&k, &p, std::slice::from_ref(&f));
         assert!(k.all().feeds.is_empty() && k.all().folders.is_empty());
-        put_back(&k, &p, &[f.clone()]);
+        put_back(&k, &p, std::slice::from_ref(&f));
         assert_eq!(
             k.all().feed(&key).and_then(|r| r.feed.folder.clone()),
             Some(f)
