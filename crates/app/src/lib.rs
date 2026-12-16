@@ -255,6 +255,8 @@ pub struct Ui {
     undo: Option<Undo>,
     /// The screens opened over the tabs, newest last.
     places: Vec<Place>,
+    /// The places over the tabs were opened from Settings: closing the last one goes back there.
+    over_settings: bool,
     /// Stories (or feeds and folders) selected.
     selected: Vec<String>,
     /// The open menu.
@@ -491,7 +493,11 @@ pub(crate) fn refresh(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
 /// Opens a place over the tabs.
 pub(crate) fn open(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, place: Place) {
     if st.places.last() != Some(&place) {
-        st.places.push(place.clone());
+        if st.places.is_empty() {
+            // the first one opened over Settings brings Settings back when it closes
+            st.over_settings = win.get_screen() == 1;
+        }
+        st.places.push(place);
     }
     show_place(win, st, phone);
 }
@@ -502,6 +508,11 @@ pub(crate) fn show_place(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     st.selected.clear();
     phone.keep_screen_on(false);
     match st.places.last().cloned() {
+        None if st.over_settings => {
+            st.over_settings = false;
+            win.set_screen(1);
+            settings::show_settings(win, st, phone);
+        }
         None => {
             win.set_screen(0);
             refresh(win, st, phone);
@@ -644,6 +655,7 @@ pub fn run(win: &NewsWindow, phone: Rc<dyn AppPhone>) {
         shared,
         undo: None,
         places: Vec::new(),
+        over_settings: false,
         selected: Vec::new(),
         menu: Menu::default(),
         asking: String::new(),
@@ -764,6 +776,7 @@ fn wire(win: &NewsWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_tab_chosen, |win, st, phone, i: i32| {
         win.set_tab(i);
         st.places.clear();
+        st.over_settings = false;
         st.search.clear();
         win.set_search_text(SharedString::new());
         win.set_chip(0);
