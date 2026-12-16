@@ -286,7 +286,7 @@ fn settings_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             "",
         ),
         "nw_see_hidden" => {
-            win.set_screen(0);
+            // opened over Settings, so its back comes back here
             crate::open(win, st, phone, crate::Place::Page("hidden".into()));
         }
         "nw_chips" => {
