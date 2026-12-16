@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+<title>A Made-up Podcast</title>
+<link>https://pod.example/</link>
+<itunes:image href="https://pod.example/art.jpg"/>
+<item>
+<title>Episode 142: Feeds</title>
+<guid isPermaLink="false">pod-142</guid>
+<pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://pod.example/ep142.mp3" length="56000000" type="audio/mpeg"/>
+<itunes:duration>58:00</itunes:duration>
+<itunes:episode>142</itunes:episode>
+<description>&lt;p&gt;Episode notes.&lt;/p&gt;</description>
+</item>
+<item>
+<title>Episode 141</title>
+<guid isPermaLink="false">pod-141</guid>
+<enclosure url="https://pod.example/ep141.mp3" length="1" type="audio/mpeg"/>
+</item>
+</channel>
+</rss>

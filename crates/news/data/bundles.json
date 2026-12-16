@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-14",
+  "bundles": [
+    {"key": "australian-news", "name": "Australian news", "icon": "newspaper", "colour": "Green", "feeds": [
+      {"name": "ABC News · Just In", "url": "https://www.abc.net.au/news/feed/51120/rss.xml"},
+      {"name": "ABC News · Top Stories", "url": "https://www.abc.net.au/news/feed/45910/rss.xml"},
+      {"name": "SBS News · Latest", "url": "https://www.sbs.com.au/news/topic/latest/feed"},
+      {"name": "Guardian Australia", "url": "https://www.theguardian.com/australia-news/rss"},
+      {"name": "The Conversation · Australia", "url": "https://theconversation.com/au/articles.atom"}
+    ]},
+    {"key": "weather", "name": "Weather and warnings", "icon": "storm", "colour": "Sky", "feeds": [
+      {"name": "BoM · Weather warnings for Queensland", "url": "http://www.bom.gov.au/fwo/IDZ00056.warnings_qld.xml"}
+    ]},
+    {"key": "open-source", "name": "Open source", "icon": "globe", "colour": "Brick", "feeds": [
+      {"name": "LWN.net", "url": "https://lwn.net/headlines/rss"},
+      {"name": "It's FOSS", "url": "https://itsfoss.com/rss/"},
+      {"name": "F-Droid", "url": "https://f-droid.org/feed.xml"}
+    ]},
+    {"key": "self-hosting", "name": "Self-hosting", "icon": "server", "colour": "Purple", "feeds": [
+      {"name": "selfh.st", "url": "https://selfh.st/rss/"},
+      {"name": "Noted", "url": "https://noted.lol/rss/"},
+      {"name": "Home Assistant", "url": "https://www.home-assistant.io/atom.xml"},
+      {"name": "Jellyfin", "url": "https://jellyfin.org/posts/rss.xml"}
+    ]},
+    {"key": "staying-safe", "name": "Staying safe online", "icon": "shield", "colour": "Teal", "feeds": [
+      {"name": "ACSC · Alerts", "url": "https://www.cyber.gov.au/rss/alerts"},
+      {"name": "ACSC · Advisories", "url": "https://www.cyber.gov.au/rss/advisories"}
+    ]}
+  ]
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <generator uri="https://jekyllrb.com/">Jekyll</generator>
+  <link href="https://f-droid.org/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://f-droid.org/" rel="alternate" type="text/html"/>
+  <updated>2026-12-10T12:00:00+00:00</updated>
+  <id>https://f-droid.org/feed.xml</id>
+  <title type="html">F-Droid</title>
+  <subtitle>Made-up posts in the shape of F-Droid's feed</subtitle>
+  <entry>
+    <title type="html">This Week in F-Droid 300</title>
+    <link href="/2026/12/10/twif.html" rel="alternate" type="text/html" title="TWIF"/>
+    <published>2026-12-10T12:00:00+00:00</published>
+    <updated>2026-12-10T12:00:00+00:00</updated>
+    <id>https://f-droid.org/2026/12/10/twif.html</id>
+    <content type="html" xml:base="https://f-droid.org/2026/12/10/twif.html">&lt;p&gt;This week in F-Droid: new apps.&lt;/p&gt;</content>
+    <author><name>F-Droid team</name></author>
+    <summary type="html">New apps.</summary>
+  </entry>
+  <entry>
+    <title>Short one</title>
+    <link href="https://f-droid.org/2026/12/01/short.html"/>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <id>https://f-droid.org/2026/12/01/short.html</id>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Short &amp; sweet</p></div></content>
+  </entry>
+</feed>

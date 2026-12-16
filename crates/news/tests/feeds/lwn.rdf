@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel rdf:about="https://lwn.net">
+    <title>LWN.net</title>
+    <link>https://lwn.net</link>
+    <description>Made-up headlines in the shape of LWN.net's feed</description>
+    <items><rdf:Seq><rdf:li resource="https://lwn.net/Articles/1001/"/></rdf:Seq></items>
+  </channel>
+  <item rdf:about="https://lwn.net/Articles/1001/">
+    <title>[$] A look at a kernel change</title>
+    <link>https://lwn.net/Articles/1001/</link>
+    <description>&lt;p&gt;Subscribers can read this now.&lt;/p&gt;</description>
+    <dc:date>2026-12-14T00:05:00+00:00</dc:date>
+    <dc:creator>corbet</dc:creator>
+  </item>
+  <item rdf:about="https://lwn.net/Articles/1002/">
+    <title>Security updates for Monday</title>
+    <link>https://lwn.net/Articles/1002/</link>
+    <description>Security updates have been issued.</description>
+    <dc:date>2026-12-14T15:00:00+00:00</dc:date>
+  </item>
+</rdf:RDF>

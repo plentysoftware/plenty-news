@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="1.0">
+<head><title>Made-up subscriptions in the shape of an Inoreader export</title></head>
+<body>
+<outline text="Jellyfin" title="Jellyfin" type="rss" xmlUrl="https://jellyfin.org/posts/rss.xml" htmlUrl="https://jellyfin.org"/>
+<outline title="Tech" text="Tech">
+  <outline title="Linux" text="Linux">
+    <outline text="LWN.net" title="LWN.net" type="rss" xmlUrl="https://lwn.net/headlines/rss" htmlUrl="https://lwn.net"/>
+  </outline>
+  <outline text="F-Droid" title="" type="rss" xmlUrl="https://f-droid.org/feed.xml"/>
+</outline>
+</body>
+</opml>

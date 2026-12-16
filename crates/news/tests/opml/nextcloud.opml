@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Subscriptions</title>
+  </head>
+  <body>
+    <outline title="Self-hosting" text="Self-hosting">
+      <outline title="selfh.st" text="selfh.st" type="rss" xmlUrl="https://selfh.st/rss/" htmlUrl="https://selfh.st/"/>
+      <outline title="Home Assistant" text="Home Assistant" type="rss" xmlUrl="https://www.home-assistant.io/atom.xml" htmlUrl="https://www.home-assistant.io/"/>
+    </outline>
+    <outline title="Empty folder" text="Empty folder"/>
+  </body>
+</opml>
