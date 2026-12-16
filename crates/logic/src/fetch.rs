@@ -502,7 +502,7 @@ pub fn slot_before(now: i64, zone: &jiff::tz::TimeZone, time: &str) -> i64 {
 /// rounded up, at least a minute.
 pub fn secs_until(now: i64, zone: &jiff::tz::TimeZone, time: &str) -> i64 {
     let ms = next_time(now, zone, time) - now;
-    ((ms + 999) / 1000).max(60)
+    (ms / 1000 + i64::from(ms % 1000 > 0)).max(60)
 }
 
 /// The background job's name for the day's notification at `at` (ms): `digest.0` and `digest.1` take turns by the
@@ -851,7 +851,7 @@ mod tests {
 
     #[test]
     fn the_days_notification_plans_tomorrows_without_cancelling_itself() {
-        let (_d, k, p) = Fake::kept();
+        let (_d, mut k, p) = Fake::kept();
         k.settings.set("notify_when", serde_json::json!("daily"));
         k.settings.set("notify_time", serde_json::json!("09:00"));
         let zone = crate::phone::tz(&p);
