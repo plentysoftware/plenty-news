@@ -1,0 +1,10 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Example Blog",
+  "home_page_url": "https://example.org/",
+  "feed_url": "https://example.org/feed.json",
+  "items": [
+    {"id": "2", "url": "/posts/2", "title": "Second post", "content_html": "<p>Hello <b>there</b></p>", "date_published": "2026-12-14T09:00:00+10:00", "authors": [{"name": "Ann"}], "image": "https://example.org/2.jpg"},
+    {"id": 1, "url": "https://example.org/posts/1", "title": "First post", "content_text": "Plain one.\n\nPlain two.", "date_published": "2026-12-01T09:00:00+10:00", "author": {"name": "Ben"}}
+  ]
+}

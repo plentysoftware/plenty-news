@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title><![CDATA[Just In]]></title>
+    <link>https://www.abc.net.au/news/justin</link>
+    <description><![CDATA[Made-up stories in the shape of ABC News' Just In feed]]></description>
+    <atom:link href="https://www.abc.net.au/news/feed/51120/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title><![CDATA[Cyclone warning for the Queensland coast as system deepens]]></title>
+      <link>https://www.abc.net.au/news/2026-12-14/cyclone-warning/105712345?utm_source=abc_news_web&amp;utm_medium=content_shared</link>
+      <description><![CDATA[<p>A tropical low is expected to become a cyclone by tonight.</p>]]></description>
+      <pubDate>Mon, 14 Dec 2026 09:40:00 +1000</pubDate>
+      <guid isPermaLink="false">https://www.abc.net.au/news/105712345</guid>
+      <dc:creator>Sam Writer</dc:creator>
+      <media:group>
+        <media:content url="https://live-production.wcms.abc-cdn.net.au/pic-1.jpg" medium="image" type="image/jpeg" width="1024" height="576"/>
+      </media:group>
+      <media:thumbnail url="https://live-production.wcms.abc-cdn.net.au/pic-1.jpg" width="1024" height="576"/>
+    </item>
+    <item>
+      <title>Second story</title>
+      <link>https://www.abc.net.au/news/2026-12-14/second/105712346</link>
+      <description>Text only.</description>
+      <pubDate>Mon, 14 Dec 2026 08:10:00 +1000</pubDate>
+      <guid isPermaLink="false">https://www.abc.net.au/news/105712346</guid>
+    </item>
+    <item>
+      <title>Third story</title>
+      <link>https://www.abc.net.au/news/2026-12-13/third/105712300</link>
+      <description>Older.</description>
+      <pubDate>Sun, 13 Dec 2026 17:00:00 +1000</pubDate>
+      <guid isPermaLink="false">https://www.abc.net.au/news/105712300</guid>
+    </item>
+  </channel>
+</rss>

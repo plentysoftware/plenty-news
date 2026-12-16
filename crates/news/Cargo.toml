@@ -1,0 +1,20 @@
+[package]
+name = "news"
+description = "Plenty News' engine: reading RSS, Atom and JSON Feed (our own reader on quick-xml), finding a website's feeds, checking feeds politely (ETag, Last-Modified, Retry-After, back-off, moved feeds, the plain-http rule), story keys every device agrees on, read state, hidden and watch words, OPML both ways, the PLENTYNEWS1 sharing text, the bundles, clean-up, the records in the `news` collection and the settings"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+quick-xml = "0.38"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+url = "2"
+scraper = { version = "0.29", default-features = false }
+sha2 = "0.10"
+base64 = "0.22"
+plenty-links = { path = "../../plenty-core/crates/plenty-links" }
+
+[lints]
+workspace = true

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<rss version="2.0">
+<channel>
+<title>Made-up warnings in the shape of the BoM's Queensland warnings feed</title>
+<link>http://www.bom.gov.au/qld/warnings/</link>
+<description>Current warnings</description>
+<item>
+<title>14/23:00 EST Severe Weather Warning for parts of the coast</title>
+<link>http://www.bom.gov.au/qld/warnings/severe.shtml</link>
+<pubDate>Mon, 14 Dec 2026 13:00:00 GMT</pubDate>
+<guid>http://www.bom.gov.au/qld/warnings/severe.shtml</guid>
+</item>
+<item>
+<title>Marine Wind Warning Summary for Queensland</title>
+<link>http://www.bom.gov.au/qld/warnings/marinewind.shtml</link>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<guid>http://www.bom.gov.au/qld/warnings/marinewind.shtml</guid>
+</item>
+</channel>
+</rss>
