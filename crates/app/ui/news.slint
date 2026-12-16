@@ -118,7 +118,7 @@ component FeedItemView inherits Rectangle {
             width: 20px;
             height: 20px;
             y: (parent.height - self.height) / 2;
-            rotation-angle: root.item.open ? 90deg : 0deg;
+            transform-rotation: root.item.open ? 90deg : 0deg;
             accessible-role: none;
         }
     }

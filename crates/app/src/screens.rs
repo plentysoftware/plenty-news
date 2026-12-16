@@ -10,12 +10,12 @@ use news::lists::{self, Chip};
 use news_logic::keep::{All, Cache, Cached, Kept};
 use news_logic::phone::tz;
 use news_logic::{act, data, fetch, fill, w};
-use slint::{Color, ComponentHandle, SharedString};
+use slint::{Color, SharedString};
 
 use crate::{
     ask, choose, icon, later, menu, model, open, prefix, refresh, say, say_with, show_place,
-    strings, type_words, AppPhone, FeedItem, MdBlock, NewsWindow, PageItem, Place, StoryGroup,
-    StoryRow, Ui, Undo,
+    strings, AppPhone, FeedItem, MdBlock, NewsWindow, PageItem, Place, StoryGroup, StoryRow, Ui,
+    Undo,
 };
 
 thread_local! {
@@ -498,7 +498,7 @@ fn show_saved(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 row(
                     news::model::ids::last(id),
                     &l.title,
-                    Some(&l.feed),
+                    Some(l.feed.as_str()),
                     l.liked_at,
                 )
             })
@@ -1377,7 +1377,9 @@ pub fn page_tapped(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
                 });
             }),
         ),
-        "opml" => crate::settings::data_action(win, st, phone, "nw_in_opml"),
+        "opml" => {
+            crate::settings::data_action(win, st, phone, "nw_in_opml");
+        }
         "youtube" => {
             st.adding.text.clear();
             win.set_pg_text(SharedString::new());
@@ -1472,7 +1474,10 @@ pub fn page_main(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
         return;
     };
     match id.as_str() {
-        "add" | "youtube" => find_feeds(win, st, phone, &st.adding.text.clone(), false),
+        "add" | "youtube" => {
+            let t = st.adding.text.clone();
+            find_feeds(win, st, phone, &t, false);
+        }
         "several" => {
             let Some((u, _)) = st.adding.found.get(st.adding.chosen).cloned() else {
                 return;
@@ -1539,13 +1544,13 @@ pub fn page_main(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 find_feeds(win, st, phone, &url, false);
                 return;
             }
-            save_shared_page(win, st, phone, &url, subject.unwrap_or_default());
+            save_shared_page(win, phone, &url, subject.unwrap_or_default());
         }
         _ => {}
     }
 }
 
-fn save_shared_page(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, url: &str, title: String) {
+fn save_shared_page(win: &NewsWindow, phone: &dyn AppPhone, url: &str, title: String) {
     let Some(net) = phone.net() else { return };
     let url = url.to_string();
     say(win, &w("nw_getting_full"), false);
@@ -2107,8 +2112,12 @@ pub fn menu_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, a: &str)
         }
         "new_folder" => crate::forms::open_new_folder(win, st, phone, None),
         "check_all" => check_now(win, st, phone, true, None),
-        "bring_in" => crate::settings::data_action(win, st, phone, "nw_in_opml"),
-        "export" => crate::settings::data_action(win, st, phone, "nw_out_opml"),
+        "bring_in" => {
+            crate::settings::data_action(win, st, phone, "nw_in_opml");
+        }
+        "export" => {
+            crate::settings::data_action(win, st, phone, "nw_out_opml");
+        }
         "clear_history" => ask(
             win,
             st,
@@ -2267,7 +2276,7 @@ pub fn typed(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
     let about = std::mem::take(&mut st.typing);
     match about.as_str() {
         "join" => {
-            st.typing = about;
+            st.typing = "join".into();
             crate::settings::link_done(win, st, phone, text);
         }
         "hidden_words" | "watch_words" => {

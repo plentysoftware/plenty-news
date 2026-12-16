@@ -464,7 +464,8 @@ pub fn save(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
             ) {
                 Ok(key) => {
                     if f.on("login") {
-                        st.k.set_login(phone, &key, Some((&f.text("user"), &f.text("password"))));
+                        let (u, p) = (f.text("user"), f.text("password"));
+                        st.k.set_login(phone, &key, Some((u.as_str(), p.as_str())));
                     }
                     say(win, &fill("nw_subscribed", &[&name]), false);
                     finish(win, st, phone);
@@ -533,7 +534,7 @@ pub fn save(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
                         .filter_map(|s| s.strip_prefix("feed:"))
                         .map(str::to_string)
                         .collect();
-                    act::move_feeds(&st.k, phone, &feeds, Some(&id));
+                    act::move_feeds(&st.k, phone, &feeds, Some(id.as_str()));
                     st.selected.clear();
                     win.set_selecting(false);
                     crate::refresh(win, st, phone);

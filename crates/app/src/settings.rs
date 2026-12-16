@@ -238,7 +238,7 @@ fn settings_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
         }
         "nw_space" | "nw_stored" => stored(win, st),
         "nw_clear_cache" => {
-            st.k.change_cache(|c| c.stories.retain(|_| false));
+            st.k.change_cache(|c| c.stories.clear());
             say(win, &w("nw_cleared_cache"), false);
             show_settings(win, st, phone);
         }
@@ -385,17 +385,6 @@ fn leave_ask(win: &NewsWindow, st: &mut Ui, all: bool) {
         &w("nw_cancel"),
         true,
     );
-}
-
-/// Questions from Settings answered.
-pub fn asked(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, about: &str, yes: bool) {
-    match about {
-        "leave_all" | "leave_one" if yes => leave(win, phone, about == "leave_all"),
-        "pair" => pair_answered(yes),
-        "reminder_day" => {}
-        _ => {}
-    }
-    let _ = st;
 }
 
 fn leave(win: &NewsWindow, phone: &dyn AppPhone, all: bool) {
