@@ -336,6 +336,13 @@ W = {
 "nw_online_pictures": "Pictures in stories",
 "nw_online_unlocked": "Feeds without a locked connection",
 "nw_online_unlocked_line": "%1$s of your feeds are like this",
+"nw_use": "Use",
+"nw_close": "Close",
+"nw_more": "More",
+"nw_settings": "Settings",
+"nw_mark_above": "Mark everything above as read",
+"nw_join_title": "Join Plenty Connect",
+"nw_saved_n_title": "Saved",
 }
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "en.json"), "w") as f:

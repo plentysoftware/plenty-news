@@ -509,6 +509,7 @@ mod tests {
                 key: key.into(),
                 feed: feed.into(),
                 title: format!("Story {key}"),
+                summary: format!("The first lines of {key}."),
                 time: 1_797_300_000_000,
                 ..Default::default()
             })
@@ -604,7 +605,7 @@ mod tests {
         let hash = all.saved[0].1.text_hash.clone();
         assert!(String::from_utf8(k.file_bytes(&hash).unwrap())
             .unwrap()
-            .contains("Story a"));
+            .contains("first lines of a"));
         let c = k.cache().story("a").cloned().unwrap();
         opened(&k, &p, &c);
         opened(&k, &p, &c);
