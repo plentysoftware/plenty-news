@@ -659,7 +659,7 @@ pub fn open_story(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str
         .unwrap_or_else(|| st.k.settings.text("open_in"));
     if open_in == "website" && c.audio.is_none() {
         if let Some(l) = &c.link {
-            act::mark_read(&st.k, phone, &[c.key.clone()], true);
+            act::mark_read(&st.k, phone, std::slice::from_ref(&c.key), true);
             act::opened(&st.k, phone, &c);
             phone.open_link(&plenty_links::clean::clean(l).url);
             refresh(win, st, phone);
@@ -770,7 +770,7 @@ pub fn show_story(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str
         return;
     };
     if cache.story(key).is_some() && !all.read.is_read(&c.feed, &c.key) {
-        act::mark_read(&st.k, phone, &[c.key.clone()], true);
+        act::mark_read(&st.k, phone, std::slice::from_ref(&c.key), true);
     }
     act::opened(&st.k, phone, &c);
     let zone = tz(phone);
