@@ -395,11 +395,32 @@ fn feed_notice(feed: &str, name: &str, new: &[&Cached]) -> Option<Notice> {
 
 /// The day's notification (Notifications › When: Once a day): the chosen feeds' new stories since the last one, still
 /// unread, one notification a feed. How many were shown.
+///
+/// It runs once for each day's time: the quiet wake-up and the background job planned for the same time (whichever
+/// comes first) both ask, and the second finds it done. A run up to [`DIGEST_EARLY_MS`] before the time counts as
+/// that day's.
 pub fn digest(k: &Kept, phone: &dyn Phone) -> usize {
     let s = &k.settings;
+    let daily = s.on("notify_new") && s.text("notify_when") == "daily";
+    if daily {
+        let slot = slot_before(
+            phone.now() + DIGEST_EARLY_MS,
+            &crate::phone::tz(phone),
+            &s.text("notify_time"),
+        );
+        if k.cache().digest_at >= slot {
+            return 0;
+        }
+    }
     let mut waiting = Vec::new();
-    k.change_cache(|c| waiting = std::mem::take(&mut c.digest));
-    if !(s.on("notify_new") && s.text("notify_when") == "daily") {
+    let now = phone.now();
+    k.change_cache(|c| {
+        waiting = std::mem::take(&mut c.digest);
+        if daily {
+            c.digest_at = now;
+        }
+    });
+    if !daily {
         return 0;
     }
     let all = k.all();
@@ -423,38 +444,112 @@ pub fn digest(k: &Kept, phone: &dyn Phone) -> usize {
     shown
 }
 
-/// Seconds from `now` (ms) to the next `time` ("07:00", the phone's time zone) — later today, else tomorrow.
-pub fn secs_until(now: i64, zone: &jiff::tz::TimeZone, time: &str) -> i64 {
-    let (h, m) = time
-        .split_once(':')
+/// A run of the day's notification this long before its time counts as that day's (a job rounded to the second).
+pub const DIGEST_EARLY_MS: i64 = 5 * 60_000;
+
+/// "07:00" as (hour, minute); 7 am when it can't be read.
+fn hour_minute(time: &str) -> (i8, i8) {
+    time.split_once(':')
         .and_then(|(h, m)| Some((h.trim().parse::<i8>().ok()?, m.trim().parse::<i8>().ok()?)))
         .filter(|(h, m)| (0..24).contains(h) && (0..60).contains(m))
-        .unwrap_or((7, 0));
-    let Ok(t) = jiff::Timestamp::from_millisecond(now) else {
-        return 24 * 3600;
-    };
-    let here = t.to_zoned(zone.clone());
-    let at = |d: jiff::civil::Date| {
-        d.at(h, m, 0, 0)
-            .to_zoned(zone.clone())
-            .map(|z| z.timestamp().as_millisecond())
-            .ok()
-    };
-    let today = at(here.date()).filter(|ms| *ms > now);
-    let next = today.or_else(|| here.date().tomorrow().ok().and_then(at));
-    next.map_or(24 * 3600, |ms| ((ms - now) / 1000).max(60))
+        .unwrap_or((7, 0))
 }
 
-/// Plans the day's notification at Settings › Notifications › Time (when Once a day is chosen).
-pub fn plan_digest(k: &Kept, phone: &dyn Phone) {
+/// `time` on the day `d`, in ms (a time a clock change skips: the next that exists).
+fn time_on(d: jiff::civil::Date, zone: &jiff::tz::TimeZone, time: &str) -> Option<i64> {
+    let (h, m) = hour_minute(time);
+    d.at(h, m, 0, 0)
+        .to_zoned(zone.clone())
+        .map(|z| z.timestamp().as_millisecond())
+        .ok()
+}
+
+/// The next `time` ("07:00", the phone's time zone) after `now` (ms) — later today, else tomorrow — in ms.
+pub fn next_time(now: i64, zone: &jiff::tz::TimeZone, time: &str) -> i64 {
+    let Ok(t) = jiff::Timestamp::from_millisecond(now) else {
+        return now + 24 * 3_600_000;
+    };
+    let here = t.to_zoned(zone.clone());
+    let today = time_on(here.date(), zone, time).filter(|ms| *ms > now);
+    today
+        .or_else(|| {
+            here.date()
+                .tomorrow()
+                .ok()
+                .and_then(|d| time_on(d, zone, time))
+        })
+        .unwrap_or(now + 24 * 3_600_000)
+}
+
+/// The last `time` at or before `now` (ms) — today's, else yesterday's — in ms.
+pub fn slot_before(now: i64, zone: &jiff::tz::TimeZone, time: &str) -> i64 {
+    let Ok(t) = jiff::Timestamp::from_millisecond(now) else {
+        return now;
+    };
+    let here = t.to_zoned(zone.clone());
+    let today = time_on(here.date(), zone, time).filter(|ms| *ms <= now);
+    today
+        .or_else(|| {
+            here.date()
+                .yesterday()
+                .ok()
+                .and_then(|d| time_on(d, zone, time))
+        })
+        .unwrap_or(now)
+}
+
+/// Seconds from `now` (ms) to the next `time` ("07:00", the phone's time zone) — later today, else tomorrow —
+/// rounded up, at least a minute.
+pub fn secs_until(now: i64, zone: &jiff::tz::TimeZone, time: &str) -> i64 {
+    let ms = next_time(now, zone, time) - now;
+    ((ms + 999) / 1000).max(60)
+}
+
+/// The background job's name for the day's notification at `at` (ms): `digest.0` and `digest.1` take turns by the
+/// day, so planning tomorrow's from inside today's never replaces (and so cancels) the job that is running.
+pub fn digest_job(at: i64, zone: &jiff::tz::TimeZone) -> String {
+    let day = jiff::Timestamp::from_millisecond(at)
+        .ok()
+        .map(|t| t.to_zoned(zone.clone()).date())
+        .and_then(|d| d.to_zoned(jiff::tz::TimeZone::UTC).ok())
+        .map_or(0, |z| z.timestamp().as_second().div_euclid(86_400));
+    format!("{}.{}", crate::phone::jobs::DIGEST, day.rem_euclid(2))
+}
+
+/// Plans the day's notification at Settings › Notifications › Time (when Once a day is chosen): a quiet wake-up at
+/// the time (Android's alarm, which Android lets come while the phone sleeps) and, in case that one is lost, a
+/// background job for the same time. `running` is the job running now, if any (the day's notification planning
+/// tomorrow's): it is never replaced or cancelled, so the rest of its run (clean-up, the backup) isn't cut short.
+pub fn plan_digest(k: &Kept, phone: &dyn Phone, running: Option<&str>) {
+    use crate::phone::jobs::DIGEST;
     let s = &k.settings;
+    let zone = crate::phone::tz(phone);
+    let both = [format!("{DIGEST}.0"), format!("{DIGEST}.1")];
+    // the name used before the two took turns
+    if running != Some(DIGEST) {
+        phone.cancel_job(DIGEST);
+    }
     if s.on("notify_new") && s.text("notify_when") == "daily" {
-        let secs = secs_until(
-            phone.now(),
-            &crate::phone::tz(phone),
-            &s.text("notify_time"),
-        );
-        phone.run_in(crate::phone::jobs::DIGEST, secs);
+        let now = phone.now();
+        let time = s.text("notify_time");
+        let at = next_time(now, &zone, &time);
+        let job = digest_job(at, &zone);
+        if running != Some(job.as_str()) {
+            phone.run_in(&job, secs_until(now, &zone, &time));
+        }
+        for other in both.iter().filter(|o| **o != job) {
+            if running != Some(other.as_str()) {
+                phone.cancel_job(other);
+            }
+        }
+        phone.wake_at(DIGEST, Some(at));
+    } else {
+        for job in &both {
+            if running != Some(job.as_str()) {
+                phone.cancel_job(job);
+            }
+        }
+        phone.wake_at(DIGEST, None);
     }
 }
 
@@ -726,9 +821,13 @@ mod tests {
         // nothing yet: the two stories wait for the day's notification
         assert!(p.shown.borrow().iter().all(|n| n.channel != "news.new"));
         assert_eq!(k.cache().digest.len(), 2);
-        plan_digest(&k, &p);
+        plan_digest(&k, &p, None);
         // 1_797_375_600_000 is 9 am in Brisbane: 18:30 is 9.5 hours away
-        assert!(p.jobs().contains(&format!("digest@{}", 9 * 3600 + 1800)));
+        let zone = crate::phone::tz(&p);
+        let at = p.now() + (9 * 3600 + 1800) * 1000;
+        let job = digest_job(at, &zone);
+        assert!(p.jobs().contains(&format!("{job}@{}", 9 * 3600 + 1800)));
+        assert!(p.jobs().contains(&format!("wake digest@{at}")));
         // one story read meanwhile is left out
         let first = k.cache().stories[0].key.clone();
         crate::act::mark_read(&k, &p, std::slice::from_ref(&first), true);
@@ -748,6 +847,85 @@ mod tests {
         assert!(k.all().read.is_read(&key, &n.open[6..]));
         assert!(!press(&k, &p, "open:x"));
         assert_eq!(digest(&k, &p), 0);
+    }
+
+    #[test]
+    fn the_days_notification_plans_tomorrows_without_cancelling_itself() {
+        let (_d, k, p) = Fake::kept();
+        k.settings.set("notify_when", serde_json::json!("daily"));
+        k.settings.set("notify_time", serde_json::json!("09:00"));
+        let zone = crate::phone::tz(&p);
+        // 9 am in Brisbane: today's job is running, tomorrow's is planned under the other name
+        let today = digest_job(p.now(), &zone);
+        let tomorrow = digest_job(p.now() + 24 * 3_600_000, &zone);
+        assert_ne!(today, tomorrow);
+        assert_eq!(
+            digest_job(p.now() + 48 * 3_600_000, &zone),
+            today,
+            "the names take turns by the day"
+        );
+        plan_digest(&k, &p, Some(&today));
+        let jobs = p.jobs();
+        assert!(
+            jobs.contains(&format!("{tomorrow}@{}", 24 * 3600)),
+            "{jobs:?}"
+        );
+        assert!(
+            jobs.iter().all(|j| !j.contains(&today)),
+            "the running job is neither replaced nor cancelled: {jobs:?}"
+        );
+        assert!(jobs.contains(&format!("wake digest@{}", p.now() + 24 * 3_600_000)));
+        // planned from the app (nothing running): the other day's job goes
+        p.clear_jobs();
+        plan_digest(&k, &p, None);
+        assert!(p.jobs().contains(&format!("cancel {today}")));
+        assert!(p.jobs().contains(&"cancel digest".to_string()));
+        // Once a day turned off: both names go, and the wake-up
+        k.settings.set("notify_when", serde_json::json!("posted"));
+        p.clear_jobs();
+        plan_digest(&k, &p, Some(&today));
+        let jobs = p.jobs();
+        assert!(jobs.contains(&format!("cancel {tomorrow}")));
+        assert!(!jobs.contains(&format!("cancel {today}")));
+        assert!(jobs.contains(&"wake digest@none".to_string()));
+    }
+
+    #[test]
+    fn the_days_notification_comes_once_for_each_time() {
+        let (_d, mut k, p) = Fake::kept();
+        crate::act::me(&mut k, &p, None);
+        k.settings.set("notify_when", serde_json::json!("daily"));
+        k.settings.set("notify_time", serde_json::json!("09:00"));
+        // the wake-up and the job both ask at 9 am: the second finds it done and keeps what waits for tomorrow
+        assert_eq!(digest(&k, &p), 0);
+        let ran = k.cache().digest_at;
+        assert_eq!(ran, p.now());
+        k.change_cache(|c| c.digest.push("later".into()));
+        p.now.set(p.now.get() + 3 * 3_600_000);
+        assert_eq!(digest(&k, &p), 0);
+        assert_eq!(k.cache().digest, vec!["later".to_string()]);
+        assert_eq!(k.cache().digest_at, ran);
+        // a job a few seconds early for tomorrow's 9 am counts as tomorrow's
+        p.now.set(ran + 24 * 3_600_000 - 2_000);
+        digest(&k, &p);
+        assert!(k.cache().digest.is_empty());
+        // and the time moved later the same day runs again at the new time
+        k.settings.set("notify_time", serde_json::json!("10:00"));
+        p.now.set(ran + 25 * 3_600_000);
+        k.change_cache(|c| c.digest.push("more".into()));
+        digest(&k, &p);
+        assert!(k.cache().digest.is_empty());
+    }
+
+    #[test]
+    fn times_of_day_across_days() {
+        let zone = jiff::tz::TimeZone::get("Australia/Brisbane").unwrap();
+        let nine = 1_797_375_600_000;
+        assert_eq!(slot_before(nine, &zone, "09:00"), nine);
+        assert_eq!(slot_before(nine - 1, &zone, "09:00"), nine - 24 * 3_600_000);
+        assert_eq!(next_time(nine, &zone, "09:00"), nine + 24 * 3_600_000);
+        assert_eq!(next_time(nine - 1, &zone, "09:00"), nine);
+        assert_eq!(secs_until(nine - 1500, &zone, "09:01"), 62);
     }
 
     #[test]

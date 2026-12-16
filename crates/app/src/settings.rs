@@ -63,7 +63,7 @@ pub fn time_done(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let t = PICKING.with(std::cell::Cell::get);
     news_logic::pages::set_notify_minutes(&mut st.k.settings, t.hour * 60 + t.minute);
     let _ = st.k.save();
-    news_logic::fetch::plan_digest(&st.k, phone);
+    news_logic::fetch::plan_digest(&st.k, phone, None);
     show_settings(win, st, phone);
 }
 
@@ -209,7 +209,7 @@ pub fn set_value(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str,
         }
         if matches!(key, "notify_new" | "notify_when") {
             let _ = st.k.save();
-            news_logic::fetch::plan_digest(&st.k, phone);
+            news_logic::fetch::plan_digest(&st.k, phone, None);
         }
         if key.starts_with("send_") {
             phone.run_job(jobs::SYNC, true);

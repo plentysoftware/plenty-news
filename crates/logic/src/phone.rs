@@ -48,6 +48,11 @@ pub trait Phone {
     /// Runs a background job once, in `secs` seconds (the day's notification at its time), replacing one already
     /// waiting.
     fn run_in(&self, _job: &str, _secs: i64) {}
+    /// Stops a background job planned with [`Phone::run_in`] (one running now is stopped too: never ask for that).
+    fn cancel_job(&self, _job: &str) {}
+    /// A quiet wake-up at `at` (ms), handed back as the job `id` also with the app closed (Plenty Core's
+    /// `alarm::plan_due`, Android's alarm, allowed while the phone sleeps); `None` takes it away. News has one.
+    fn wake_at(&self, _id: &str, _at: Option<i64>) {}
     /// Runs a background job every `minutes` (0 stops it), only on Wi-Fi or while charging when asked.
     fn every(&self, _job: &str, _minutes: i64, _wifi: bool, _charging: bool) {}
     /// Draws the widgets again.
