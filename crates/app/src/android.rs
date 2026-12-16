@@ -162,6 +162,17 @@ impl Phone for Android<'_> {
             false,
         );
     }
+    fn cancel_job(&self, job: &str) {
+        let _ = plenty_shell::background::cancel(self.0, job);
+    }
+    fn wake_at(&self, id: &str, at: Option<i64>) {
+        // News' only quiet wake-up: the list is replaced as a whole
+        let dues: Vec<plenty_shell::alarm::Due> = at
+            .map(|at| plenty_shell::alarm::Due::new(id, at))
+            .into_iter()
+            .collect();
+        let _ = plenty_shell::alarm::plan_due(self.0, &dues);
+    }
     fn every(&self, job: &str, minutes: i64, wifi: bool, charging: bool) {
         let name = format!("{job}_every");
         if minutes > 0 {
@@ -599,8 +610,8 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
     if job.starts_with(jobs::DIGEST) {
         if let Some(k) = kept(p) {
             news_logic::fetch::digest(&k, &android);
-            // and tomorrow's
-            news_logic::fetch::plan_digest(&k, &android);
+            // and tomorrow's, under the other name: this job keeps running
+            news_logic::fetch::plan_digest(&k, &android, Some(job));
         }
     }
     if let (Some(mut k), Some(files)) = (kept(p), p.files()) {
@@ -707,7 +718,7 @@ fn android_main(app: slint::android::AndroidApp) {
         }
         android.every(jobs::DAILY, 24 * 60, false, false);
         if let Some(k) = kept(phone) {
-            news_logic::fetch::plan_digest(&k, &android);
+            news_logic::fetch::plan_digest(&k, &android, None);
         }
         if client(phone).is_some_and(|c| c.is_joined()) {
             android.every(jobs::SYNC, 15, false, false);
@@ -717,9 +728,30 @@ fn android_main(app: slint::android::AndroidApp) {
     }
 }
 
+/// Quiet wake-ups: the day's notification at its time (Android's alarm, which comes while the phone sleeps, where a
+/// background job can wait until the app is next seen). After a restart, a clock or time-zone change or an update,
+/// it is planned again.
+fn alarm_hook(event: &plenty_shell::alarm::Event, p: &ShellPhone) {
+    use plenty_shell::alarm::Event;
+    let due = match event {
+        Event::Due { id } if id == jobs::DIGEST => true,
+        Event::Reset { .. } => false,
+        _ => return,
+    };
+    let Ok(_one) = HOOKS.lock() else { return };
+    let android = Android(p);
+    if let Some(k) = kept(p) {
+        if due {
+            news_logic::fetch::digest(&k, &android);
+        }
+        news_logic::fetch::plan_digest(&k, &android, None);
+    }
+}
+
 plenty_shell::app_hooks! {
     background: background_hook,
     door: door_hook,
     notification: notification_hook,
     widget: widget_hook,
+    alarm: alarm_hook,
 }

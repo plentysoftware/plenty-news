@@ -275,6 +275,8 @@ pub struct Cache {
     pub info: BTreeMap<String, FeedInfo>,
     /// New stories waiting for the day's notification (Notifications › When: Once a day), by key.
     pub digest: Vec<String>,
+    /// When the day's notification last ran (ms; 0 never): it runs once for each day's time.
+    pub digest_at: i64,
 }
 
 /// At most this many stories are cached.

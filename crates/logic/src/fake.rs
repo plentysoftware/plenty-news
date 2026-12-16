@@ -34,9 +34,14 @@ impl Fake {
         (d, k, f)
     }
 
-    /// The jobs asked for.
+    /// The jobs asked for (`<job>@<secs>`, `cancel <job>`, `wake <id>@<ms>`).
     pub fn jobs(&self) -> Vec<String> {
         self.jobs.borrow().clone()
+    }
+
+    /// Forgets the jobs asked for so far.
+    pub fn clear_jobs(&self) {
+        self.jobs.borrow_mut().clear();
     }
 }
 
@@ -55,6 +60,13 @@ impl Phone for Fake {
     }
     fn run_in(&self, job: &str, secs: i64) {
         self.jobs.borrow_mut().push(format!("{job}@{secs}"));
+    }
+    fn cancel_job(&self, job: &str) {
+        self.jobs.borrow_mut().push(format!("cancel {job}"));
+    }
+    fn wake_at(&self, id: &str, at: Option<i64>) {
+        let at = at.map_or("none".to_string(), |a| a.to_string());
+        self.jobs.borrow_mut().push(format!("wake {id}@{at}"));
     }
     fn show(&self, n: &Notice) {
         self.shown.borrow_mut().push(n.clone());
