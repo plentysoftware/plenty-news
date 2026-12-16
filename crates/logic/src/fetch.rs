@@ -524,7 +524,10 @@ pub enum Found {
 pub fn find(net: &dyn Net, address: &str, typed: bool, unlocked_on: bool) -> Found {
     let url = check::from_feed_scheme(address.trim());
     let h = [("User-Agent", USER_AGENT)];
-    if matches!(check::may_fetch(&url, typed, unlocked_on), Allowed::PausedUnlocked) {
+    if matches!(
+        check::may_fetch(&url, typed, unlocked_on),
+        Allowed::PausedUnlocked
+    ) {
         return Found::Nothing(crate::w("nw_find_paused"));
     }
     let Some((r, at)) = get(net, &url, MAX_FEED_BYTES as u64, typed, unlocked_on, &h) else {
