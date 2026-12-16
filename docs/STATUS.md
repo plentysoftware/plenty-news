@@ -2,7 +2,7 @@
 
 ## Version
 
-Not released. Part B (phone check) done 17 Dec, `rust` dff6f50, Build 49891633763 green. Building **0.1.0 (beta)** in Rust on Plenty Core, branch `rust`. App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101, 102, 103). A new app in the Plenty Apps family (its F-Droid repo: plenty-fdroid).
+Not released. Part B (phone check) done 17 Dec, `rust` dff6f50, Build 49891633763 green; its five follow-ups done on the laptop at `rust` da91a91, Build 49900314580 green (not yet re-checked on the phone). Building **0.1.0 (beta)** in Rust on Plenty Core, branch `rust`. App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101, 102, 103). A new app in the Plenty Apps family (its F-Droid repo: plenty-fdroid).
 - **Plenty Software row (17 Dec):** Settings › Help's Plenty Software row opens plentysoftware.org (it only logged "not here yet"); `rust` 152d4ac, Build 49861729852 green. Core's `housekeeping-core` makes it work without the case (`Tapped::Open`); add `Tapped::Open(url) => phone.open_link(&url)` when this app takes that Core.
 
 ## Part A (laptop, 17 Dec 2026)
@@ -47,7 +47,7 @@ Not released. Part B (phone check) done 17 Dec, `rust` dff6f50, Build 4989163376
 5. Words: "1 new stories" is "1 new story"; "About 0 posts a day" is "Fewer than one post a day", "About 1 post a day" is singular.
 6. Finding an http feed while Feeds without a locked connection is off said "That website didn't answer"; it now says the switch is off and where to turn it on.
 
-**Found, not changed (for Declan or the next pass):**
+**Found, not changed in part B (the first five are fixed below, in "Follow-ups from part B"):**
 - Subscribing to the weather bundle over plain http shows no warning (the bundle list shows the address without its `http://`); the warning shows in Feeds with problems when the switch is off and on a feed found by address. Suggested: a line under a bundle feed that has no locked connection.
 - Enter on the keyboard doesn't start Find feeds in Add a feed (the button does).
 - The Text panel is Core's `ReaderPanel` (size, spacing, theme, font), not the design's list with Font, Line spacing and Keep the screen on rows; Settings › Reading has the same choices.
@@ -64,6 +64,17 @@ Not released. Part B (phone check) done 17 Dec, `rust` dff6f50, Build 4989163376
 - Not compared screen by screen against `docs/designs/` beyond Today, Feeds, the Text panel, New folder, Settings and the Privacy page: the app was checked in the phone's light theme, the designs are dark.
 
 **After the fixes:** `rust` dff6f50, Build 49891633763 green (debug APKs), installed on the Pixel and re-checked: rows, the Text panel's Close, typing a name in Add a feed, and ABC's second feed being read in turn. The debug app was then uninstalled and the test files removed.
+
+## Follow-ups from part B (laptop, 17 Dec 2026; `rust` da91a91, Build 49900314580 green; not yet checked on the phone)
+
+1. **The day's notification no longer cancels its own run.** Tomorrow's job is planned under the other of two names (`digest.0` and `digest.1` take turns by the day), so planning it from inside today's job never replaces, and so never cancels, the job that is running; its clean-up and backup finish. Planned from the app (nothing running), the other day's job and the old `digest` name are cancelled. Tests: `the_days_notification_plans_tomorrows_without_cancelling_itself`, `the_days_notification_comes_once_for_each_time`, `times_of_day_across_days` (`crates/logic/src/fetch.rs`).
+2. **On time, as far as Android allows without asking for anything.** The day's notification now comes from a quiet wake-up (Core's `alarm::plan_due`: Android's alarm with `setAndAllowWhileIdle`, through the shell's `PlentyAlarm` receiver, now in News' manifest for boot, update, clock and time-zone changes; set again after a restart) **and** a background job for the same time in case the wake-up is lost; whichever comes first shows it, the other finds it done (the cache keeps when it last ran: once for each day's time; a run up to 5 minutes early counts). The job's seconds are rounded up, so it never comes a moment before the time. What's possible:
+   - **To the minute** needs exact alarms: `SCHEDULE_EXACT_ALARM` (the person turns on Alarms and reminders for News) or `USE_EXACT_ALARM` (meant for alarm-clock and calendar apps). News declares neither (no extra permissions). Adding `SCHEDULE_EXACT_ALARM` later would need nothing else: Core's wake-up already uses exact alarms whenever Android allows them.
+   - **Without them** (now): an alarm allowed while the phone sleeps. Android may hold it a little in deep sleep (Doze lets one through about every 9 minutes, and an inexact alarm can come somewhat after its time), but it no longer waits until News is next opened, as a WorkManager job in a rarely-used app can.
+   - **WorkManager alone** (before): fine on a phone in use; on a phone left idle, or News in a low standby bucket, it can run hours late. It stays as the backup.
+3. **The bundle screen warns about plain http:** a card at the top ("One of these websites doesn't lock its connection" / "N of these websites don't…", with the preview's words) and "not locked · address" under each such feed (the weather bundle's BoM warnings).
+4. **Enter starts Find feeds** in Add a feed (and YouTube channel or podcast): the keyboard's Enter does what the page's main button does (a `FocusScope` catching Enter round Core's `TextBox`, which has no "accepted" of its own).
+5. **The Text panel is the design's (5.17):** Text size as a percentage with A … A (Settings › Reading's 80 to 200%), Font (Serif, Sans) and Line spacing (Tight, Normal, Loose) rows that open their choices inside the panel, Keep the screen on while reading, and "The same as Settings › Reading. Changes here apply to every story." No theme switch, no main button. Built in News (`TextPanel` in `crates/app/ui/news.slint`) from plenty-ui pieces on `ReaderPanel`'s sheet look, because Core's `ReaderPanel` always shows Theme and 1-to-5 sliders. **For the Core chat:** `ReaderPanel` could take the design's form (sizes as a list in per cent, Font and Line spacing as rows, an optional Keep the screen on row and a line under it, Theme and the main button optional) so News can go back to it; and `TextBox` could have an `accepted` callback for Enter.
 
 ## Decisions made for Declan
 
