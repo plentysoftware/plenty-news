@@ -127,14 +127,12 @@ pub fn words(win: &NewsWindow) {
     win.set_w_text(w("nw_text").into());
     win.set_rd_size_label(w("nw_text_size").into());
     win.set_rd_spacing_label(w("nw_line_spacing").into());
-    win.set_rd_theme_label(w("plenty_core_theme").into());
     win.set_rd_font_label(w("nw_font").into());
-    win.set_rd_themes(strings(vec![
-        w("plenty_core_light"),
-        w("plenty_core_dark"),
-        w("plenty_core_true_black"),
-    ]));
-    win.set_rd_fonts(strings(vec![w("nw_sans"), w("nw_serif")]));
+    win.set_rd_keep_label(w("nw_keep_on").into());
+    win.set_rd_line(w("nw_text_panel_line").into());
+    // in the order of [`FONTS`] and [`SPACINGS`]
+    win.set_rd_fonts(strings(vec![w("nw_serif"), w("nw_sans")]));
+    win.set_rd_spacings(strings(vec![w("nw_tight"), w("nw_normal"), w("nw_loose")]));
     win.set_bin_explain(w("nw_first_delete_text").into());
     win.set_bin_restore(w("plenty_bin_restore").into());
     win.set_bin_empty_label(w("plenty_bin_empty").into());
@@ -1054,11 +1052,30 @@ fn apply_reader_look(win: &NewsWindow, st: &Ui, phone: &dyn AppPhone) {
     win.set_st_words(colour(look.text));
     win.set_st_quiet(colour(look.quiet));
     win.set_st_serif(look.serif);
-    win.set_rd_size(size as f32);
-    win.set_rd_spacing(spacing as f32);
-    win.set_rd_theme(if t.dark { 1 } else { 0 });
-    win.set_rd_font(if serif { 1 } else { 0 });
+    // the Text panel: the nearest of Settings › Reading's sizes, the font, the spacing, Keep the screen on
+    let pc = s.num("text_size");
+    let at = TEXT_SIZES
+        .iter()
+        .enumerate()
+        .min_by_key(|(_, p)| (**p - pc).abs())
+        .map_or(3, |(i, _)| i);
+    win.set_rd_size(at as f32);
+    win.set_rd_font(FONTS.iter().position(|f| *f == s.text("font")).unwrap_or(0) as i32);
+    win.set_rd_spacing(
+        SPACINGS
+            .iter()
+            .position(|l| *l == s.text("line_spacing"))
+            .unwrap_or(1) as i32,
+    );
+    win.set_rd_keep_on(s.on("keep_on"));
 }
+
+/// The text sizes Settings › Reading offers, in per cent (the Text panel's slider has the same list).
+const TEXT_SIZES: [i64; 7] = [80, 90, 100, 110, 125, 150, 200];
+/// The fonts, in the Text panel's order.
+const FONTS: [&str; 2] = ["serif", "sans"];
+/// The line spacings, in the Text panel's order.
+const SPACINGS: [&str; 3] = ["tight", "normal", "loose"];
 
 /// The Text panel changed (the same as Settings › Reading; it applies to every story).
 pub fn reader_look(
@@ -1066,29 +1083,25 @@ pub fn reader_look(
     st: &mut Ui,
     phone: &dyn AppPhone,
     size: f32,
-    spacing: f32,
-    _theme: i32,
     font: i32,
+    spacing: i32,
+    keep_on: bool,
 ) {
-    let pc = [80, 100, 110, 125, 150]
-        .get((size.round() as usize).clamp(1, 5) - 1)
-        .copied()
-        .unwrap_or(110);
+    let pick = |i: f32| (i.round().max(0.0) as usize).min(TEXT_SIZES.len() - 1);
     let s = &mut st.k.settings;
+    let pc = TEXT_SIZES.get(pick(size)).copied().unwrap_or(110);
     s.set("text_size", serde_json::json!(pc));
     s.set(
-        "line_spacing",
-        serde_json::json!(match spacing.round() as i64 {
-            i64::MIN..=2 => "tight",
-            3 => "normal",
-            _ => "loose",
-        }),
+        "font",
+        serde_json::json!(FONTS.get(font.max(0) as usize).unwrap_or(&"serif")),
     );
     s.set(
-        "font",
-        serde_json::json!(if font == 1 { "serif" } else { "sans" }),
+        "line_spacing",
+        serde_json::json!(SPACINGS.get(spacing.max(0) as usize).unwrap_or(&"normal")),
     );
+    s.set("keep_on", serde_json::json!(keep_on));
     let _ = st.k.save();
+    phone.keep_screen_on(keep_on);
     apply_reader_look(win, st, phone);
 }
 
@@ -1542,13 +1555,25 @@ pub fn show_page(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) 
                 .into(),
             );
             items.push(item(2, "", &w("nw_bundle_untick"), ""));
+            // feeds over plain http: the same warning a single feed's preview gives, and a mark on each
+            let unlocked = |u: &str| u.to_ascii_lowercase().starts_with("http://");
+            let n_unlocked = bundle.feeds.iter().filter(|f| unlocked(&f.url)).count();
+            if n_unlocked > 0 {
+                let title = if n_unlocked == 1 {
+                    w("nw_bundle_unlocked_one")
+                } else {
+                    fill("nw_bundle_unlocked_many", &[&n_unlocked.to_string()])
+                };
+                items.push(item(3, "", &title, &w("nw_unlocked_text")));
+            }
             for (i, f) in bundle.feeds.iter().enumerate() {
-                let mut it = item(
-                    9,
-                    &format!("tick:{i}"),
-                    &f.name,
-                    &news::check::short_address(&f.url),
-                );
+                let address = news::check::short_address(&f.url);
+                let line = if unlocked(&f.url) {
+                    format!("{} · {address}", w("nw_not_locked"))
+                } else {
+                    address
+                };
+                let mut it = item(9, &format!("tick:{i}"), &f.name, &line);
                 it.on = st.adding.ticks.get(i).copied().unwrap_or(true);
                 items.push(it);
             }

@@ -3,7 +3,7 @@
 // Shared into News, Share a feed), its forms (Add a feed by hand, Change feed, New and Change folder with
 // ThingLook's picker), first open, Settings and the bin. Made of plenty-ui pieces only; the app's own layouts are its
 // story rows and feed rows.
-import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, TopBar, Card, MainAction, TextBox, Row, SwitchRow, SectionTitle, LockScreen, QrCode, PlentyMenu, MenuItem, SelectBar, BarAction, ReaderView, ReaderPanel, MdBlock, ColourPicker, ThingLookPicker, TimePicker } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, TopBar, Card, MainAction, TextBox, Row, SwitchRow, SectionTitle, LockScreen, QrCode, PlentyMenu, MenuItem, SelectBar, BarAction, ReaderView, MdBlock, PlentySlider, ColourPicker, ThingLookPicker, TimePicker } from "@plenty/plenty.slint";
 import { ActionBar } from "@plenty/calendar.slint";
 import { ScrollView } from "std-widgets.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, Tab, MenuItem, MdBlock }
@@ -187,6 +187,124 @@ component FeedItemView inherits Rectangle {
     }
 }
 
+// The story's Text panel (handover 5.17, `article Text panel`): Text size as a percentage (A … A), Font and Line
+// spacing (each opens its choices in the panel), Keep the screen on while reading, and the line saying it's the same
+// as Settings › Reading. No theme switch. Built from plenty-ui pieces on the sheet look of Core's ReaderPanel, which
+// has Theme and the 1-to-5 sliders instead (written for the Core chat in STATUS).
+component TextPanel inherits Rectangle {
+    in property <string> title;
+    in property <string> close-label;
+    in property <string> size-label;
+    in property <string> font-label;
+    in property <string> spacing-label;
+    in property <string> keep-label;
+    in property <string> line;
+    in property <[string]> fonts;
+    in property <[string]> spacings;
+    // the text sizes Settings › Reading offers, in per cent; `size` is the place in this list
+    in property <[int]> sizes: [80, 90, 100, 110, 125, 150, 200];
+    in-out property <float> size: 3;
+    in-out property <int> font;
+    in-out property <int> spacing: 1;
+    in-out property <bool> keep-on;
+    // the panel's own choices: 0 the panel, 1 Font, 2 Line spacing
+    property <int> picking;
+    callback changed(float, int, int, bool);
+    callback closed();
+    background: #00000066;
+    TouchArea { clicked => { root.closed(); } }
+    Rectangle {
+        width: root.width;
+        height: min((root.height - PlentyTheme.inset-top) * 4 / 5, box.preferred-height + PlentyTheme.inset-bottom);
+        y: root.height - self.height;
+        background: PlentyTheme.card;
+        border-top-left-radius: 24px * PlentyTheme.corner;
+        border-top-right-radius: 24px * PlentyTheme.corner;
+        TouchArea { }
+        box := VerticalLayout {
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-top: 8px;
+            padding-bottom: PlentyTheme.inset-bottom + 16px;
+            spacing: 10px;
+            HorizontalLayout {
+                if root.picking != 0: IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/back.svg"); label: root.title; tint: PlentyTheme.text; clicked => { root.picking = 0; } }
+                Text {
+                    text: root.picking == 1 ? root.font-label : root.picking == 2 ? root.spacing-label : root.title;
+                    color: PlentyTheme.text;
+                    font-size: 1.429rem;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    accessible-role: AccessibleRole.text;
+                }
+                IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/close.svg"); label: root.close-label; tint: PlentyTheme.text; clicked => { root.closed(); } }
+            }
+            if root.picking == 0: VerticalLayout {
+                spacing: 10px;
+                HorizontalLayout {
+                    Text { text: root.size-label; color: PlentyTheme.quiet; font-size: 1.0rem; horizontal-stretch: 1; accessible-role: none; }
+                    Text { text: root.sizes[round(root.size)] + "%"; color: PlentyTheme.quiet; font-size: 1.0rem; accessible-role: none; }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    Text { text: "A"; color: PlentyTheme.text; font-size: 0.929rem; vertical-alignment: center; accessible-role: none; }
+                    PlentySlider {
+                        horizontal-stretch: 1;
+                        minimum: 0;
+                        maximum: root.sizes.length - 1;
+                        step: 1;
+                        value <=> root.size;
+                        label: root.size-label;
+                        value-text: root.sizes[round(root.size)] + "%";
+                        released(v) => { root.changed(root.size, root.font, root.spacing, root.keep-on); }
+                    }
+                    Text { text: "A"; color: PlentyTheme.text; font-size: 1.571rem; vertical-alignment: center; accessible-role: none; }
+                }
+                Card {
+                    background: PlentyTheme.page;
+                    Row {
+                        has-icon: true;
+                        icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/type.svg");
+                        label: root.font-label;
+                        value: root.fonts[root.font];
+                        opens: true;
+                        clicked => { root.picking = 1; }
+                    }
+                    Row {
+                        has-icon: true;
+                        icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/lines.svg");
+                        label: root.spacing-label;
+                        value: root.spacings[root.spacing];
+                        opens: true;
+                        clicked => { root.picking = 2; }
+                    }
+                    SwitchRow {
+                        label: root.keep-label;
+                        on <=> root.keep-on;
+                        toggled(on) => { root.changed(root.size, root.font, root.spacing, root.keep-on); }
+                    }
+                }
+                Text { text: root.line; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; }
+            }
+            if root.picking == 1: VerticalLayout {
+                for name[i] in root.fonts: Choice {
+                    label: name;
+                    chosen: root.font == i;
+                    clicked => { root.font = i; root.picking = 0; root.changed(root.size, root.font, root.spacing, root.keep-on); }
+                }
+            }
+            if root.picking == 2: VerticalLayout {
+                for name[i] in root.spacings: Choice {
+                    label: name;
+                    chosen: root.spacing == i;
+                    clicked => { root.spacing = i; root.picking = 0; root.changed(root.size, root.font, root.spacing, root.keep-on); }
+                }
+            }
+        }
+    }
+}
+
 export component NewsWindow inherits PlentyWindow {
     title: "Plenty News";
     background: PlentyTheme.page;
@@ -324,18 +442,19 @@ export component NewsWindow inherits PlentyWindow {
     callback st-action(int);
     callback st-card-tapped();
     callback st-speak-stopped();
-    // the Text panel
+    // the Text panel (the same as Settings › Reading)
     in-out property <float> rd-size: 3;
-    in-out property <float> rd-spacing: 3;
-    in-out property <int> rd-theme;
     in-out property <int> rd-font;
-    in property <[string]> rd-themes;
+    in-out property <int> rd-spacing: 1;
+    in-out property <bool> rd-keep-on;
     in property <[string]> rd-fonts;
+    in property <[string]> rd-spacings;
     in property <string> rd-size-label;
     in property <string> rd-spacing-label;
-    in property <string> rd-theme-label;
     in property <string> rd-font-label;
-    callback rd-look(float, float, int, int);
+    in property <string> rd-keep-label;
+    in property <string> rd-line;
+    callback rd-look(float, int, int, bool);
 
     // ---------------------------------------------------------------- a page and a form
     in property <string> pg-title;
@@ -688,10 +807,23 @@ export component NewsWindow inherits PlentyWindow {
                 alignment: start;
                 padding: 16px;
                 spacing: 8px;
-                if root.pg-has-text: TextBox {
-                    label: root.pg-text-label;
-                    text <=> root.pg-text;
-                    edited(t) => { root.pg-typed(t); }
+                // the keyboard's Enter does what the page's main button does (Add a feed: Find feeds)
+                if root.pg-has-text: FocusScope {
+                    focus-on-click: false;
+                    capture-key-pressed(e) => {
+                        if (e.text == Key.Return && root.pg-main != "") {
+                            root.pg-main-tapped();
+                            return accept;
+                        }
+                        return reject;
+                    }
+                    VerticalLayout {
+                        TextBox {
+                            label: root.pg-text-label;
+                            text <=> root.pg-text;
+                            edited(t) => { root.pg-typed(t); }
+                        }
+                    }
                 }
                 for it in root.pg-items: VerticalLayout {
                     if it.kind == 0: SectionTitle { text: it.title; }
@@ -905,24 +1037,23 @@ export component NewsWindow inherits PlentyWindow {
         main => { root.dialog = 0; root.tm-done(); }
         cancel => { root.dialog = 0; }
     }
-    if root.dialog == 14: ReaderPanel {
+    if root.dialog == 14: TextPanel {
         width: parent.width;
         height: parent.height;
         title: root.w-text;
-        size-label: root.rd-size-label;
-        spacing-label: root.rd-spacing-label;
-        theme-label: root.rd-theme-label;
-        themes: root.rd-themes;
-        font-label: root.rd-font-label;
-        fonts: root.rd-fonts;
-        main-label: root.w-close;
         close-label: root.w-close;
+        size-label: root.rd-size-label;
+        font-label: root.rd-font-label;
+        spacing-label: root.rd-spacing-label;
+        keep-label: root.rd-keep-label;
+        line: root.rd-line;
+        fonts: root.rd-fonts;
+        spacings: root.rd-spacings;
         size <=> root.rd-size;
-        spacing <=> root.rd-spacing;
-        theme <=> root.rd-theme;
         font <=> root.rd-font;
-        look-changed(s, l, t, f) => { root.rd-look(s, l, t, f); }
-        main => { root.dialog = 0; }
+        spacing <=> root.rd-spacing;
+        keep-on <=> root.rd-keep-on;
+        changed(s, f, l, k) => { root.rd-look(s, f, l, k); }
         closed => { root.dialog = 0; }
     }
     if root.dialog == 11: Dialog {
