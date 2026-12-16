@@ -719,7 +719,9 @@ pub fn check_now(
             if asked {
                 say(
                     win,
-                    &if done.new > 0 {
+                    &if done.new == 1 {
+                        w("nw_checked_new_one")
+                    } else if done.new > 1 {
                         fill("nw_checked_new", &[&done.new.to_string()])
                     } else {
                         w("nw_checked_none")
@@ -1304,6 +1306,15 @@ pub fn story_step(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, by: i32) 
 
 // ---------------------------------------------------------------- a feed's screen
 
+/// "About 3 posts a day", with the small numbers in words that read right.
+fn posts_a_day(per_day: f64) -> String {
+    match per_day.round() as i64 {
+        0 => w("nw_about_a_day_few"),
+        1 => w("nw_about_a_day_one"),
+        n => fill("nw_about_a_day", &[&n.to_string()]),
+    }
+}
+
 /// A feed's own screen (handover 5.5): its stories under day labels.
 pub fn show_feed(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str) {
     let all = st.k.all();
@@ -1318,10 +1329,11 @@ pub fn show_feed(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str)
     let per_day = cache.info.get(key).map(|i| i.per_day).unwrap_or(0.0);
     let (checked, _) = feed_line(&cache, key, &f.feed.url, now, &zone);
     win.set_pg_subtitle(
-        fill(
-            "nw_feed_line",
-            &[&format!("{}", per_day.round() as i64), &checked],
-        )
+        match per_day.round() as i64 {
+            0 => fill("nw_feed_line_few", &[&checked]),
+            1 => fill("nw_feed_line_one", &[&checked]),
+            n => fill("nw_feed_line", &[&n.to_string(), &checked]),
+        }
         .into(),
     );
     win.set_pg_has_more(true);
@@ -1476,10 +1488,7 @@ pub fn show_page(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) 
                 1,
                 "",
                 &f.title,
-                &fill(
-                    "nw_about_a_day",
-                    &[&format!("{}", f.per_day().round() as i64)],
-                ),
+                &posts_a_day(f.per_day()),
             ));
             items.push(item(0, "", &w("nw_latest"), ""));
             let zone = tz(phone);

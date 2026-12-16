@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-17",
   "bundles": [
     {"key": "australian-news", "name": "Australian news", "icon": "newspaper", "colour": "Green", "feeds": [
       {"name": "ABC News · Just In", "url": "https://www.abc.net.au/news/feed/51120/rss.xml"},

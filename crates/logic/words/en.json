@@ -363,6 +363,12 @@
     "nw_no_next_story": "That's the last story in this list",
     "nw_no_previous_story": "That's the first story in this list",
     "nw_pull": "Let go to check for new stories",
+    "nw_find_paused": "That website doesn't lock its connection, and Feeds without a locked connection is off. Turn it on in Settings › Privacy and security › Going online to add it.",
+    "nw_checked_new_one": "1 new story",
+    "nw_about_a_day_few": "Fewer than one post a day",
+    "nw_about_a_day_one": "About 1 post a day",
+    "nw_feed_line_few": "Fewer than one post a day · %1$s",
+    "nw_feed_line_one": "About 1 post a day · %1$s",
     "nw_shared_by": "Shared by %1$s",
     "nw_share_person": "Share with someone on Plenty Connect",
     "nw_shared_with": "Shared with %1$s. It's under their Saved › Shared with me."

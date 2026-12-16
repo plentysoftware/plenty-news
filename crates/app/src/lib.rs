@@ -885,8 +885,13 @@ fn wire(win: &NewsWindow, st: &St, phone: &Rc<dyn AppPhone>) {
         screens::page_main(&win, st, phone);
     });
     on!(on_pg_typed, |win, st, phone, t: SharedString| {
-        let _ = (win, phone);
         st.adding.text = t.to_string();
+        // typing a name narrows your own feeds and the bundles shown below the box
+        if let Some(Place::Page(id)) = st.places.last().cloned() {
+            if id == "add" {
+                screens::show_page(&win, st, phone, &id);
+            }
+        }
     });
     on!(on_fm_text, |win, st, phone, i: i32, t: SharedString| {
         let _ = phone;
