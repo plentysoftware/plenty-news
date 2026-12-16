@@ -37,6 +37,7 @@ W = {
 "nw_show_hidden": "Show hidden stories",
 "nw_hidden_today": "Hidden today",
 "nw_hidden_by": "Hidden by “%1$s”",
+"nw_hidden_none": "Nothing was hidden today.",
 "nw_feeds_down": "It has been down since %1$s.",
 "nw_see_it": "See it",
 "nw_not_in_folder": "Not in a folder",

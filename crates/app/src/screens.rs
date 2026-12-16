@@ -1628,6 +1628,9 @@ pub fn show_page(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) 
                 it.value = letter(&all.feed_name(&s.feed)).into();
                 items.push(it);
             }
+            if items.is_empty() {
+                items.push(item(2, "", &w("nw_hidden_none"), ""));
+            }
         }
         "shared" => {
             let Some((text, subject)) = st.adding.shared.clone() else {
@@ -1950,6 +1953,7 @@ fn take_shared_text(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, text: &
         Some(b) => {
             say(win, &b.words(), false);
             st.places.clear();
+            st.over_settings = false;
             win.set_screen(0);
             win.set_tab(1);
             refresh(win, st, phone);
@@ -2686,12 +2690,14 @@ pub fn opened(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     match at.as_str() {
         "add-feed" => {
             st.places.clear();
+            st.over_settings = false;
             win.set_screen(0);
             st.adding = Adding::default();
             open(win, st, phone, Place::Page("add".into()));
         }
         "saved" => {
             st.places.clear();
+            st.over_settings = false;
             win.set_screen(0);
             win.set_tab(2);
             win.set_chip(0);
@@ -2714,6 +2720,7 @@ pub fn opened(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
         }
         _ => {
             st.places.clear();
+            st.over_settings = false;
             win.set_screen(0);
             win.set_tab(0);
             refresh(win, st, phone);
