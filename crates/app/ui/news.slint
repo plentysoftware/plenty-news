@@ -35,13 +35,15 @@ component StoryRowView inherits Rectangle {
     property <length> dx: swipe.current-position.x - swipe.pressed-position.x;
     property <bool> above: root.read-on-scroll && root.absolute-position.y + root.height < root.view-top;
     changed above => { if (root.above && !root.item.read) { root.passed(root.item.id); } }
-    min-height: max(64px, PlentyTheme.touch);
+    // at least as tall as its words and picture need: the row has other children (the swipe, the touch area), so a
+    // Rectangle takes no size from its layout, and the next row was drawn over it (the Pixel check, 17 Dec 2026)
+    min-height: max(64px, PlentyTheme.touch, lay.min-height);
     background: ta.pressed ? #80808020 : root.item.selected ? PlentyTheme.accent.with-alpha(0.18) : transparent;
     accessible-role: button;
     accessible-label: root.item.title + ", " + root.item.line + (root.item.read ? "" : ", " + root.unread-word) + (root.item.selected ? ", " + root.selected-word : "");
     accessible-action-default => { root.tapped(root.item.id); }
     accessible-action-expand => { root.held(root.item.id); }
-    VerticalLayout {
+    lay := VerticalLayout {
     // the top story's picture (Cards with pictures), once it has come
     if root.item.big && root.item.has-picture: Rectangle {
         // a layout reads min and preferred sizes (not `height`), so the row grows to hold the picture
