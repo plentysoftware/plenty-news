@@ -2,7 +2,7 @@
 
 ## Version
 
-Not released. Building **0.1.0 (beta)** in Rust on Plenty Core, branch `rust`. App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101, 102, 103). A new app in the Plenty Apps family (its F-Droid repo: plenty-fdroid).
+Not released. Part B (phone check) done 17 Dec, `rust` dff6f50, Build 49891633763 green. Building **0.1.0 (beta)** in Rust on Plenty Core, branch `rust`. App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101, 102, 103). A new app in the Plenty Apps family (its F-Droid repo: plenty-fdroid).
 - **Plenty Software row (17 Dec):** Settings › Help's Plenty Software row opens plentysoftware.org (it only logged "not here yet"); `rust` 152d4ac, Build 49861729852 green. Core's `housekeeping-core` makes it work without the case (`Tapped::Open`); add `Tapped::Open(url) => phone.open_link(&url)` when this app takes that Core.
 
 ## Part A (laptop, 17 Dec 2026)
@@ -28,17 +28,42 @@ Not released. Building **0.1.0 (beta)** in Rust on Plenty Core, branch `rust`. A
   - Play in Music: Plenty Music has no hand-off through the family door yet (its door answers only Plenty Connect's questions), so Play in Music keeps opening the audio with Android. Written below.
   - Plenty Core: `main` hasn't moved since 0.29.0 (d353a3c), already in `news-core` f455435; nothing to merge.
 
-## Next (part B, on the Pixel; the main session releases)
+## Part B (Pixel 9a, 17 Dec 2026; debug build of rust 6b57f3b, Build 49873408821)
 
-1. Install the debug APK from the latest green Build (`gh run download`), check every screen against `docs/designs/` (read the screen as text first).
-2. Check pass 6 on the phone (none of it has been seen on a screen yet):
-   - pictures in a story and on the top story; Pictures › Only on Wi-Fi on mobile data, Never, a feed's own choice over Settings, Going online › Pictures in stories off; Clear stored pictures and Space used; no tracking pixel fetched (watch the network during a story with one);
-   - pull to refresh at the top of Today (the strip, the message, a second pull within 15 minutes checks nothing), and that pulling down further down the list still just scrolls;
-   - swipes on rows (each of Mark as read, Save, Like, Nothing, both ways; a hold still selects, a tap still opens), sideways in a story (next and previous, the ends' messages), Accessibility › No swiping;
-   - Mark as read when I scroll past on Today and a feed's screen (rows dim when they leave the top; nothing marked when off);
-   - the day's notification at a time two minutes ahead; Save, Mark as read and Mark all as read on notifications with News closed;
-   - Shared with me with two phones in the household (Share with someone on Plenty Connect on one, the story on the other, opened offline).
-3. The bundles' feeds on the phone (drop any that fail, write it here), read aloud with the screen off, two-phone sync, screenshots (made-up data), then release notes.
+**Checked on the phone (read as text first, screenshots of public stories only):**
+- First open, Add a feed, all five bundles (every feed of every bundle subscribed and read; all 15 also answered from the laptop), Today, Feeds (folders, tiles, counts, selecting, Sort and More menus), Saved (Saved, Liked, Shared with me tabs), History, a story (Reader view, the picture in the story, Like, Save, Text panel, ⋮ menu, Copy link, Go to, Hide), sideways swipes to the next and previous story, New folder with the colour and icon picker, Add a feed by hand, a feed's Change feed, Unsubscribe with Undo and the bin's Bring it back.
+- Settings: every page opened (Plenty Connect, Other ways to sync, Your data, Backups, Recycle bin, Feeds and updates, Reading, Today, Clean-up, Notifications, Permissions, Make it yours, Accessibility, Language and region, Format, Privacy and security, About). App lock: the setup screen opens, no PIN entered, Cancel. Going online: the plain-http switch off pauses the BoM feed and says so in Feeds with problems; back on, it checks again.
+- Pictures in stories (on Wi-Fi), pull to refresh (49 new stories; a second pull within 15 minutes said "Nothing new"), row swipes (right Mark as read, left Save, with the message), holding a row selects, Mark as read when I scroll past (Unread fell as the list scrolled).
+- Read aloud: it started (Core's speech service bound, "Reading aloud" with Stop) and stopped with Stop inside about 4 seconds.
+- The day's notification: two feeds chosen (ABC Just In and Guardian Australia), Once a day at 5:29, fired on time with one notification a feed; **Save** on one and **Mark all as read** on the other worked from the shade with News closed (Saved went to 3).
+- `feed:https://...` link opens the preview in News directly. Widgets (Today, Unread) and shortcuts (Add a feed, Saved) are registered; not put on the home screen.
+- Bundles: **no feed failed.** All 15 addresses answer (the BoM warnings feed over plain http too). `bundles.json`'s checked date is now 2026-12-17. The Queensland emergency alerts feed's address could not be found (the usual getready.qld.gov.au, disaster.qld.gov.au, qfes.qld.gov.au and qld.gov.au places have no feed page or answer 404), so it stays out of Weather and warnings.
+
+**Found and fixed (cb5f232, 3c88dfb, 5a3c103, 213551d, dff6f50; re-checked on the phone):**
+1. **Story rows were all one fixed height, so a picture, a long headline or the top story's first lines were drawn over the row below** (seen worst on the top story's picture): the row has other children (the swipe and touch handlers), so it took no height from its own layout. It now takes `lay.min-height` as Core's `Row` does (dff6f50). Re-checked on the phone: the top story and every row sit apart.
+2. **Text panel's bottom button had no word.** It says Close now.
+3. **Two feeds on one website never both got read:** ABC Top Stories and ACSC Advisories stayed "Not checked yet" for ever because the first feed of the website always won the 15 minutes. The longest-waiting feed (never checked first) now goes first, so they take turns.
+4. Typing a name in Add a feed didn't narrow your own feeds and the bundles (the typed text wasn't redrawn); it does now.
+5. Words: "1 new stories" is "1 new story"; "About 0 posts a day" is "Fewer than one post a day", "About 1 post a day" is singular.
+6. Finding an http feed while Feeds without a locked connection is off said "That website didn't answer"; it now says the switch is off and where to turn it on.
+
+**Found, not changed (for Declan or the next pass):**
+- Subscribing to the weather bundle over plain http shows no warning (the bundle list shows the address without its `http://`); the warning shows in Feeds with problems when the switch is off and on a feed found by address. Suggested: a line under a bundle feed that has no locked connection.
+- Enter on the keyboard doesn't start Find feeds in Add a feed (the button does).
+- The Text panel is Core's `ReaderPanel` (size, spacing, theme, font), not the design's list with Font, Line spacing and Keep the screen on rows; Settings › Reading has the same choices.
+- The digest's worker re-plans tomorrow's job while it runs, and WorkManager replaces itself, so the worker is logged as cancelled after it has shown the notifications (the rest of that run, clean-up and backup, is cut short). Harmless today; Core's `run_in` could keep the running job.
+- A timed job set two minutes ahead once ran late (the phone's job scheduler holds it until the app is next seen); the second one ran on time.
+- The Help row opens github.com/plentysoftware/plenty-news#help, which the phone hands to the GitHub app when it is installed.
+
+**Not checked, and why:**
+- Two-phone sync and Shared with me with a second phone: they need a server and a second phone.
+- OPML import by opening a file: News takes OPML only as a `content:` link (Android doesn't pass `file:` links on), and on this phone two other apps also answer an OPML link, so it could not be opened straight into News; rely on the tests (74 engine tests include OPML both ways).
+- Pictures › Only on Wi-Fi on mobile data, Never, a feed's own choice, and the picture cache's Clear stored pictures and Space used: only Always on Wi-Fi was tried (mobile data stays untouched); the rules are in the logic's tests.
+- Tracking pixels not fetched: not watched on the network; in the logic's tests.
+- Sideways swipe's end messages, Accessibility › No swiping, the Clear history dialog, Mark as unread, Hidden words and Watch words, Share a feed's QR code, the podcast screen, first open's Bring in a backup and Join Plenty Connect (they open the file picker or need a server).
+- Not compared screen by screen against `docs/designs/` beyond Today, Feeds, the Text panel, New folder, Settings and the Privacy page: the app was checked in the phone's light theme, the designs are dark.
+
+**After the fixes:** `rust` dff6f50, Build 49891633763 green (debug APKs), installed on the Pixel and re-checked: rows, the Text panel's Close, typing a name in Add a feed, and ABC's second feed being read in turn. The debug app was then uninstalled and the test files removed.
 
 ## Decisions made for Declan
 
