@@ -72,7 +72,7 @@ mod tests {
     fn five_bundles_all_whole_addresses() {
         let b = all();
         assert_eq!(b.len(), 5);
-        assert_eq!(checked(), "2026-12-14");
+        assert_eq!(checked(), "2026-12-17");
         assert_eq!(by_key("australian-news").unwrap().feeds.len(), 5);
         for bundle in &b {
             assert!(!bundle.feeds.is_empty());
