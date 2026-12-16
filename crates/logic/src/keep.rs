@@ -7,7 +7,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use news::model::{self, Folder, History, Like, Saved, Today};
+use news::model::{self, Folder, History, Like, Saved, Share, Today};
 use news::read::ReadBook;
 use news::COLLECTION;
 use plenty_store::Store;
@@ -273,6 +273,8 @@ pub struct Cache {
     pub sites: BTreeMap<String, i64>,
     /// What each feed's last good check said, by feed key.
     pub info: BTreeMap<String, FeedInfo>,
+    /// New stories waiting for the day's notification (Notifications › When: Once a day), by key.
+    pub digest: Vec<String>,
 }
 
 /// At most this many stories are cached.
@@ -316,6 +318,8 @@ pub struct All {
     pub saved: Vec<(String, Saved)>,
     /// History, a record per day.
     pub history: Vec<(String, History)>,
+    /// Stories other people shared with this person (Saved › Shared with me), newest first.
+    pub shared: Vec<(String, Share)>,
     /// How Today looks.
     pub today: Today,
     /// What's read.
@@ -521,6 +525,14 @@ impl Kept {
                         all.history.push((id, h));
                     }
                 }
+                // only what others shared: the ones this person sent stay theirs
+                "share" if model::ids::person(&id) != me => {
+                    if let Some(s) = model::from_value::<Share>(&data) {
+                        if s.from != me {
+                            all.shared.push((id, s));
+                        }
+                    }
+                }
                 "today" if id == model::ids::today(&me) => {
                     if let Some(t) = model::from_value::<Today>(&data) {
                         all.today = t;
@@ -543,6 +555,8 @@ impl Kept {
         all.saved
             .sort_by_key(|(_, s)| std::cmp::Reverse(s.saved_at));
         all.history.sort_by(|a, b| b.0.cmp(&a.0));
+        all.shared
+            .sort_by_key(|(_, s)| std::cmp::Reverse(s.shared_at));
         all
     }
 

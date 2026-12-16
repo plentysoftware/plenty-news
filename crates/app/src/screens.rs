@@ -13,7 +13,7 @@ use news_logic::{act, data, fetch, fill, w};
 use slint::{Color, SharedString};
 
 use crate::{
-    ask, choose, icon, later, menu, model, open, prefix, refresh, say, say_with, show_place,
+    ask, choose, icon, later, menu, model, open, pics, prefix, refresh, say, say_with, show_place,
     strings, AppPhone, FeedItem, MdBlock, NewsWindow, PageItem, Place, StoryGroup, StoryRow, Ui,
     Undo,
 };
@@ -21,6 +21,8 @@ use crate::{
 thread_local! {
     /// Stories whose full story the website wouldn't give.
     static NO_FULL: RefCell<HashSet<String>> = RefCell::new(HashSet::new());
+    /// The story on screen's pictures: (block, address).
+    static STORY_PICS: RefCell<Vec<(usize, String)>> = const { RefCell::new(Vec::new()) };
 }
 
 /// What Add a feed is showing.
@@ -103,6 +105,13 @@ pub fn words(win: &NewsWindow) {
     win.set_w_use(w("nw_use").into());
     win.set_w_cancel(w("nw_cancel").into());
     win.set_w_close(w("nw_close").into());
+    win.set_w_hour(w("plenty_core_hour").into());
+    win.set_w_minute(w("plenty_core_minute").into());
+    win.set_w_am(w("plenty_core_am").into());
+    win.set_w_pm(w("plenty_core_pm").into());
+    win.set_w_earlier(w("plenty_core_earlier").into());
+    win.set_w_later(w("plenty_core_later").into());
+    win.set_w_pull(w("nw_pull").into());
     win.set_w_settings(w("nw_settings").into());
     win.set_w_save(w("nw_save").into());
     win.set_w_more(w("nw_more").into());
@@ -166,6 +175,7 @@ fn story_row(
         read: s.read,
         big: false,
         selected: selected.contains(&s.key),
+        ..Default::default()
     }
 }
 
@@ -185,7 +195,16 @@ fn groups(st: &Ui, phone: &dyn AppPhone, all: &All, rows: &[lists::Row]) -> Vec<
         .collect()
 }
 
-/// A story as the screens need it: from the cache, else from Saved (its kept text) or Liked.
+/// The people Plenty Connect knows in the household: (person id, name).
+fn people(phone: &dyn AppPhone) -> Vec<(String, String)> {
+    phone
+        .client()
+        .filter(|c| c.is_joined())
+        .map(|c| c.people())
+        .unwrap_or_default()
+}
+
+/// A story as the screens need it: from the cache, else from Saved (its kept text), Shared with me or Liked.
 pub fn story_of(k: &Kept, cache: &Cache, all: &All, key: &str) -> Option<Cached> {
     if let Some(c) = cache.story(key) {
         return Some(c.clone());
@@ -203,6 +222,21 @@ pub fn story_of(k: &Kept, cache: &Cache, all: &All, key: &str) -> Option<Cached>
             link: Some(s.link.clone()).filter(|l| !l.is_empty()),
             author: s.author.clone(),
             time: s.published.unwrap_or(s.saved_at),
+            ..Default::default()
+        });
+    }
+    if let Some((_, s)) = all.shared.iter().find(|(id, _)| id_ends(id)) {
+        let text = k
+            .file_bytes(&s.text_hash)
+            .map(|b| String::from_utf8_lossy(&b).to_string());
+        return Some(Cached {
+            key: key.to_string(),
+            feed: s.feed.clone().unwrap_or_default(),
+            title: s.title.clone(),
+            full: text,
+            link: Some(s.link.clone()).filter(|l| !l.is_empty()),
+            author: s.author.clone(),
+            time: s.published.unwrap_or(s.shared_at),
             ..Default::default()
         });
     }
@@ -281,11 +315,28 @@ fn show_today(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
             let mut rs: Vec<StoryRow> = slint::Model::iter(&first.rows).collect();
             if let Some(top) = rs.first_mut() {
                 top.big = true;
-                top.summary = cache
-                    .story(&top.id)
+                let c = cache.story(&top.id);
+                top.summary = c
                     .map(|c| c.summary.chars().take(240).collect::<String>())
                     .unwrap_or_default()
                     .into();
+                // the top story's picture (Cards with pictures)
+                if let Some(c) =
+                    c.filter(|c| c.picture.is_some() && pics::allowed(st, phone, &c.feed))
+                {
+                    let url = pics::address(c.picture.as_deref().unwrap_or(""), c.link.as_deref());
+                    match pics::ready(&url) {
+                        Some(img) => {
+                            top.picture = img;
+                            top.has_picture = true;
+                        }
+                        None => pics::fetch(st, phone, vec![url], |win, st, phone| {
+                            if st.places.is_empty() && win.get_tab() == 0 {
+                                show_tabs(win, st, phone);
+                            }
+                        }),
+                    }
+                }
             }
             first.rows = model(rs);
         }
@@ -464,7 +515,7 @@ fn show_saved(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     win.set_chips(strings(vec![
         fill("nw_saved_n", &[&all.saved.len().to_string()]),
         fill("nw_liked_n", &[&all.likes.len().to_string()]),
-        fill("nw_shared_n", &["0"]),
+        fill("nw_shared_n", &[&all.shared.len().to_string()]),
     ]));
     let search = st.search.to_lowercase();
     let row = |key: &str, title: &str, feed: Option<&str>, time: i64| {
@@ -487,6 +538,7 @@ fn show_saved(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
             read: true,
             big: false,
             selected: st.selected.iter().any(|s| s == key),
+            ..Default::default()
         }
     };
     let rows: Vec<StoryRow> = match win.get_chip() {
@@ -503,7 +555,43 @@ fn show_saved(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 )
             })
             .collect(),
-        2 => Vec::new(),
+        2 => {
+            let people = people(phone);
+            all.shared
+                .iter()
+                .filter(|(_, s)| search.is_empty() || s.title.to_lowercase().contains(&search))
+                .map(|(id, s)| {
+                    let who = people
+                        .iter()
+                        .find(|(p, _)| *p == s.from)
+                        .map(|(_, n)| n.clone())
+                        .unwrap_or_else(|| w("plenty_share_someone"));
+                    let mut line = fill("nw_shared_by", &[&who]);
+                    if !s.feed_name.is_empty() {
+                        line = format!("{} · {line}", s.feed_name);
+                    }
+                    line.push_str(&format!(
+                        " · {}",
+                        lists::time_words(s.shared_at, now, &zone)
+                    ));
+                    StoryRow {
+                        id: news::model::ids::last(id).into(),
+                        title: s.title.clone().into(),
+                        line: line.into(),
+                        letter: letter(if s.feed_name.is_empty() {
+                            &who
+                        } else {
+                            &s.feed_name
+                        })
+                        .into(),
+                        colour: feed_colour(s.feed.as_deref().unwrap_or(&s.from)),
+                        read: true,
+                        selected: st.selected.iter().any(|x| x == news::model::ids::last(id)),
+                        ..Default::default()
+                    }
+                })
+                .collect()
+        }
         _ => all
             .saved
             .iter()
@@ -584,6 +672,7 @@ fn show_history(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
             read: true,
             big: false,
             selected: false,
+            ..Default::default()
         };
         match out.last_mut() {
             Some((l, v)) if *l == label => v.push(r),
@@ -726,13 +815,79 @@ fn md_block(b: &plenty_ui::markdown::Block) -> MdBlock {
             );
         }
         Block::Picture { alt, .. } => {
-            // pictures in stories wait for Going online › Pictures in stories (part B); the words stay
-            m.kind = 1;
+            // the picture itself comes later (pics::fetch); until then, or when pictures don't load, its words
+            m.kind = 7;
+            m.alt = alt.as_str().into();
             m.plain = alt.as_str().into();
-            m.text = styled(alt);
         }
     }
     m
+}
+
+/// A story's blocks, with its pictures where they're ready (the story's own picture first, unless the story shows
+/// it already), and the rest fetched when pictures load for its feed now.
+fn story_blocks(st: &Ui, phone: &dyn AppPhone, c: &Cached, md: &str) -> Vec<MdBlock> {
+    use plenty_ui::markdown::Block;
+    let page = c.link.as_deref();
+    let parsed = plenty_ui::markdown::blocks(md);
+    let mut srcs: Vec<(usize, String)> = Vec::new();
+    let mut blocks: Vec<MdBlock> = Vec::new();
+    if let Some(p) = c.picture.as_deref() {
+        let top = pics::address(p, page);
+        let inside = parsed
+            .iter()
+            .any(|b| matches!(b, Block::Picture { src, .. } if pics::address(src, page) == top));
+        if !inside && c.audio.is_none() {
+            srcs.push((0, top));
+            blocks.push(MdBlock {
+                kind: 7,
+                ..Default::default()
+            });
+        }
+    }
+    for b in &parsed {
+        if let Block::Picture { src, .. } = b {
+            srcs.push((blocks.len(), pics::address(src, page)));
+        }
+        blocks.push(md_block(b));
+    }
+    let show = pics::allowed(st, phone, &c.feed);
+    if show {
+        for (i, u) in &srcs {
+            if let (Some(img), Some(b)) = (pics::ready(u), blocks.get_mut(*i)) {
+                b.picture = img;
+                b.has_picture = true;
+            }
+        }
+        let key = c.key.clone();
+        let urls = srcs.iter().map(|(_, u)| u.clone()).collect();
+        STORY_PICS.with(|s| *s.borrow_mut() = srcs);
+        pics::fetch(st, phone, urls, move |win, st, _| {
+            story_pictures(win, st, &key)
+        });
+    } else {
+        STORY_PICS.with(|s| s.borrow_mut().clear());
+    }
+    blocks
+}
+
+/// Pictures that came for the story on screen, put in place without moving the page.
+fn story_pictures(win: &NewsWindow, st: &Ui, key: &str) {
+    if current_story(st).as_deref() != Some(key) {
+        return;
+    }
+    let shown = win.get_st_blocks();
+    STORY_PICS.with(|s| {
+        for (i, u) in s.borrow().iter() {
+            if let (Some(img), Some(mut b)) = (pics::ready(u), slint::Model::row_data(&shown, *i)) {
+                if !b.has_picture {
+                    b.picture = img;
+                    b.has_picture = true;
+                    slint::Model::set_row_data(&shown, *i, b);
+                }
+            }
+        }
+    });
 }
 
 fn action_tabs(liked: bool, saved: bool, podcast: bool) -> Vec<crate::Tab> {
@@ -777,10 +932,7 @@ pub fn show_story(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str
     let name = all.feed_name(&c.feed);
     let html = act::story_html(&c);
     let md = plenty_links::readable::markdown(&html);
-    let blocks: Vec<MdBlock> = plenty_ui::markdown::blocks(&md)
-        .iter()
-        .map(md_block)
-        .collect();
+    let blocks = story_blocks(st, phone, &c, &md);
     let words = plenty_ui::markdown::unmark(&md).split_whitespace().count();
     let minutes = plenty_links::readable::reading_minutes(words);
     let when = jiff::Timestamp::from_millisecond(c.time)
@@ -839,6 +991,7 @@ pub fn show_story(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str
         win.set_st_card_button(SharedString::new());
     }
     apply_reader_look(win, st, phone);
+    swipes(win, st);
     win.set_st_start(act::position(&st.k, key) as i32);
     win.set_st_go(win.get_st_go() + 1);
     phone.keep_screen_on(st.k.settings.on("keep_on"));
@@ -1012,12 +1165,141 @@ fn read_aloud(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str) {
     lines.extend(
         plenty_ui::markdown::blocks(&md)
             .iter()
+            .filter(|b| !matches!(b, plenty_ui::markdown::Block::Picture { .. }))
             .map(|b| md_block(b).plain.to_string())
             .filter(|l| !l.trim().is_empty()),
     );
     if phone.speak(&c.title, &lines) {
         win.set_st_speaking(true);
     }
+}
+
+// ---------------------------------------------------------------- swipes, pulling and scrolling past
+
+/// What swiping does now (Settings › Reading; Accessibility › No swiping wins), and Mark as read when I scroll past.
+pub fn swipes(win: &NewsWindow, st: &Ui) {
+    let s = &st.k.settings;
+    let on = !st.shared.choices.no_swiping;
+    let word = |key: &str| match s.text(key).as_str() {
+        "read" => w("nw_mark_read"),
+        "save" => w("nw_save"),
+        "like" => w("nw_like"),
+        _ => String::new(),
+    };
+    win.set_swipes(on);
+    win.set_swipe_right_word(word("swipe_right").into());
+    win.set_swipe_left_word(word("swipe_left").into());
+    win.set_read_on_scroll(s.on("read_on_scroll"));
+    win.set_st_swipe_on(on && s.on("swipe_next"));
+}
+
+/// A row swiped right or left: Mark as read (or unread again), Save or Like, as Settings › Reading says.
+pub fn story_swiped(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, right: bool) {
+    let what =
+        st.k.settings
+            .text(if right { "swipe_right" } else { "swipe_left" });
+    let all = st.k.all();
+    let cache = st.k.cache();
+    let Some(c) = story_of(&st.k, &cache, &all, id) else {
+        return;
+    };
+    let said = match what.as_str() {
+        "read" => {
+            let read = all.read.is_read(&c.feed, id);
+            act::mark_read(&st.k, phone, &[id.to_string()], !read);
+            if read {
+                "nw_swiped_unread"
+            } else {
+                "nw_swiped_read"
+            }
+        }
+        "save" => {
+            let on = !all.is_saved(id);
+            act::set_saved(&st.k, phone, id, on);
+            if on {
+                "nw_swiped_saved"
+            } else {
+                "nw_swiped_unsaved"
+            }
+        }
+        "like" => {
+            let on = !all.liked(id);
+            act::set_like(&st.k, phone, id, on);
+            if on {
+                "nw_swiped_liked"
+            } else {
+                "nw_swiped_unliked"
+            }
+        }
+        _ => return,
+    };
+    say(win, &w(said), false);
+    phone.widgets_changed();
+    refresh(win, st, phone);
+}
+
+/// A story scrolled past the top of the list (Mark as read when I scroll past): read now, dimmed where it is, and
+/// the list isn't drawn again under the finger.
+pub fn story_passed(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) {
+    if !st.k.settings.on("read_on_scroll") {
+        return;
+    }
+    let cache = st.k.cache();
+    let Some(c) = cache.story(id) else { return };
+    if st.k.all().read.is_read(&c.feed, id) {
+        return;
+    }
+    act::mark_read(&st.k, phone, &[id.to_string()], true);
+    let groups = if st.places.is_empty() {
+        win.get_groups()
+    } else {
+        win.get_pg_groups()
+    };
+    for g in slint::Model::iter(&groups) {
+        for i in 0..slint::Model::row_count(&g.rows) {
+            if let Some(mut r) = slint::Model::row_data(&g.rows, i) {
+                if r.id == id {
+                    r.read = true;
+                    slint::Model::set_row_data(&g.rows, i, r);
+                }
+            }
+        }
+    }
+    phone.widgets_changed();
+}
+
+/// Pulled down at the top of Today: a check now, still never one website more than once in 15 minutes.
+pub fn pulled(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    check_now(win, st, phone, true, None);
+}
+
+/// Swiped sideways in a story: the next (1) or previous (-1) story in the list it was opened from.
+pub fn story_step(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, by: i32) {
+    let Some(key) = current_story(st) else { return };
+    let Some(at) = st.shown.iter().position(|k| *k == key) else {
+        return;
+    };
+    let next = if by > 0 {
+        at.checked_add(1)
+    } else {
+        at.checked_sub(1)
+    };
+    let Some(next) = next.and_then(|i| st.shown.get(i)).cloned() else {
+        say(
+            win,
+            &w(if by > 0 {
+                "nw_no_next_story"
+            } else {
+                "nw_no_previous_story"
+            }),
+            false,
+        );
+        return;
+    };
+    phone.stop_speaking();
+    win.set_st_speaking(false);
+    st.places.pop();
+    open(win, st, phone, Place::Story(next));
 }
 
 // ---------------------------------------------------------------- a feed's screen
@@ -1859,6 +2141,19 @@ pub fn chose_own(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) 
         "fm_pictures" | "fm_open_in" => {
             crate::forms::chose_field(win, st, about.trim_start_matches("fm_"), i);
         }
+        "share_person" => {
+            let me = crate::joined(phone).map(|(id, _)| id).unwrap_or_default();
+            let chosen = people(phone).into_iter().filter(|(p, _)| *p != me).nth(i);
+            let key = current_story(st);
+            let cache = st.k.cache();
+            if let (Some((to, name)), Some(key)) = (chosen, key) {
+                if let Some(c) = story_of(&st.k, &cache, &all, &key) {
+                    if act::share_story(&st.k, phone, &key, &to, &c) {
+                        say(win, &fill("nw_shared_with", &[&name]), false);
+                    }
+                }
+            }
+        }
         "sort_feeds" => {
             st.feeds_sort = ["order", "az", "unread", "updated"]
                 .get(i)
@@ -1963,6 +2258,10 @@ pub fn more_tapped(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 ("aloud", w("nw_read_aloud"), false, false),
                 ("copy_link", w("nw_copy_link"), false, false),
             ];
+            let me = crate::joined(phone).map(|(id, _)| id).unwrap_or_default();
+            if people(phone).iter().any(|(p, _)| *p != me) {
+                r.push(("share_person", w("nw_share_person"), false, false));
+            }
             if all.feed(&feed).is_some() {
                 r.push(("go_feed", fill("nw_go_to", &[&name]), false, false));
                 r.push((
@@ -2058,6 +2357,17 @@ pub fn menu_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, a: &str)
         "aloud" => {
             if let Some(k) = story {
                 read_aloud(win, st, phone, &k);
+            }
+        }
+        "share_person" => {
+            let me = crate::joined(phone).map(|(id, _)| id).unwrap_or_default();
+            let names: Vec<String> = people(phone)
+                .into_iter()
+                .filter(|(p, _)| *p != me)
+                .map(|(_, n)| n)
+                .collect();
+            if !names.is_empty() {
+                choose(win, st, "share_person", &w("nw_share_person"), names, 0);
             }
         }
         "copy_link" => {
