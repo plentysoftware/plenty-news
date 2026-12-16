@@ -285,11 +285,15 @@ fn get_one(
     net.get(address, MAX_FEED_BYTES as u64, plain.as_deref(), headers)
 }
 
-/// The notifications for new stories (handover 5.31): feeds chosen in Change feed, and watch words.
+/// The notifications for new stories (handover 5.31): feeds chosen in Change feed, and watch words. With
+/// Notifications › When: Once a day, the chosen feeds' new stories wait for the day's notification ([`digest`]);
+/// watch words always tell straight away.
 fn notify(k: &Kept, phone: &dyn Phone, fresh: &[(String, Vec<Cached>)]) {
     let all = k.all();
     let s = &k.settings;
     let watch = s.words("watch_words");
+    let daily = s.text("notify_when") == "daily";
+    let mut waiting: Vec<String> = Vec::new();
     for (feed, new) in fresh {
         let Some(row) = all.feed(feed) else { continue };
         let name = row.feed.name.clone();
@@ -311,35 +315,179 @@ fn notify(k: &Kept, phone: &dyn Phone, fresh: &[(String, Vec<Cached>)]) {
                     title: crate::fill("nw_note_watch", &[&word.word, &name]),
                     text: c.title.clone(),
                     open: format!("story:{}", c.key),
+                    actions: one_story_buttons(&c.key),
                 });
             }
         }
-        if !(row.feed.notify && s.on("notify_new") && s.text("notify_when") == "posted") {
+        if !(row.feed.notify && s.on("notify_new")) {
             continue;
         }
-        let Some(first) = new.first() else { continue };
-        let (title, text) = if new.len() == 1 {
-            (crate::fill("nw_note_new", &[&name]), first.title.clone())
-        } else {
-            (
-                crate::fill("nw_note_new_many", &[&new.len().to_string(), &name]),
-                crate::fill(
-                    "nw_note_and_more",
-                    &[&first.title, &(new.len() - 1).to_string()],
-                ),
-            )
-        };
-        phone.show(&Notice {
+        if daily {
+            waiting.extend(new.iter().map(|c| c.key.clone()));
+            continue;
+        }
+        let refs: Vec<&Cached> = new.iter().collect();
+        if let Some(n) = feed_notice(feed, &name, &refs) {
+            phone.show(&n);
+        }
+    }
+    if !waiting.is_empty() {
+        k.change_cache(|c| {
+            for key in waiting {
+                if !c.digest.contains(&key) {
+                    c.digest.push(key);
+                }
+            }
+        });
+    }
+}
+
+/// Save · Mark as read, for a notification about one story.
+fn one_story_buttons(key: &str) -> Vec<(String, String)> {
+    vec![
+        (format!("save:{key}"), crate::w("nw_save")),
+        (format!("read:{key}"), crate::w("nw_mark_read")),
+    ]
+}
+
+/// At most this many stories are named in a Mark all as read button.
+const MAX_IN_BUTTON: usize = 100;
+
+/// A feed's notification of its new stories: "New from ABC News" / the headline · Save · Mark as read; or "3 new
+/// stories from LWN.net" / "[first headline] and 2 more" · Mark all as read.
+fn feed_notice(feed: &str, name: &str, new: &[&Cached]) -> Option<Notice> {
+    let first = new.first()?;
+    Some(if new.len() == 1 {
+        Notice {
             id: note_id(feed),
             channel: "news.new".into(),
-            title,
-            text,
-            open: if new.len() == 1 {
-                format!("story:{}", first.key)
-            } else {
-                format!("feed:{feed}")
-            },
-        });
+            title: crate::fill("nw_note_new", &[name]),
+            text: first.title.clone(),
+            open: format!("story:{}", first.key),
+            actions: one_story_buttons(&first.key),
+        }
+    } else {
+        let keys: Vec<&str> = new
+            .iter()
+            .take(MAX_IN_BUTTON)
+            .map(|c| c.key.as_str())
+            .collect();
+        Notice {
+            id: note_id(feed),
+            channel: "news.new".into(),
+            title: crate::fill("nw_note_new_many", &[&new.len().to_string(), name]),
+            text: crate::fill(
+                "nw_note_and_more",
+                &[&first.title, &(new.len() - 1).to_string()],
+            ),
+            open: format!("feed:{feed}"),
+            actions: vec![(format!("read:{}", keys.join(",")), crate::w("nw_mark_all"))],
+        }
+    })
+}
+
+/// The day's notification (Notifications › When: Once a day): the chosen feeds' new stories since the last one, still
+/// unread, one notification a feed. How many were shown.
+pub fn digest(k: &Kept, phone: &dyn Phone) -> usize {
+    let s = &k.settings;
+    let mut waiting = Vec::new();
+    k.change_cache(|c| waiting = std::mem::take(&mut c.digest));
+    if !(s.on("notify_new") && s.text("notify_when") == "daily") {
+        return 0;
+    }
+    let all = k.all();
+    let cache = k.cache();
+    let mut shown = 0;
+    for row in &all.feeds {
+        if !row.feed.notify {
+            continue;
+        }
+        let mut new: Vec<&Cached> = waiting
+            .iter()
+            .filter_map(|key| cache.story(key))
+            .filter(|c| c.feed == row.key && !all.read.is_read(&c.feed, &c.key))
+            .collect();
+        new.sort_by_key(|c| std::cmp::Reverse(c.time));
+        if let Some(n) = feed_notice(&row.key, &row.feed.name, &new) {
+            phone.show(&n);
+            shown += 1;
+        }
+    }
+    shown
+}
+
+/// Seconds from `now` (ms) to the next `time` ("07:00", the phone's time zone) — later today, else tomorrow.
+pub fn secs_until(now: i64, zone: &jiff::tz::TimeZone, time: &str) -> i64 {
+    let (h, m) = time
+        .split_once(':')
+        .and_then(|(h, m)| Some((h.trim().parse::<i8>().ok()?, m.trim().parse::<i8>().ok()?)))
+        .filter(|(h, m)| (0..24).contains(h) && (0..60).contains(m))
+        .unwrap_or((7, 0));
+    let Ok(t) = jiff::Timestamp::from_millisecond(now) else {
+        return 24 * 3600;
+    };
+    let here = t.to_zoned(zone.clone());
+    let at = |d: jiff::civil::Date| {
+        d.at(h, m, 0, 0)
+            .to_zoned(zone.clone())
+            .map(|z| z.timestamp().as_millisecond())
+            .ok()
+    };
+    let today = at(here.date()).filter(|ms| *ms > now);
+    let next = today.or_else(|| here.date().tomorrow().ok().and_then(at));
+    next.map_or(24 * 3600, |ms| ((ms - now) / 1000).max(60))
+}
+
+/// Plans the day's notification at Settings › Notifications › Time (when Once a day is chosen).
+pub fn plan_digest(k: &Kept, phone: &dyn Phone) {
+    let s = &k.settings;
+    if s.on("notify_new") && s.text("notify_when") == "daily" {
+        let secs = secs_until(
+            phone.now(),
+            &crate::phone::tz(phone),
+            &s.text("notify_time"),
+        );
+        phone.run_in(crate::phone::jobs::DIGEST, secs);
+    }
+}
+
+/// What a notification's button asks: Save one story, or mark stories as read.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Button {
+    /// Save this story.
+    Save(String),
+    /// Mark these stories as read.
+    Read(Vec<String>),
+}
+
+/// A notification's button, from its id (`save:<story>`, `read:<story>,<story>…`).
+pub fn button(id: &str) -> Option<Button> {
+    let (what, keys) = id.split_once(':')?;
+    let keys: Vec<String> = keys
+        .split(',')
+        .map(str::trim)
+        .filter(|k| !k.is_empty())
+        .map(String::from)
+        .collect();
+    match what {
+        "save" => keys.into_iter().next().map(Button::Save),
+        "read" if !keys.is_empty() => Some(Button::Read(keys)),
+        _ => None,
+    }
+}
+
+/// Does what a notification's button asks (away from the screen): true when something changed.
+pub fn press(k: &Kept, phone: &dyn Phone, id: &str) -> bool {
+    match button(id) {
+        Some(Button::Save(key)) => {
+            crate::act::set_saved(k, phone, &key, true);
+            true
+        }
+        Some(Button::Read(keys)) => {
+            crate::act::mark_read(k, phone, &keys, true);
+            true
+        }
+        None => false,
     }
 }
 
@@ -493,6 +641,10 @@ pub fn clean_up(k: &mut Kept, phone: &dyn Phone) -> usize {
             let _ = k.store.delete(news::COLLECTION, id, now);
         }
     }
+    crate::pictures::trim(
+        &crate::pictures::dir_of(k),
+        crate::pictures::MAX_CACHE_BYTES,
+    );
     k.state.cleaned = now;
     let _ = k.save();
     gone
@@ -536,6 +688,71 @@ mod tests {
         assert_eq!(check(&k, &p, &net, true, None).feeds, 0);
         p.now.set(p.now.get() + 16 * 60_000);
         assert_eq!(check(&k, &p, &net, true, None).new, 0);
+    }
+
+    #[test]
+    fn notifications_have_buttons_and_once_a_day_waits() {
+        let (_d, mut k, p) = Fake::kept();
+        crate::act::me(&mut k, &p, None);
+        let mut net = FakeNet::default();
+        net.page("https://news.example/feed", RSS, "application/rss+xml");
+        let key = crate::act::subscribe(
+            &mut k,
+            &p,
+            "https://news.example/feed",
+            "Made-up",
+            None,
+            false,
+            false,
+        )
+        .unwrap();
+        crate::act::change_feed(&k, &p, &key, |f| f.notify = true);
+        k.settings.set("notify_when", serde_json::json!("daily"));
+        k.settings.set("notify_time", serde_json::json!("18:30"));
+        assert_eq!(check(&k, &p, &net, true, None).new, 2);
+        // nothing yet: the two stories wait for the day's notification
+        assert!(p.shown.borrow().iter().all(|n| n.channel != "news.new"));
+        assert_eq!(k.cache().digest.len(), 2);
+        plan_digest(&k, &p);
+        // 1_797_375_600_000 is 9 am in Brisbane: 18:30 is 9.5 hours away
+        assert!(p.jobs().contains(&format!("digest@{}", 9 * 3600 + 1800)));
+        // one story read meanwhile is left out
+        let first = k.cache().stories[0].key.clone();
+        crate::act::mark_read(&k, &p, std::slice::from_ref(&first), true);
+        assert_eq!(digest(&k, &p), 1);
+        let n = p.shown.borrow().last().cloned().unwrap();
+        assert_eq!(n.channel, "news.new");
+        assert_eq!(n.actions.len(), 2);
+        assert_eq!(
+            button(&n.actions[0].0),
+            Some(Button::Save(n.open[6..].to_string()))
+        );
+        assert!(k.cache().digest.is_empty());
+        // its buttons: Save, then Mark as read
+        assert!(press(&k, &p, &n.actions[0].0));
+        assert!(k.all().is_saved(&n.open[6..]));
+        assert!(press(&k, &p, &n.actions[1].0));
+        assert!(k.all().read.is_read(&key, &n.open[6..]));
+        assert!(!press(&k, &p, "open:x"));
+        assert_eq!(digest(&k, &p), 0);
+    }
+
+    #[test]
+    fn buttons_and_times_read_safely() {
+        assert_eq!(
+            button("read:a1,b2"),
+            Some(Button::Read(vec!["a1".into(), "b2".into()]))
+        );
+        assert_eq!(button("read:"), None);
+        assert_eq!(button("save"), None);
+        let z = jiff::tz::TimeZone::get("Australia/Brisbane").unwrap();
+        // 9 am in Brisbane
+        let nine = 1_797_375_600_000;
+        assert_eq!(secs_until(nine, &z, "09:00"), 24 * 3600);
+        assert_eq!(secs_until(nine, &z, "10:15"), 3600 + 900);
+        assert_eq!(secs_until(nine, &z, "08:00"), 23 * 3600);
+        // a broken time is 7 am
+        assert_eq!(secs_until(nine, &z, "soon"), 22 * 3600);
     }
 
     #[test]

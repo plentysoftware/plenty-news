@@ -9,6 +9,24 @@ use plenty_ui::settings::{ids, App, Page, Row, Section, Value};
 use crate::keep::Settings;
 use crate::{fill, w};
 
+/// The day's notification time (Notifications › Time), in minutes after midnight (7 am when unreadable).
+pub fn notify_minutes(s: &Settings) -> u32 {
+    s.text("notify_time")
+        .split_once(':')
+        .and_then(|(h, m)| Some((h.trim().parse::<u32>().ok()?, m.trim().parse::<u32>().ok()?)))
+        .filter(|(h, m)| *h < 24 && *m < 60)
+        .map_or(7 * 60, |(h, m)| h * 60 + m)
+}
+
+/// Keeps the day's notification time ("07:30").
+pub fn set_notify_minutes(s: &mut Settings, minutes: u32) {
+    let m = minutes % (24 * 60);
+    s.set(
+        "notify_time",
+        serde_json::json!(format!("{:02}:{:02}", m / 60, m % 60)),
+    );
+}
+
 /// Feeds and updates.
 pub const FEEDS: &str = "nw_feeds_updates";
 /// Hidden words.
@@ -139,6 +157,8 @@ pub struct Extra<'a> {
     pub notifying: usize,
     /// Hidden stories today.
     pub hidden_today: usize,
+    /// Times on a 24-hour clock (Format).
+    pub h24: bool,
 }
 
 fn word_rows(s: &Settings, key: &str, x: &Extra<'_>, remove_id: &'static str) -> Vec<Row> {
@@ -489,6 +509,18 @@ pub fn own_page(id: &str, s: &Settings, x: &Extra<'_>) -> Option<Page> {
                             "notify_when",
                             &[("posted", "nw_as_posted"), ("daily", "nw_once_a_day")],
                         ),
+                    ]
+                    .into_iter()
+                    .chain((s.text("notify_when") == "daily").then(|| {
+                        plenty_ui::settings::make::time(
+                            &w("nw_notify_time"),
+                            None,
+                            "nw_notify_time",
+                            notify_minutes(s),
+                            x.h24,
+                        )
+                    }))
+                    .chain([
                         opens(&w("nw_watch"), "bell", WATCH),
                         toggle(
                             &w("nw_notify_reading"),
@@ -497,7 +529,8 @@ pub fn own_page(id: &str, s: &Settings, x: &Extra<'_>) -> Option<Page> {
                             s.on("notify_reading"),
                             Some(&w("nw_notify_reading_line")),
                         ),
-                    ],
+                    ])
+                    .collect(),
                 ),
                 section(
                     None,
@@ -623,6 +656,7 @@ mod tests {
             space: "0 MB".into(),
             notifying: 0,
             hidden_today: 0,
+            h24: false,
         };
         for id in [
             FEEDS,
@@ -648,6 +682,29 @@ mod tests {
         assert!(set_today(&mut t, "today.big_top", &Value::Bool(false)));
         assert!(!t.big_top);
         assert_eq!(app().own.len(), 1);
+        // Once a day brings its Time row, 7 am at first
+        let has_time = |s: &Settings| {
+            own_page(ids::NOTIFICATIONS, s, &x)
+                .into_iter()
+                .flat_map(|p| p.sections)
+                .flat_map(|x| x.rows)
+                .any(|r| {
+                    matches!(
+                        r,
+                        Row::Action {
+                            id: "nw_notify_time",
+                            ..
+                        }
+                    )
+                })
+        };
+        assert!(!has_time(&s));
+        assert!(set(&mut s, "notify_when", &Value::Text("daily".into())));
+        assert!(has_time(&s));
+        assert_eq!(notify_minutes(&s), 7 * 60);
+        set_notify_minutes(&mut s, 18 * 60 + 5);
+        assert_eq!(s.text("notify_time"), "18:05");
+        assert_eq!(notify_minutes(&s), 18 * 60 + 5);
         for key in [
             "nw_set_feeds",
             "nw_set_reading",

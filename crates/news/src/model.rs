@@ -136,6 +136,47 @@ pub struct Saved {
     pub extra: Extra,
 }
 
+/// A story shared with people through Plenty Connect (handover §8.7, §9.2): `<personId>.share.<toPersonId>.<storyKey>`,
+/// shared with that person only (Plenty Connect's `people:` sharing); it shows under their Saved › Shared with me.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct Share {
+    /// The headline.
+    pub title: String,
+    /// The story's page.
+    #[serde(default)]
+    pub link: String,
+    /// The sharer's feed's key (None: a page from the web).
+    #[serde(default)]
+    pub feed: Option<String>,
+    /// The feed's name, as the sharer sees it (the person shared with may not follow it).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub feed_name: String,
+    /// The writer.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub author: Option<String>,
+    /// When it was posted.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub published: Option<i64>,
+    /// When it was shared.
+    #[serde(default)]
+    pub shared_at: i64,
+    /// The full text's file (by hash).
+    #[serde(default)]
+    pub text_hash: String,
+    /// The pictures' files (by hash).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub picture_hashes: Vec<String>,
+    /// Who shared it (their person id).
+    #[serde(default)]
+    pub from: String,
+    /// Who it's shared with (person ids).
+    #[serde(default)]
+    pub to: Vec<String>,
+    /// Fields this version doesn't know.
+    #[serde(flatten)]
+    pub extra: Extra,
+}
+
 /// One story in History.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
 pub struct Opened {
@@ -237,6 +278,14 @@ pub mod ids {
     pub fn saved(person: &str, story: &str) -> String {
         format!("{person}.saved.{story}")
     }
+    /// A story shared with one person.
+    pub fn share(person: &str, to: &str, story: &str) -> String {
+        format!("{person}.share.{to}.{story}")
+    }
+    /// The person whose record it is (the id's first part).
+    pub fn person(id: &str) -> &str {
+        id.split('.').next().unwrap_or(id)
+    }
     /// A day of History (`yyyymmdd`).
     pub fn history(person: &str, day: &str) -> String {
         format!("{person}.history.{day}")
@@ -267,6 +316,22 @@ mod tests {
         assert_eq!(kind_of(&back), "feed");
         // a login is never written in the clear: only the sealed text is kept
         assert!(back.get("login").is_none());
+    }
+
+    #[test]
+    fn a_share_keeps_who_and_the_story_key_last() {
+        let id = ids::share("per_me0000001", "per_emily0001", "0a1b2c3d4e5f60718293a4b5");
+        assert_eq!(ids::last(&id), "0a1b2c3d4e5f60718293a4b5");
+        assert_eq!(ids::person(&id), "per_me0000001");
+        let v = json!({"kind":"share","title":"Dam levels rise","link":"https://news.example/a","from":"per_me0000001","to":["per_emily0001"],"sharedAt":1,"shared_at":5,"later":true});
+        let s: Share = from_value(&v).unwrap();
+        assert_eq!(
+            (s.from.as_str(), s.to.len(), s.shared_at),
+            ("per_me0000001", 1, 5)
+        );
+        let back = to_value("share", &s);
+        assert_eq!(back["later"], json!(true));
+        assert_eq!(kind_of(&back), "share");
     }
 
     #[test]

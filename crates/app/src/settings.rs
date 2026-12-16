@@ -14,6 +14,59 @@ use crate::{
     AppPhone, BinItem, NewsWindow, Ui, Undo, APP_ICON,
 };
 
+thread_local! {
+    /// The time being picked (Notifications › Time).
+    static PICKING: std::cell::Cell<plenty_ui::pick::Time> =
+        const { std::cell::Cell::new(plenty_ui::pick::Time { hour: 7, minute: 0 }) };
+}
+
+fn show_time(win: &NewsWindow, h24: bool) {
+    let shown = PICKING.with(std::cell::Cell::get).shown(h24);
+    win.set_tm_hour(shown.hour.into());
+    win.set_tm_minute(shown.minute.into());
+    win.set_tm_pm(shown.pm);
+    win.set_tm_words(shown.words.into());
+    win.set_tm_h24(h24);
+}
+
+/// Opens the time picker for the day's notification.
+fn pick_time(win: &NewsWindow, st: &Ui, phone: &dyn AppPhone) {
+    let m = news_logic::pages::notify_minutes(&st.k.settings);
+    PICKING.with(|p| p.set(plenty_ui::pick::Time::new(m / 60, m % 60)));
+    win.set_tm_title(w("nw_notify_time").into());
+    show_time(win, st.h24(phone));
+    win.set_dialog(15);
+}
+
+/// The time picker's arrows.
+pub fn time_step(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, part: i32, by: i32) {
+    PICKING.with(|p| {
+        let mut t = p.get();
+        t.step(part, by);
+        p.set(t);
+    });
+    show_time(win, st.h24(phone));
+}
+
+/// The time picker's am or pm.
+pub fn time_half(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, pm: bool) {
+    PICKING.with(|p| {
+        let mut t = p.get();
+        t.set_pm(pm);
+        p.set(t);
+    });
+    show_time(win, st.h24(phone));
+}
+
+/// The time picked: kept, and the day's notification planned for it.
+pub fn time_done(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    let t = PICKING.with(std::cell::Cell::get);
+    news_logic::pages::set_notify_minutes(&mut st.k.settings, t.hour * 60 + t.minute);
+    let _ = st.k.save();
+    news_logic::fetch::plan_digest(&st.k, phone);
+    show_settings(win, st, phone);
+}
+
 /// Shows the Settings page Nav is on.
 pub fn show_settings(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let p = st.page(phone);
@@ -37,6 +90,7 @@ pub fn show_settings(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
         space: String::new(),
         notifying: 0,
         hidden_today: 0,
+        h24: false,
     };
     let icon = st.nav.header_icon(&st.shared, &st.ctx(phone), &|id| {
         news_logic::pages::own_page(id, s, &x)
@@ -153,6 +207,10 @@ pub fn set_value(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str,
         if key == "notify_new" && matches!(v, Value::Bool(true)) {
             phone.ask("notifications");
         }
+        if matches!(key, "notify_new" | "notify_when") {
+            let _ = st.k.save();
+            news_logic::fetch::plan_digest(&st.k, phone);
+        }
         if key.starts_with("send_") {
             phone.run_job(jobs::SYNC, true);
         }
@@ -237,8 +295,11 @@ fn settings_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             }
         }
         "nw_space" | "nw_stored" => stored(win, st),
+        "nw_notify_time" => pick_time(win, st, phone),
         "nw_clear_cache" => {
-            st.k.change_cache(|c| c.stories.clear());
+            // Clear stored pictures: they download again when a story is opened (stories stay)
+            news_logic::pictures::clear(&news_logic::pictures::dir_of(&st.k));
+            crate::pics::forget();
             say(win, &w("nw_cleared_cache"), false);
             show_settings(win, st, phone);
         }

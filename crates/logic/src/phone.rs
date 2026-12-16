@@ -17,6 +17,9 @@ pub struct Notice {
     pub text: String,
     /// The place a tap opens (`story:<key>`, `today`).
     pub open: String,
+    /// Up to three buttons, each (its id, its words): `save:<story>`, `read:<story>,<story>…` (see
+    /// [`crate::fetch::button`]).
+    pub actions: Vec<(String, String)>,
 }
 
 /// The notification channels: (id, words key).
@@ -42,6 +45,9 @@ pub trait Phone {
     fn hide(&self, _id: i32) {}
     /// Runs a background job soon (`sync` a few seconds after a change).
     fn run_job(&self, _job: &str, _network: bool) {}
+    /// Runs a background job once, in `secs` seconds (the day's notification at its time), replacing one already
+    /// waiting.
+    fn run_in(&self, _job: &str, _secs: i64) {}
     /// Runs a background job every `minutes` (0 stops it), only on Wi-Fi or while charging when asked.
     fn every(&self, _job: &str, _minutes: i64, _wifi: bool, _charging: bool) {}
     /// Draws the widgets again.
@@ -71,6 +77,8 @@ pub mod jobs {
     pub const CHECK: &str = "check";
     /// The daily backup and clean-up.
     pub const DAILY: &str = "daily";
+    /// The day's notification of new stories (Settings › Notifications › When: Once a day).
+    pub const DIGEST: &str = "digest";
 }
 
 /// One answer from the network: never followed, every hop checked by the logic.

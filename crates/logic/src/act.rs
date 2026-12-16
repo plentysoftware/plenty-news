@@ -3,7 +3,7 @@
 //! as read with Undo, Like and Save (the full text kept on the phone), History and Clear history, hidden words and How
 //! Today looks. Each change is kept at once and Plenty Connect is asked to sync a few seconds later.
 
-use news::model::{self, ids, Folder, History, Like, Opened, Saved, Today};
+use news::model::{self, ids, Folder, History, Like, Opened, Saved, Share, Today};
 use news::read::{Mark, Marked};
 use serde_json::{json, Value};
 
@@ -367,6 +367,43 @@ pub fn set_saved(k: &Kept, phone: &dyn Phone, key: &str, on: bool) {
     changed(phone);
 }
 
+/// Shares a story with one person through Plenty Connect (handover §8.7): a `share` record with the story's text,
+/// shared with that person only, view only. It shows under their Saved › Shared with me. False when the story isn't
+/// here.
+pub fn share_story(k: &Kept, phone: &dyn Phone, key: &str, to: &str, c: &Cached) -> bool {
+    if key.is_empty() || to.is_empty() {
+        return false;
+    }
+    let me = k.me();
+    let id = ids::share(&me, to, key);
+    let html = story_html(c);
+    let text_hash = k.keep_bytes(html.as_bytes()).unwrap_or_default();
+    let all = k.all();
+    let s = Share {
+        title: c.title.clone(),
+        link: c.link.clone().unwrap_or_default(),
+        feed: Some(c.feed.clone()).filter(|f| !f.is_empty()),
+        feed_name: all.feed_name(&c.feed),
+        author: c.author.clone(),
+        published: Some(c.time),
+        shared_at: phone.now(),
+        text_hash,
+        from: me,
+        to: vec![to.to_string()],
+        ..Default::default()
+    };
+    if k.put(&id, model::to_value("share", &s), phone.now())
+        .is_err()
+    {
+        return false;
+    }
+    let _ = k
+        .store
+        .set_share(news::COLLECTION, &id, &format!("people:{to}=view"));
+    changed(phone);
+    true
+}
+
 /// Saves a page shared into News (Save to read later): a story of its own under Saved, "· from the web".
 pub fn save_page(k: &Kept, phone: &dyn Phone, url: &str, title: &str, html: &str) -> String {
     let me = k.me();
@@ -613,6 +650,45 @@ mod tests {
         clear_history(&k, &p);
         assert!(k.all().history.is_empty());
         assert!(k.all().liked("a"), "clearing history keeps likes");
+    }
+
+    #[test]
+    fn a_story_shared_shows_for_the_other_person_only() {
+        let (_d, mut k, p) = Fake::kept();
+        let me = crate::act::me(&mut k, &p, None);
+        let c = Cached {
+            key: "0a1b2c3d4e5f60718293a4b5".into(),
+            feed: "f1".into(),
+            title: "Dam levels rise".into(),
+            summary: "The first lines.".into(),
+            link: Some("https://news.example/a".into()),
+            time: 5,
+            ..Default::default()
+        };
+        assert!(share_story(&k, &p, &c.key, "per_emily0001", &c));
+        let id = ids::share(&me, "per_emily0001", &c.key);
+        assert_eq!(k.share_of(&id), "people:per_emily0001=view");
+        // the sender doesn't see their own share under Shared with me
+        assert!(k.all().shared.is_empty());
+        // one from Emily does show, with its text kept
+        let theirs = Share {
+            title: "Cyclone watch".into(),
+            from: "per_emily0001".into(),
+            to: vec![me.clone()],
+            shared_at: 9,
+            text_hash: k.keep_bytes(b"<p>Coast warned.</p>").unwrap(),
+            ..Default::default()
+        };
+        k.put(
+            &ids::share("per_emily0001", &me, "b1"),
+            model::to_value("share", &theirs),
+            9,
+        )
+        .unwrap();
+        let all = k.all();
+        assert_eq!(all.shared.len(), 1);
+        assert_eq!(all.shared[0].1.title, "Cyclone watch");
+        assert!(!share_story(&k, &p, "", "per_emily0001", &c));
     }
 
     #[test]

@@ -34,6 +34,7 @@ plenty_ui::lock_glue!(NewsWindow);
 #[cfg(target_os = "android")]
 mod android;
 mod forms;
+mod pics;
 mod screens;
 mod settings;
 
@@ -80,6 +81,10 @@ pub trait AppPhone: Phone {
     /// The network.
     fn net(&self) -> Option<Arc<dyn Net>> {
         None
+    }
+    /// On Wi-Fi (or another connection that isn't metered), for Pictures › Only on Wi-Fi.
+    fn unmetered(&self) -> bool {
+        true
     }
     /// Android's share sheet with files: (name, type, bytes) each.
     fn share_files(&self, _files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
@@ -330,9 +335,14 @@ impl Ui {
             today: &all.today,
             folders: &folders,
             scopes: &scopes,
-            space: format!("{:.1} MB", bytes as f64 / 1_048_576.0),
+            space: format!(
+                "{:.1} MB",
+                (bytes + news_logic::pictures::size(&news_logic::pictures::dir_of(&self.k))) as f64
+                    / 1_048_576.0
+            ),
             notifying: all.feeds.iter().filter(|f| f.feed.notify).count(),
             hidden_today: news::lists::hidden_today(&stories, &hidden_words).len(),
+            h24: self.h24(phone),
         };
         self.nav
             .page(&self.shared, &self.ctx(phone), &|id| match id {
@@ -342,6 +352,12 @@ impl Ui {
                 other => settings::other_sync_page(phone, other)
                     .or_else(|| news_logic::pages::own_page(other, s, &x)),
             })
+    }
+
+    /// Times on a 24-hour clock (Settings › Format, else the phone's region).
+    fn h24(&self, phone: &dyn AppPhone) -> bool {
+        plenty_ui::region::Region::new(self.shared.region.clone(), &phone.country(), None, None)
+            .use_24_hour()
     }
 
     /// App lock, kept beside the shared settings.
@@ -463,6 +479,7 @@ pub(crate) fn say_with(win: &NewsWindow, text: &str, button: &str) {
 /// Everything shown, again.
 pub(crate) fn refresh(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     apply_look(win, st, phone);
+    screens::swipes(win, st);
     match st.places.last().cloned() {
         None => screens::show_tabs(win, st, phone),
         Some(Place::Feed(key)) => screens::show_feed(win, st, phone, &key),
@@ -786,6 +803,31 @@ fn wire(win: &NewsWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     });
     on!(on_story_held, |win, st, phone, id: SharedString| {
         screens::story_held(&win, st, phone, &id);
+    });
+    on!(on_story_swiped, |win,
+                          st,
+                          phone,
+                          id: SharedString,
+                          right: bool| {
+        screens::story_swiped(&win, st, phone, &id, right);
+    });
+    on!(on_story_passed, |win, st, phone, id: SharedString| {
+        screens::story_passed(&win, st, phone, &id);
+    });
+    on!(on_pulled, |win, st, phone| {
+        screens::pulled(&win, st, phone);
+    });
+    on!(on_st_step, |win, st, phone, by: i32| {
+        screens::story_step(&win, st, phone, by);
+    });
+    on!(on_tm_step, |win, st, phone, part: i32, by: i32| {
+        settings::time_step(&win, st, phone, part, by);
+    });
+    on!(on_tm_half, |win, st, phone, pm: bool| {
+        settings::time_half(&win, st, phone, pm);
+    });
+    on!(on_tm_done, |win, st, phone| {
+        settings::time_done(&win, st, phone);
     });
     on!(on_feed_tapped, |win, st, phone, id: SharedString| {
         screens::feed_tapped(&win, st, phone, &id);

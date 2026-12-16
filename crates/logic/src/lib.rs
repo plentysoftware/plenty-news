@@ -5,7 +5,8 @@
 //! - [`keep`]: what's kept: the records in Plenty Core's store (collection `news`), the story cache and the checks
 //!   (on this phone only), the settings and the app's own state.
 //! - [`act`]: the changes people make, with Undo and the bin.
-//! - [`fetch`]: checking feeds politely, finding feeds on a website, the full story.
+//! - [`fetch`]: checking feeds politely, finding feeds on a website, the full story; [`pictures`]: pictures in
+//!   stories and their cache.
 //! - [`sync`]: Plenty Connect's round and the settings copy; [`devices`]: Sync with another device.
 //! - [`data`]: Your data, Backups, OPML in and out.
 //! - [`pages`]: News' own Settings pages; [`widgets`]: the Today and unread widgets and the notifications.
@@ -30,6 +31,7 @@ pub mod fetch;
 pub mod keep;
 pub mod pages;
 pub mod phone;
+pub mod pictures;
 pub mod sync;
 pub mod widgets;
 pub mod words;

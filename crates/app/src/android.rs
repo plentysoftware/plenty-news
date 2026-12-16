@@ -138,6 +138,7 @@ impl Phone for Android<'_> {
             title: n.title.clone(),
             text: n.text.clone(),
             open: n.open.clone(),
+            actions: n.actions.clone(),
             ..plenty_shell::notify::Notice::default()
         };
         let _ = plenty_shell::notify::show_notice(self.0, &note);
@@ -151,6 +152,14 @@ impl Phone for Android<'_> {
             job,
             plenty_shell::background::When::Once(5),
             network,
+        );
+    }
+    fn run_in(&self, job: &str, secs: i64) {
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            job,
+            plenty_shell::background::When::Once(secs.max(60)),
+            false,
         );
     }
     fn every(&self, job: &str, minutes: i64, wifi: bool, charging: bool) {
@@ -223,6 +232,9 @@ impl crate::AppPhone for Android<'static> {
     }
     fn net(&self) -> Option<Arc<dyn Net>> {
         Some(Arc::new(ShellNet))
+    }
+    fn unmetered(&self) -> bool {
+        plenty_shell::media::unmetered(self.0)
     }
     fn share_files(&self, files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
         let mut paths = Vec::new();
@@ -584,6 +596,13 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
             let _ = news_logic::fetch::check(&k, &android, &ShellNet, false, None);
         }
     }
+    if job.starts_with(jobs::DIGEST) {
+        if let Some(k) = kept(p) {
+            news_logic::fetch::digest(&k, &android);
+            // and tomorrow's
+            news_logic::fetch::plan_digest(&k, &android);
+        }
+    }
     if let (Some(mut k), Some(files)) = (kept(p), p.files()) {
         news_logic::fetch::clean_up(&mut k, &android);
         let dir = files.join("rust").join("backups");
@@ -606,7 +625,17 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
     true
 }
 
-fn notification_hook(_action: &str, _note: i32, _p: &ShellPhone) {}
+/// A notification's buttons: Save, Mark as read, Mark all as read (handover 5.31). The notification goes once done.
+fn notification_hook(action: &str, note: i32, p: &ShellPhone) {
+    let Ok(_one) = HOOKS.lock() else { return };
+    let android = Android(p);
+    if let Some(k) = kept(p) {
+        if news_logic::fetch::press(&k, &android, action) {
+            android.hide(note);
+            android.widgets_changed();
+        }
+    }
+}
 
 /// The two widgets: Today (stories) and the unread count.
 fn widget_hook(widget: i32, _tap: Option<&str>, p: &ShellPhone) -> Option<WidgetView> {
@@ -677,6 +706,9 @@ fn android_main(app: slint::android::AndroidApp) {
             );
         }
         android.every(jobs::DAILY, 24 * 60, false, false);
+        if let Some(k) = kept(phone) {
+            news_logic::fetch::plan_digest(&k, &android);
+        }
         if client(phone).is_some_and(|c| c.is_joined()) {
             android.every(jobs::SYNC, 15, false, false);
         }

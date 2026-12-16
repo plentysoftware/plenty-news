@@ -53,6 +53,9 @@ impl Phone for Fake {
     fn data_dir(&self) -> Option<PathBuf> {
         Some(self.dir.clone())
     }
+    fn run_in(&self, job: &str, secs: i64) {
+        self.jobs.borrow_mut().push(format!("{job}@{secs}"));
+    }
     fn show(&self, n: &Notice) {
         self.shown.borrow_mut().push(n.clone());
     }
