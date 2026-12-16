@@ -869,10 +869,10 @@ fn wire(win: &NewsWindow, st: &St, phone: &Rc<dyn AppPhone>) {
                      st,
                      phone,
                      size: f32,
-                     spacing: f32,
-                     theme: i32,
-                     font: i32| {
-        screens::reader_look(&win, st, phone, size, spacing, theme, font);
+                     font: i32,
+                     spacing: i32,
+                     keep_on: bool| {
+        screens::reader_look(&win, st, phone, size, font, spacing, keep_on);
     });
     // pages and forms
     on!(on_pg_tapped, |win, st, phone, id: SharedString| {
