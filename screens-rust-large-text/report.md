@@ -73,6 +73,63 @@ None.
   - Add a word or phrase: opened a dialog
 - `029.png` large-text: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
   - See today's hidden stories, 0: opened Hidden today
-  - (came back to Today, not Hidden words)
-  - (came back to , not Feeds and updates)
-  - (came back to , not Settings)
+- `030.png` large-text: Settings › Reading
+  - Reading: opened Reading
+- `031.png` large-text: Settings › Reading › Text size, 110% (a list of 9)
+  - Text size, 110%: opened a list of 9 choices
+- `032.png` large-text: Settings › Reading › Font, Serif (over the page)
+  - Font, Serif: opened a dialog
+- `033.png` large-text: Settings › Reading › Line spacing, Normal (over the page)
+  - Line spacing, Normal: opened a dialog
+- `034.png` large-text: Settings › Reading › Open stories in, Reader view (over the page)
+  - Open stories in, Reader view: opened a dialog
+- `035.png` large-text: Settings › Reading › Keep the screen on while reading (switched)
+  - Keep the screen on while reading: switched on, then back
+  - Read aloud voice, Your phone's voice: opened another app or Android's own screen
+- `036.png` large-text: Settings › Reading › Swipe right, Mark as read (over the page)
+  - Swipe right, Mark as read: opened a dialog
+- `037.png` large-text: Settings › Reading › Swipe left, Save (over the page)
+  - Swipe left, Save: opened a dialog
+- `038.png` large-text: Settings › Reading › Double tap a story, Like (over the page)
+  - Double tap a story, Like: opened a dialog
+- `039.png` large-text: Settings › Reading › Swipe sideways in a story for the next one (switched)
+  - Swipe sideways in a story for the next one: switched on, then back
+- `040.png` large-text: Settings › Today
+  - Today: opened Today
+- `041.png` large-text: Settings › Today › Show as, Cards with pictures (over the page)
+  - Show as, Cards with pictures: opened a dialog
+- `042.png` large-text: Settings › Today › Big top story (switched)
+  - Big top story: switched on, then back
+- `043.png` large-text: Settings › Today › Sort, Newest first (over the page)
+  - Sort, Newest first: opened a dialog
+- `044.png` large-text: Settings › Today › Folders shown as chips, All (over the page)
+  - Folders shown as chips, All: opened a dialog
+- `045.png` large-text: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
+  - Mark all as read button. The round button at the bottom of Today: switched on, then back
+- `046.png` large-text: Settings › Today › Mark all as read button (switched)
+  - Mark all as read button: switched on, then back
+- `047.png` large-text: Settings › Clean-up
+  - Clean-up: opened Clean-up
+- `048.png` large-text: Settings › Clean-up › Keep read stories, 30 days (over the page)
+  - Keep read stories, 30 days: opened a dialog
+- `049.png` large-text: Settings › Clean-up › Keep unread stories, 90 days (over the page)
+  - Keep unread stories, 90 days: opened a dialog
+- `050.png` large-text: Settings › Clean-up › Keep history, Same as read stories (over the page)
+  - Keep history, Same as read stories: opened a dialog
+- `051.png` large-text: Settings › Clean-up › Space used, 1.6 MB (over the page)
+  - Space used, 1.6 MB: changed the page
+- `052.png` large-text: Settings › Notifications
+  - Notifications: opened Notifications
+- `053.png` large-text: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
+  - New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.: switched on, then back
+- `054.png` large-text: Settings › Notifications › New stories from feeds you choose (switched)
+  - New stories from feeds you choose: switched on, then back
+- `055.png` large-text: Settings › Notifications › When, As they're posted (over the page)
+  - When, As they're posted: opened a dialog
+- `056.png` large-text: Settings › Notifications › Watch words
+  - Watch words: opened Watch words
+- `057.png` large-text: Settings › Notifications › Watch words › Add a word or phrase (over the page)
+  - Add a word or phrase: opened a dialog
+- `058.png` large-text: Settings › Notifications › Reading aloud (switched)
+  - Reading aloud: switched on, then back
+  - Android's notification settings: opened another app or Android's own screen
