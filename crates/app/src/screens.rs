@@ -2207,25 +2207,6 @@ pub fn chose_own(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) 
             });
             show_tabs(win, st, phone);
         }
-        "chips" => {
-            let id = all.folders.get(i).map(|(id, _)| id.clone());
-            if let Some(id) = id {
-                act::set_today(&st.k, phone, |t| {
-                    if t.chips.is_empty() {
-                        t.chips = all.folders.iter().map(|(f, _)| f.clone()).collect();
-                    }
-                    if let Some(p) = t.chips.iter().position(|c| *c == id) {
-                        t.chips.remove(p);
-                    } else {
-                        t.chips.push(id.clone());
-                    }
-                    if t.chips.len() == all.folders.len() {
-                        t.chips.clear();
-                    }
-                });
-            }
-            crate::settings::show_settings(win, st, phone);
-        }
         _ => {}
     }
 }
