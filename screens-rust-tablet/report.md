@@ -46,7 +46,7 @@ None.
 - `016.png` tablet: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 5 minutes ago: opened another app or Android's own screen
+  - Back up now, 4 minutes ago: opened another app or Android's own screen
 - `017.png` tablet: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
 - `018.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
@@ -231,7 +231,7 @@ None.
 - `104.png` tablet: Settings › About
   - About: opened About
   - App version, 0.1.0: did nothing on screen
-  - Core version, 0.31.0: did nothing on screen
+  - Core version, 0.31.1: did nothing on screen
   - Made by, Plenty Software: opened another app or Android's own screen
   - Privacy: opened another app or Android's own screen
   - What's new: did nothing on screen
