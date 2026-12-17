@@ -140,5 +140,22 @@ None.
 - `060.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
-  - Add the unread widget: opened another app or Android's own screen
-  - (came back to , not Settings)
+  - Add the unread widget: did nothing on screen
+- `061.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `062.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `063.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `064.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `065.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `066.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `067.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `068.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `069.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
