@@ -1,0 +1,144 @@
+# Screens check: org.plentysoftware.news.debug
+
+## Problems
+
+None.
+
+## small-phone
+
+- `001.png` small-phone: first open 1
+- `002.png` small-phone: main screen
+- `003.png` small-phone: Settings
+- `004.png` small-phone: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `005.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `006.png` small-phone: Settings › Plenty Connect › Feeds and folders (switched)
+  - Feeds and folders: switched on, then back
+- `007.png` small-phone: Settings › Plenty Connect › What you've read and where you're up to (switched)
+  - What you've read and where you're up to: switched on, then back
+- `008.png` small-phone: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
+  - Liked and saved stories. With their full text, to read on any device: switched on, then back
+- `009.png` small-phone: Settings › Plenty Connect › Liked and saved stories (switched)
+  - Liked and saved stories: switched on, then back
+- `010.png` small-phone: Settings › Plenty Connect › How Today looks (switched)
+  - How Today looks: switched on, then back
+- `011.png` small-phone: Settings › Plenty Connect › Settings (switched)
+  - Settings: switched on, then back
+- `012.png` small-phone: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+  - Sync with another device, Off: did nothing on screen
+- `013.png` small-phone: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `014.png` small-phone: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+  - Save to a folder: did nothing on screen
+  - Share: opened another app or Android's own screen
+  - Send to a device nearby: did nothing on screen
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: did nothing on screen
+  - Bring in feeds (OPML): opened another app or Android's own screen
+  - Export feeds (OPML): opened another app or Android's own screen
+- `015.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: changed the page
+- `016.png` small-phone: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+  - Back up now, 5 minutes ago: opened another app or Android's own screen
+- `017.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `018.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `019.png` small-phone: Settings › Feeds and updates
+  - Feeds and updates: opened Feeds and updates
+- `020.png` small-phone: Settings › Feeds and updates › Check for new stories, Every hour (a list of 9)
+  - Check for new stories, Every hour: opened a list of 9 choices
+- `021.png` small-phone: Settings › Feeds and updates › Only on Wi-Fi (switched)
+  - Only on Wi-Fi: switched on, then back
+- `022.png` small-phone: Settings › Feeds and updates › Only while charging (switched)
+  - Only while charging: switched on, then back
+- `023.png` small-phone: Settings › Feeds and updates › Get the full story, Only for feeds I choose (over the page)
+  - Get the full story, Only for feeds I choose: opened a dialog
+- `024.png` small-phone: Settings › Feeds and updates › Pictures, Always (over the page)
+  - Pictures, Always: opened a dialog
+- `025.png` small-phone: Settings › Feeds and updates › Mark as read when I scroll past (switched)
+  - Mark as read when I scroll past: switched on, then back
+- `026.png` small-phone: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
+  - Show a story once when two feeds post it: switched on, then back
+- `027.png` small-phone: Settings › Feeds and updates › Hidden words
+  - Hidden words: opened Hidden words
+- `028.png` small-phone: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
+  - Add a word or phrase: opened a dialog
+- `029.png` small-phone: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
+  - See today's hidden stories, 0: opened Hidden today
+- `030.png` small-phone: Settings › Reading
+  - Reading: opened Reading
+- `031.png` small-phone: Settings › Reading › Text size, 110% (a list of 9)
+  - Text size, 110%: opened a list of 9 choices
+- `032.png` small-phone: Settings › Reading › Font, Serif (over the page)
+  - Font, Serif: opened a dialog
+- `033.png` small-phone: Settings › Reading › Line spacing, Normal (over the page)
+  - Line spacing, Normal: opened a dialog
+- `034.png` small-phone: Settings › Reading › Open stories in, Reader view (over the page)
+  - Open stories in, Reader view: opened a dialog
+- `035.png` small-phone: Settings › Reading › Keep the screen on while reading (switched)
+  - Keep the screen on while reading: switched on, then back
+  - Read aloud voice, Your phone's voice: opened another app or Android's own screen
+- `036.png` small-phone: Settings › Reading › Swipe right, Mark as read (over the page)
+  - Swipe right, Mark as read: opened a dialog
+- `037.png` small-phone: Settings › Reading › Swipe left, Save (over the page)
+  - Swipe left, Save: opened a dialog
+- `038.png` small-phone: Settings › Reading › Double tap a story, Like (over the page)
+  - Double tap a story, Like: opened a dialog
+- `039.png` small-phone: Settings › Reading › Swipe sideways in a story for the next one (switched)
+  - Swipe sideways in a story for the next one: switched on, then back
+- `040.png` small-phone: Settings › Today
+  - Today: opened Today
+- `041.png` small-phone: Settings › Today › Show as, Cards with pictures (over the page)
+  - Show as, Cards with pictures: opened a dialog
+- `042.png` small-phone: Settings › Today › Big top story (switched)
+  - Big top story: switched on, then back
+- `043.png` small-phone: Settings › Today › Sort, Newest first (over the page)
+  - Sort, Newest first: opened a dialog
+- `044.png` small-phone: Settings › Today › Folders shown as chips, All (over the page)
+  - Folders shown as chips, All: opened a dialog
+- `045.png` small-phone: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
+  - Mark all as read button. The round button at the bottom of Today: switched on, then back
+- `046.png` small-phone: Settings › Today › Mark all as read button (switched)
+  - Mark all as read button: switched on, then back
+- `047.png` small-phone: Settings › Clean-up
+  - Clean-up: opened Clean-up
+- `048.png` small-phone: Settings › Clean-up › Keep read stories, 30 days (over the page)
+  - Keep read stories, 30 days: opened a dialog
+- `049.png` small-phone: Settings › Clean-up › Keep unread stories, 90 days (over the page)
+  - Keep unread stories, 90 days: opened a dialog
+- `050.png` small-phone: Settings › Clean-up › Keep history, Same as read stories (over the page)
+  - Keep history, Same as read stories: opened a dialog
+- `051.png` small-phone: Settings › Clean-up › Space used, 1.3 MB (over the page)
+  - Space used, 1.3 MB: changed the page
+- `052.png` small-phone: Settings › Notifications
+  - Notifications: opened Notifications
+- `053.png` small-phone: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
+  - New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.: switched on, then back
+- `054.png` small-phone: Settings › Notifications › New stories from feeds you choose (switched)
+  - New stories from feeds you choose: switched on, then back
+- `055.png` small-phone: Settings › Notifications › When, As they're posted (over the page)
+  - When, As they're posted: opened a dialog
+- `056.png` small-phone: Settings › Notifications › Watch words
+  - Watch words: opened Watch words
+- `057.png` small-phone: Settings › Notifications › Watch words › Add a word or phrase (over the page)
+  - Add a word or phrase: opened a dialog
+- `058.png` small-phone: Settings › Notifications › Reading aloud (switched)
+  - Reading aloud: switched on, then back
+  - Android's notification settings: opened another app or Android's own screen
+- `059.png` small-phone: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `060.png` small-phone: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Today widget: opened another app or Android's own screen
+  - Add the unread widget: opened another app or Android's own screen
+  - (came back to , not Settings)
