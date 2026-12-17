@@ -18,9 +18,9 @@ None.
 - `007.png` large-text: Settings › Plenty Connect › What you've read and where you're up to (switched)
   - What you've read and where you're up to: switched on, then back
 - `008.png` large-text: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
-  - Liked and saved stories. With their full text, to read on any device: switched on, then back
+  - Liked and saved stories. With their full text, to read on any device: switched (no change shown), then back
 - `009.png` large-text: Settings › Plenty Connect › Liked and saved stories (switched)
-  - Liked and saved stories: switched on, then back
+  - Liked and saved stories: switched (no change shown), then back
 - `010.png` large-text: Settings › Plenty Connect › How Today looks (switched)
   - How Today looks: switched on, then back
 - `011.png` large-text: Settings › Plenty Connect › Settings (switched)
@@ -39,7 +39,7 @@ None.
   - Send to a device nearby: did nothing on screen
   - From a file: opened another app or Android's own screen
   - Scan another device's code: did nothing on screen
-  - Bring in feeds (OPML): opened another app or Android's own screen
+  - Bring in feeds (OPML): did nothing on screen
   - Export feeds (OPML): opened another app or Android's own screen
 - `015.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: changed the page
@@ -58,7 +58,7 @@ None.
 - `021.png` large-text: Settings › Feeds and updates › Only on Wi-Fi (switched)
   - Only on Wi-Fi: switched on, then back
 - `022.png` large-text: Settings › Feeds and updates › Only while charging (switched)
-  - Only while charging: switched on, then back
+  - Only while charging: switched (no change shown), then back
 - `023.png` large-text: Settings › Feeds and updates › Get the full story, Only for feeds I choose (over the page)
   - Get the full story, Only for feeds I choose: opened a dialog
 - `024.png` large-text: Settings › Feeds and updates › Pictures, Always (over the page)
