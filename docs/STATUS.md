@@ -88,6 +88,8 @@
 ## Release (17 Dec 2026)
 
 - In it since the phone re-check: Hidden today goes back to Settings and says when nothing was hidden (5d460bd, f61f2c6), Settings › Today › Folders shown as chips is a tick list with All (7b8c2ec), backups carry the bin (da165e9), and the Screens check (286efc1). Build and Screens green on `rust` da165e9 (runs 49950399197, 49950399200).
+- **Published:** main ff9cf51, tag `v0.1.0` (Release run 49971909962, its `tell-fdroid` job green; Build 49967356783 and Screens 49967356787 green on that commit). The three APKs show the family key's SHA-256 1a5e1a45…45d83b (apksigner). Listing: plenty-fdroid adbcb90 (category Reading); F-Droid run 49974064110 put 0.1.0 (codes 101, 102, 103) in the live index at apps.plentysoftware.org; the website's deploy then showed News under Plenty Apps › Everything else (plentysoftware.org/apps/news/, 0.1.0), and plentysoftware.org 7447ac6 adds libreadability and Feeder and Read You to About and counts 25 apps. All checked live on 17 Dec.
+- Still to do elsewhere: merge `news-core` into Plenty Core `main` (at Core's next release), and Plenty Connect's release with News (PR #9).
 - The release note and README say plainly that Plenty Connect sync waits for the Connect release with News; remove that line (plenty-fdroid `tools/apps.py` intro, then `make_readmes.py`) once it's out.
 
 ## Decisions made for Declan
