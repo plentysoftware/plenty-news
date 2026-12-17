@@ -1,9 +1,9 @@
-# screens-rust: failure
+# screens-rust: success
 
 - commit: b2d7e359625b9ede0f107e563fe0392c0937f5e6
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-news/actions/runs/50003505518
-- time: 2026-12-17T07:54:50Z
+- time: 2026-12-17T08:46:52Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ BUILD SUCCESSFUL in 46s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
-1 screenshots, 1 problems: out/report.md
+61 screenshots, 0 problems: out/report.md
 ```
