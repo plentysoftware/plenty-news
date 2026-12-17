@@ -2,8 +2,7 @@
 
 ## Version
 
-Not released. Part B (phone check) done 17 Dec, `rust` dff6f50, Build 49891633763 green; its five follow-ups done on the laptop at `rust` da91a91, Build 49900314580 green (not yet re-checked on the phone). Building **0.1.0 (beta)** in Rust on Plenty Core, branch `rust`. App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101, 102, 103). A new app in the Plenty Apps family (its F-Droid repo: plenty-fdroid).
-- **Screens check (17 Dec):** `.github/workflows/screens.yml` runs Plenty Core's `tools/screens.py` on pushes to `rust` and `main` on six screens (phone, large text, small phone, tablet, sideways, dark), results on `ci-results` as `screens-rust*`. Before the first start, `tools/screens_seed.sh` puts a made-up person in `files/rust` (records from `tools/screens_seed_data.py`, written into the store by `crates/logic/examples/screens_seed.rs`; the state file with screenshots allowed and True black), reads every file back and fails on a mismatch. The tool is Core's `screens-tool` branch (taps under the bottom bar, first-open fixes) until it reaches this app's core. Seed: the Open source bundle (LWN.net, It's FOSS, F-Droid; public feeds) in its folder, as Add a feed keeps it; stories come from the feeds on the emulator. `rust` f61f2c6, Screens 49924094862 green on all six (69 pictures each, every Settings page). Fixed from the pictures: See today's hidden stories went back to Today, not Settings (a page opened from Settings now comes back there), and Hidden today was a blank page when nothing was hidden (now says so). **For the next pass:** Settings › Today › Folders shown as chips offers only the folder ("Open source"), not All, though the row says All.
+**Released: 0.1.0 (beta), 17 December 2026**, built in Rust on Plenty Core 0.29.0 with News's pieces (`news-core` f455435, not yet in Core `main`). App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101 armeabi-v7a, 102 x86_64, 103 arm64-v8a). In the Plenty Apps family and its F-Droid repo (plenty-fdroid); on the website under Everything else. Syncs with another phone; **Plenty Connect sync needs the server release that adds the `news` collection** (Connect PR #9, `news-connect`, not merged; 0.33.0 doesn't keep it). No older GitHub releases to delete (the first release).
 - **Plenty Software row (17 Dec):** Settings › Help's Plenty Software row opens plentysoftware.org (it only logged "not here yet"); `rust` 152d4ac, Build 49861729852 green. Core's `housekeeping-core` makes it work without the case (`Tapped::Open`); add `Tapped::Open(url) => phone.open_link(&url)` when this app takes that Core.
 
 ## Part A (laptop, 17 Dec 2026)
@@ -84,6 +83,11 @@ Not released. Part B (phone check) done 17 Dec, `rust` dff6f50, Build 4989163376
 - Text panel: Text size 110%, Font, Line spacing, Keep the screen on while reading, "The same as Settings › Reading. Changes here apply to every story.", Close; no theme switch and no main button.
 - Story rows on Today and in LWN.net, It's FOSS and ABC feeds: one line each, titles, source and time, nothing drawn over each other (read as text; screenshots are locked in the debug build).
 - Allow notifications was tapped once on Android's own dialog for News (the debug app's own permission). The debug app was then uninstalled.
+
+## Release (17 Dec 2026)
+
+- In it since the phone re-check: Hidden today goes back to Settings and says when nothing was hidden (5d460bd, f61f2c6), Settings › Today › Folders shown as chips is a tick list with All (7b8c2ec), backups carry the bin (da165e9), and the Screens check (286efc1). Build and Screens green on `rust` da165e9 (runs 49950399197, 49950399200).
+- The release note and README say plainly that Plenty Connect sync waits for the Connect release with News; remove that line (plenty-fdroid `tools/apps.py` intro, then `make_readmes.py`) once it's out.
 
 ## Decisions made for Declan
 
