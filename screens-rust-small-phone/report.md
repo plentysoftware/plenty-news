@@ -18,7 +18,7 @@ None.
 - `007.png` small-phone: Settings › Plenty Connect › What you've read and where you're up to (switched)
   - What you've read and where you're up to: switched on, then back
 - `008.png` small-phone: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
-  - Liked and saved stories. With their full text, to read on any device: switched on, then back
+  - Liked and saved stories. With their full text, to read on any device: switched (no change shown), then back
 - `009.png` small-phone: Settings › Plenty Connect › Liked and saved stories (switched)
   - Liked and saved stories: switched on, then back
 - `010.png` small-phone: Settings › Plenty Connect › How Today looks (switched)
@@ -61,101 +61,85 @@ None.
   - Only while charging: switched on, then back
 - `023.png` small-phone: Settings › Feeds and updates › Get the full story, Only for feeds I choose (over the page)
   - Get the full story, Only for feeds I choose: opened a dialog
-- `024.png` small-phone: Settings › Feeds and updates › Pictures, Always (over the page)
-  - Pictures, Always: opened a dialog
-- `025.png` small-phone: Settings › Feeds and updates › Mark as read when I scroll past (switched)
+  - Pictures, Always: did nothing on screen
+- `024.png` small-phone: Settings › Feeds and updates › Mark as read when I scroll past (switched)
   - Mark as read when I scroll past: switched on, then back
-- `026.png` small-phone: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
+- `025.png` small-phone: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
   - Show a story once when two feeds post it: switched on, then back
-- `027.png` small-phone: Settings › Feeds and updates › Hidden words
+- `026.png` small-phone: Settings › Feeds and updates › Hidden words
   - Hidden words: opened Hidden words
-- `028.png` small-phone: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
+- `027.png` small-phone: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
   - Add a word or phrase: opened a dialog
-- `029.png` small-phone: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
+- `028.png` small-phone: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
   - See today's hidden stories, 0: opened Hidden today
-- `030.png` small-phone: Settings › Reading
+- `029.png` small-phone: Settings › Reading
   - Reading: opened Reading
-- `031.png` small-phone: Settings › Reading › Text size, 110% (a list of 9)
+- `030.png` small-phone: Settings › Reading › Text size, 110% (a list of 9)
   - Text size, 110%: opened a list of 9 choices
-- `032.png` small-phone: Settings › Reading › Font, Serif (over the page)
+- `031.png` small-phone: Settings › Reading › Font, Serif (over the page)
   - Font, Serif: opened a dialog
-- `033.png` small-phone: Settings › Reading › Line spacing, Normal (over the page)
+- `032.png` small-phone: Settings › Reading › Line spacing, Normal (over the page)
   - Line spacing, Normal: opened a dialog
-- `034.png` small-phone: Settings › Reading › Open stories in, Reader view (over the page)
+- `033.png` small-phone: Settings › Reading › Open stories in, Reader view (over the page)
   - Open stories in, Reader view: opened a dialog
-- `035.png` small-phone: Settings › Reading › Keep the screen on while reading (switched)
+- `034.png` small-phone: Settings › Reading › Keep the screen on while reading (switched)
   - Keep the screen on while reading: switched on, then back
   - Read aloud voice, Your phone's voice: opened another app or Android's own screen
-- `036.png` small-phone: Settings › Reading › Swipe right, Mark as read (over the page)
+- `035.png` small-phone: Settings › Reading › Swipe right, Mark as read (over the page)
   - Swipe right, Mark as read: opened a dialog
-- `037.png` small-phone: Settings › Reading › Swipe left, Save (over the page)
+- `036.png` small-phone: Settings › Reading › Swipe left, Save (over the page)
   - Swipe left, Save: opened a dialog
-- `038.png` small-phone: Settings › Reading › Double tap a story, Like (over the page)
+- `037.png` small-phone: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
-- `039.png` small-phone: Settings › Reading › Swipe sideways in a story for the next one (switched)
-  - Swipe sideways in a story for the next one: switched on, then back
-- `040.png` small-phone: Settings › Today
+- `038.png` small-phone: Settings › Reading › Swipe sideways in a story for the next one (switched)
+  - Swipe sideways in a story for the next one: switched (no change shown), then back
+- `039.png` small-phone: Settings › Today
   - Today: opened Today
-- `041.png` small-phone: Settings › Today › Show as, Cards with pictures (over the page)
+- `040.png` small-phone: Settings › Today › Show as, Cards with pictures (over the page)
   - Show as, Cards with pictures: opened a dialog
-- `042.png` small-phone: Settings › Today › Big top story (switched)
+- `041.png` small-phone: Settings › Today › Big top story (switched)
   - Big top story: switched on, then back
-- `043.png` small-phone: Settings › Today › Sort, Newest first (over the page)
+- `042.png` small-phone: Settings › Today › Sort, Newest first (over the page)
   - Sort, Newest first: opened a dialog
-- `044.png` small-phone: Settings › Today › Folders shown as chips, All (over the page)
+- `043.png` small-phone: Settings › Today › Folders shown as chips, All (over the page)
   - Folders shown as chips, All: opened a dialog
-- `045.png` small-phone: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
+- `044.png` small-phone: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
   - Mark all as read button. The round button at the bottom of Today: switched on, then back
-- `046.png` small-phone: Settings › Today › Mark all as read button (switched)
+- `045.png` small-phone: Settings › Today › Mark all as read button (switched)
   - Mark all as read button: switched on, then back
-- `047.png` small-phone: Settings › Clean-up
+- `046.png` small-phone: Settings › Clean-up
   - Clean-up: opened Clean-up
-- `048.png` small-phone: Settings › Clean-up › Keep read stories, 30 days (over the page)
+- `047.png` small-phone: Settings › Clean-up › Keep read stories, 30 days (over the page)
   - Keep read stories, 30 days: opened a dialog
-- `049.png` small-phone: Settings › Clean-up › Keep unread stories, 90 days (over the page)
+- `048.png` small-phone: Settings › Clean-up › Keep unread stories, 90 days (over the page)
   - Keep unread stories, 90 days: opened a dialog
-- `050.png` small-phone: Settings › Clean-up › Keep history, Same as read stories (over the page)
+- `049.png` small-phone: Settings › Clean-up › Keep history, Same as read stories (over the page)
   - Keep history, Same as read stories: opened a dialog
-- `051.png` small-phone: Settings › Clean-up › Space used, 1.3 MB (over the page)
+- `050.png` small-phone: Settings › Clean-up › Space used, 1.3 MB (over the page)
   - Space used, 1.3 MB: changed the page
-- `052.png` small-phone: Settings › Notifications
-  - Notifications: opened Notifications
-- `053.png` small-phone: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
-  - New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.: switched on, then back
-- `054.png` small-phone: Settings › Notifications › New stories from feeds you choose (switched)
-  - New stories from feeds you choose: switched on, then back
-- `055.png` small-phone: Settings › Notifications › When, As they're posted (over the page)
-  - When, As they're posted: opened a dialog
-- `056.png` small-phone: Settings › Notifications › Watch words
-  - Watch words: opened Watch words
-- `057.png` small-phone: Settings › Notifications › Watch words › Add a word or phrase (over the page)
-  - Add a word or phrase: opened a dialog
-- `058.png` small-phone: Settings › Notifications › Reading aloud (switched)
-  - Reading aloud: switched on, then back
-  - Android's notification settings: opened another app or Android's own screen
-- `059.png` small-phone: Settings › Permissions
+  - Notifications: did nothing on screen
+- `051.png` small-phone: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `060.png` small-phone: Settings › Make it yours
+- `052.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
   - Add the unread widget: did nothing on screen
-- `061.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+- `053.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `062.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
+- `054.png` small-phone: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `063.png` small-phone: Settings › Make it yours › App colour (a list of 10)
-  - App colour: opened a list of 10 choices
-- `064.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - App colour: did nothing on screen
+- `055.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `065.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `056.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `066.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `057.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `067.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+- `058.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `068.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `059.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `069.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `060.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
