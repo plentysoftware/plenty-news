@@ -37,7 +37,7 @@ None.
   - Save to a folder: did nothing on screen
   - Share: opened another app or Android's own screen
   - Send to a device nearby: did nothing on screen
-  - From a file: opened another app or Android's own screen
+  - From a file: did nothing on screen
   - Scan another device's code: did nothing on screen
   - Bring in feeds (OPML): opened another app or Android's own screen
   - Export feeds (OPML): opened another app or Android's own screen
@@ -92,7 +92,7 @@ None.
 - `037.png` dark: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
 - `038.png` dark: Settings › Reading › Swipe sideways in a story for the next one (switched)
-  - Swipe sideways in a story for the next one: switched (no change shown), then back
+  - Swipe sideways in a story for the next one: switched on, then back
 - `039.png` dark: Settings › Today
   - Today: opened Today
 - `040.png` dark: Settings › Today › Show as, Cards with pictures (over the page)
@@ -117,22 +117,30 @@ None.
   - Keep history, Same as read stories: opened a dialog
 - `050.png` dark: Settings › Clean-up › Space used, 1.3 MB (over the page)
   - Space used, 1.3 MB: changed the page
-- `051.png` dark: Settings › Notifications
-  - Notifications: opened Notifications
-- `052.png` dark: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
-  - New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.: switched on, then back
-- `053.png` dark: Settings › Notifications › New stories from feeds you choose (switched)
-  - New stories from feeds you choose: switched on, then back
-- `054.png` dark: Settings › Notifications › When, As they're posted (over the page)
-  - When, As they're posted: opened a dialog
-- `055.png` dark: Settings › Notifications › Watch words
-  - Watch words: opened Watch words
-- `056.png` dark: Settings › Notifications › Watch words › Add a word or phrase (over the page)
-  - Add a word or phrase: opened a dialog
-- `057.png` dark: Settings › Notifications › Reading aloud (switched)
-  - Reading aloud: switched on, then back
-  - Android's notification settings: opened another app or Android's own screen
-- `058.png` dark: Settings › Permissions
+  - Notifications: did nothing on screen
+- `051.png` dark: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
+- `052.png` dark: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Today widget: opened another app or Android's own screen
+  - Add the unread widget: opened another app or Android's own screen
+- `053.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `054.png` dark: Settings › Make it yours › Theme, True black (over the page)
+  - Theme, True black: opened a dialog
+- `055.png` dark: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `056.png` dark: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `057.png` dark: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `058.png` dark: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `059.png` dark: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `060.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `061.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
