@@ -116,8 +116,8 @@ None.
   - Keep unread stories, 90 days: opened a dialog
 - `050.png` tablet: Settings › Clean-up › Keep history, Same as read stories (over the page)
   - Keep history, Same as read stories: opened a dialog
-- `051.png` tablet: Settings › Clean-up › Space used, 1.6 MB (over the page)
-  - Space used, 1.6 MB: changed the page
+- `051.png` tablet: Settings › Clean-up › Space used, 1.3 MB (over the page)
+  - Space used, 1.3 MB: changed the page
 - `052.png` tablet: Settings › Notifications
   - Notifications: opened Notifications
 - `053.png` tablet: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
@@ -206,8 +206,8 @@ None.
   - Currency, Region default: USD: opened a list of 14 choices
 - `092.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `093.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/16/2026 (a list of 10)
-  - Date format, Region default: 12/16/2026: opened a list of 10 choices
+- `093.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
+  - Date format, Region default: 12/17/2026: opened a list of 10 choices
 - `094.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `095.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
