@@ -290,11 +290,9 @@ fn settings_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             crate::open(win, st, phone, crate::Place::Page("hidden".into()));
         }
         "nw_chips" => {
-            let all = st.k.all();
-            let names: Vec<String> = all.folders.iter().map(|(_, f)| f.name.clone()).collect();
-            if !names.is_empty() {
-                crate::choose(win, st, "chips", &w("nw_chips"), names, 0);
-            }
+            win.set_chips_title(w("nw_chips").into());
+            show_chips(win, st);
+            win.set_dialog(16);
         }
         "nw_space" | "nw_stored" => stored(win, st),
         "nw_notify_time" => pick_time(win, st, phone),
@@ -803,4 +801,53 @@ pub fn pair_answered(yes: bool) {
     if let Some(tx) = pairing(|p| p.answer.take()) {
         let _ = tx.send(yes);
     }
+}
+
+/// Folders shown as chips (handover: All, then each folder, a tick list): what's ticked now.
+pub fn show_chips(win: &NewsWindow, st: &Ui) {
+    let all = st.k.all();
+    let chips = &all.today.chips;
+    let row = |title: String, ticked: bool| crate::TickRowData {
+        title: title.into(),
+        line: slint::SharedString::new(),
+        ticked,
+        own: false,
+        remove_spoken: slint::SharedString::new(),
+    };
+    let mut rows = vec![row(w("nw_all"), chips.is_empty())];
+    rows.extend(
+        all.folders
+            .iter()
+            .map(|(id, f)| row(f.name.clone(), chips.is_empty() || chips.contains(id))),
+    );
+    win.set_chips_rows(model(rows));
+}
+
+/// A row of Folders shown as chips ticked or unticked: All shows every folder; a folder comes and goes, and with
+/// none left (or every one ticked) it's All again.
+pub fn chips_toggled(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) {
+    let all = st.k.all();
+    let folders: Vec<String> = all.folders.iter().map(|(id, _)| id.clone()).collect();
+    news_logic::act::set_today(&st.k, phone, |t| {
+        if i == 0 {
+            t.chips.clear();
+            return;
+        }
+        let Some(id) = folders.get(i - 1) else {
+            return;
+        };
+        if t.chips.is_empty() {
+            t.chips = folders.clone();
+        }
+        if let Some(p) = t.chips.iter().position(|c| c == id) {
+            t.chips.remove(p);
+        } else {
+            t.chips.push(id.clone());
+        }
+        if t.chips.is_empty() || folders.iter().all(|f| t.chips.contains(f)) {
+            t.chips.clear();
+        }
+    });
+    show_chips(win, st);
+    show_settings(win, st, phone);
 }

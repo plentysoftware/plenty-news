@@ -3,10 +3,10 @@
 // Shared into News, Share a feed), its forms (Add a feed by hand, Change feed, New and Change folder with
 // ThingLook's picker), first open, Settings and the bin. Made of plenty-ui pieces only; the app's own layouts are its
 // story rows and feed rows.
-import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, TopBar, Card, MainAction, TextBox, Row, SwitchRow, SectionTitle, LockScreen, QrCode, PlentyMenu, MenuItem, SelectBar, BarAction, ReaderView, MdBlock, PlentySlider, ColourPicker, ThingLookPicker, TimePicker } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, SettingsRowData, SettingsSectionData, SettingsPage, SettingsList, FirstOpen, RecycleBin, BinItem, Dialog, Choice, Message, BottomBar, Tab, Button, IconButton, TopBar, Card, MainAction, TextBox, Row, SwitchRow, SectionTitle, LockScreen, QrCode, PlentyMenu, MenuItem, SelectBar, BarAction, ReaderView, MdBlock, PlentySlider, ColourPicker, ThingLookPicker, TimePicker, TickList, TickRowData } from "@plenty/plenty.slint";
 import { ActionBar } from "@plenty/calendar.slint";
 import { ScrollView } from "std-widgets.slint";
-export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, Tab, MenuItem, MdBlock }
+export { PlentyTheme, SettingsSectionData, SettingsRowData, BinItem, Tab, MenuItem, MdBlock, TickRowData }
 
 export struct StoryRow { id: string, title: string, line: string, summary: string, letter: string, colour: color, read: bool, big: bool, selected: bool, picture: image, has-picture: bool }
 export struct StoryGroup { title: string, rows: [StoryRow] }
@@ -520,6 +520,10 @@ export component NewsWindow inherits PlentyWindow {
     in property <[string]> choice-options;
     in-out property <int> choice-index;
     callback chose(int);
+    // Settings › Today › Folders shown as chips (dialog 16): All and each folder, a tick list
+    in property <string> chips-title;
+    in property <[TickRowData]> chips-rows;
+    callback chips-toggled(int);
     in property <string> bin-title;
     in property <string> bin-explain;
     in property <string> bin-nothing;
@@ -1006,6 +1010,14 @@ export component NewsWindow inherits PlentyWindow {
         cancel-label: root.w-cancel;
         TextBox { label: root.type-label; text <=> root.type-text; problem: root.type-problem; }
         main => { root.typed-done(root.type-text); }
+        cancel => { root.dialog = 0; }
+    }
+    if root.dialog == 16: Dialog {
+        title: root.chips-title;
+        main-label: root.w-close;
+        cancel-label: "";
+        TickList { rows: root.chips-rows; toggled(i) => { root.chips-toggled(i); } }
+        main => { root.dialog = 0; }
         cancel => { root.dialog = 0; }
     }
     if root.dialog == 12: Dialog {

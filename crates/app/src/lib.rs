@@ -980,6 +980,9 @@ fn wire(win: &NewsWindow, st: &St, phone: &Rc<dyn AppPhone>) {
             screens::chose_own(&win, st, phone, p);
         }
     });
+    on!(on_chips_toggled, |win, st, phone, i: i32| {
+        settings::chips_toggled(&win, st, phone, i.max(0) as usize);
+    });
     on!(on_bin_restored, |win, st, phone, i: i32| {
         if let Some((id, _, _)) = st.k.bin().get(i.max(0) as usize).cloned() {
             news_logic::act::put_back(&st.k, phone, &[id]);
