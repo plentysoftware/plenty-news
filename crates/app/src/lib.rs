@@ -312,6 +312,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: news_logic::pages::online(&self.k.settings, unlocked),
+            privacy: Default::default(),
         }
     }
 

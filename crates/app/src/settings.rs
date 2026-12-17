@@ -163,6 +163,7 @@ pub fn settings_tapped(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, s: u
                 crate::open_colour(win, &title, key, &palette, chosen);
             }
         }
+        Tapped::Open(url) => phone.open_link(&url),
         Tapped::Nothing => {}
     }
 }

@@ -66,6 +66,7 @@ pub fn app() -> App {
         home_assistant: false,
         widgets: widgets(),
         bottom_bar: true,
+        export: Default::default(),
     }
 }
 
