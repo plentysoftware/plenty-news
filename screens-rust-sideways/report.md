@@ -92,7 +92,7 @@ None.
 - `037.png` sideways: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
 - `038.png` sideways: Settings › Reading › Swipe sideways in a story for the next one (switched)
-  - Swipe sideways in a story for the next one: switched on, then back
+  - Swipe sideways in a story for the next one: switched (no change shown), then back
 - `039.png` sideways: Settings › Today
   - Today: opened Today
 - `040.png` sideways: Settings › Today › Show as, Cards with pictures (over the page)
