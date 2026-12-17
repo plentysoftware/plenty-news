@@ -2,7 +2,7 @@
 
 ## Version
 
-**Released: 0.1.0 (beta), 17 December 2026**, built in Rust on Plenty Core 0.29.0 with News's pieces (`news-core` f455435, not yet in Core `main`). App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101 armeabi-v7a, 102 x86_64, 103 arm64-v8a). In the Plenty Apps family and its F-Droid repo (plenty-fdroid); on the website under Everything else. Syncs with another phone; **Plenty Connect sync needs the server release that adds the `news` collection** (Connect PR #9, `news-connect`, not merged; 0.33.0 doesn't keep it). No older GitHub releases to delete (the first release).
+**Released: 0.1.0 (beta), 17 December 2026**, built in Rust on Plenty Core 0.29.0 with News's pieces (`news-core` f455435, not yet in Core `main`). App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101 armeabi-v7a, 102 x86_64, 103 arm64-v8a). In the Plenty Apps family and its F-Droid repo (plenty-fdroid); on the website under Everything else. Syncs with another phone; **Syncs through Plenty Connect 0.34.0 or newer** (released 17 Dec with the `news` collection; PR #9 merged through Connect's PR #11). No older GitHub releases to delete (the first release).
 - **Plenty Software row (17 Dec):** Settings › Help's Plenty Software row opens plentysoftware.org (it only logged "not here yet"); `rust` 152d4ac, Build 49861729852 green. Core's `housekeeping-core` makes it work without the case (`Tapped::Open`); add `Tapped::Open(url) => phone.open_link(&url)` when this app takes that Core.
 - **Screens fix (17 Dec, second pass):** Settings › Today › Folders shown as chips is a tick list (dialog 16) with All and each folder; unticking the last folder, or ticking them all, is All again. `rust` 7b8c2ec, Build 49944114381 and Screens 49944114400 green; the picture shows All and Open source ticked.
 
@@ -89,8 +89,8 @@
 
 - In it since the phone re-check: Hidden today goes back to Settings and says when nothing was hidden (5d460bd, f61f2c6), Settings › Today › Folders shown as chips is a tick list with All (7b8c2ec), backups carry the bin (da165e9), and the Screens check (286efc1). Build and Screens green on `rust` da165e9 (runs 49950399197, 49950399200).
 - **Published:** main ff9cf51, tag `v0.1.0` (Release run 49971909962, its `tell-fdroid` job green; Build 49967356783 and Screens 49967356787 green on that commit). The three APKs show the family key's SHA-256 1a5e1a45…45d83b (apksigner). Listing: plenty-fdroid adbcb90 (category Reading); F-Droid run 49974064110 put 0.1.0 (codes 101, 102, 103) in the live index at apps.plentysoftware.org; the website's deploy then showed News under Plenty Apps › Everything else (plentysoftware.org/apps/news/, 0.1.0), and plentysoftware.org 7447ac6 adds libreadability and Feeder and Read You to About and counts 25 apps. All checked live on 17 Dec.
-- Still to do elsewhere: merge `news-core` into Plenty Core `main` (at Core's next release), and Plenty Connect's release with News (PR #9).
-- The release note and README say plainly that Plenty Connect sync waits for the Connect release with News; remove that line (plenty-fdroid `tools/apps.py` intro, then `make_readmes.py`) once it's out.
+- Still to do elsewhere: merge `news-core` into Plenty Core `main` (at Core's next release). (Plenty Connect's release with News: done, 0.34.0, 17 Dec.)
+- Done 17 Dec: the README's (and the website's) words that Plenty Connect sync waits for the Connect release now say it syncs through Plenty Connect 0.34.0 or newer (plenty-fdroid `tools/apps.py` intro; this README regenerated). The 0.1.0 release note keeps its words as written.
 
 ## Decisions made for Declan
 
