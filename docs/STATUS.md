@@ -4,6 +4,7 @@
 
 **Released: 0.1.0 (beta), 17 December 2026**, built in Rust on Plenty Core 0.29.0 with News's pieces (`news-core` f455435, not yet in Core `main`). App ID `org.plentysoftware.news`, VERSION_CODE 10 (APKs 101 armeabi-v7a, 102 x86_64, 103 arm64-v8a). In the Plenty Apps family and its F-Droid repo (plenty-fdroid); on the website under Everything else. Syncs with another phone; **Plenty Connect sync needs the server release that adds the `news` collection** (Connect PR #9, `news-connect`, not merged; 0.33.0 doesn't keep it). No older GitHub releases to delete (the first release).
 - **Plenty Software row (17 Dec):** Settings › Help's Plenty Software row opens plentysoftware.org (it only logged "not here yet"); `rust` 152d4ac, Build 49861729852 green. Core's `housekeeping-core` makes it work without the case (`Tapped::Open`); add `Tapped::Open(url) => phone.open_link(&url)` when this app takes that Core.
+- **Screens fix (17 Dec, second pass):** Settings › Today › Folders shown as chips is a tick list (dialog 16) with All and each folder; unticking the last folder, or ticking them all, is All again. `rust` 7b8c2ec, Build 49944114381 and Screens 49944114400 green; the picture shows All and Open source ticked.
 
 ## Part A (laptop, 17 Dec 2026)
 
