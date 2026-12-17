@@ -115,6 +115,7 @@ Not released. Part B (phone check) done 17 Dec, `rust` dff6f50, Build 4989163376
 - 17 Dec: Save on a notification saves without marking the story as read (the design shows them as two buttons).
 - 17 Dec: a story is shared with one person at a time (⋮ › Share with someone on Plenty Connect, a list of the household's people), view only, as a `share` record with its text kept as a file; the person's Saved › Shared with me shows it with "Shared by [name]". Your own shares don't show under your Shared with me.
 - 17 Dec: Play in Music keeps Android's hand-off (the audio link opened with Android) until Plenty Music's family door takes episodes; Music's door has no such method today (checked `plenty-music` `rust` and Core's `family`).
+- 17 Dec, Declan ("all yes"): **every app's backup carries the bin.** The Plenty News file now has the bin's feeds and folders in their own list (`bin`, each with when it was deleted, so an older News reading the file leaves them out), and bringing it back puts them back in the bin with their days; what has waited 30 days stays out (`data::tests::the_bin_goes_in_the_backup_and_comes_back_to_the_bin`). Also: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
 
 ## Held (each with the suggestion being built)
 

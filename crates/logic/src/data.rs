@@ -28,7 +28,8 @@ pub fn export(k: &Kept, phone: &dyn Phone) -> (String, String, Vec<u8>) {
     )
 }
 
-/// Every record, the settings and saved stories' text, as one JSON file.
+/// Every record, the bin (in its own list, so an older News leaves it out), the settings and saved stories' text,
+/// as one JSON file.
 pub fn book_bytes(k: &Kept) -> Vec<u8> {
     use base64::Engine;
     let records: Vec<Value> = k
@@ -45,10 +46,17 @@ pub fn book_bytes(k: &Kept) -> Vec<u8> {
             );
         }
     }
+    // the bin goes too, with when each was deleted (Declan, 17 December 2026: every app's backup carries the bin)
+    let bin: Vec<Value> = k
+        .bin()
+        .into_iter()
+        .map(|(id, data, at)| json!([id, data, at]))
+        .collect();
     json!({
         "app": MARK,
         "version": 1,
         "records": records,
+        "bin": bin,
         "settings": k.settings.to_sync(),
         "files": files,
     })
@@ -83,7 +91,8 @@ pub fn open_file(bytes: &[u8]) -> Result<Opened, String> {
     }
 }
 
-/// Brings a Plenty News file (or a backup) back: records not here are added; settings are taken in. How many came in.
+/// Brings a Plenty News file (or a backup) back: records not here are added, the bin's back to the bin; settings are
+/// taken in. How many came in.
 pub fn bring_back(k: &mut Kept, phone: &dyn Phone, book: &Value) -> usize {
     use base64::Engine;
     let mut n = 0;
@@ -100,6 +109,30 @@ pub fn bring_back(k: &mut Kept, phone: &dyn Phone, book: &Value) -> usize {
             continue;
         }
         if k.put(id, data.clone(), phone.now()).is_ok() {
+            n += 1;
+        }
+    }
+    // the bin's go back to the bin with the day they were deleted; what has waited 30 days stays out
+    for r in book
+        .get("bin")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let (Some(id), Some(data), Some(at)) = (
+            r.get(0).and_then(Value::as_str),
+            r.get(1),
+            r.get(2).and_then(Value::as_i64),
+        ) else {
+            continue;
+        };
+        let here = k.store.get(news::COLLECTION, id).ok().flatten().is_some();
+        if here || model::kind_of(data).is_empty() || phone.now() - at >= 30 * 86_400_000 {
+            continue;
+        }
+        if k.put(id, data.clone(), phone.now()).is_ok()
+            && k.store.delete(news::COLLECTION, id, at).is_ok()
+        {
             n += 1;
         }
     }
@@ -350,6 +383,36 @@ mod tests {
         assert_eq!(bring_back(&mut k2, &p2, &b), 1);
         assert_eq!(bring_back(&mut k2, &p2, &b), 0, "never twice");
         assert!(open_file(b"just words").is_err());
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let (_d, mut k, p) = Fake::kept();
+        crate::act::me(&mut k, &p, None);
+        crate::act::subscribe(&mut k, &p, "https://lwn.net/rss", "LWN", None, false, false)
+            .unwrap();
+        let gone = crate::act::subscribe(
+            &mut k,
+            &p,
+            "https://f-droid.org/feed.xml",
+            "F-Droid",
+            None,
+            false,
+            false,
+        )
+        .unwrap();
+        assert_eq!(crate::act::unsubscribe(&k, &p, &[gone]).len(), 1);
+        let (_, _, bytes) = export(&k, &p);
+        let (_d2, mut k2, p2) = Fake::kept();
+        let Opened::Book(b) = open_file(&bytes).unwrap() else {
+            panic!()
+        };
+        assert_eq!(bring_back(&mut k2, &p2, &b), 2, "the bin's too");
+        assert_eq!(k2.all().feeds.len(), 1, "not back in the list");
+        let bin = k2.bin();
+        assert_eq!(bin.len(), 1, "back in the bin");
+        assert_eq!(bin[0].2, p.now.get());
+        assert_eq!(bring_back(&mut k2, &p2, &b), 0, "never twice");
     }
 
     #[test]
