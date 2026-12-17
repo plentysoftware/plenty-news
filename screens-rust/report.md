@@ -116,8 +116,8 @@ None.
   - Keep unread stories, 90 days: opened a dialog
 - `050.png` normal: Settings › Clean-up › Keep history, Same as read stories (over the page)
   - Keep history, Same as read stories: opened a dialog
-- `051.png` normal: Settings › Clean-up › Space used, 1.6 MB (over the page)
-  - Space used, 1.6 MB: changed the page
+- `051.png` normal: Settings › Clean-up › Space used, 1.3 MB (over the page)
+  - Space used, 1.3 MB: changed the page
 - `052.png` normal: Settings › Notifications
   - Notifications: opened Notifications
 - `053.png` normal: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)

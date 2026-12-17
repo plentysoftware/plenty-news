@@ -1,9 +1,9 @@
 # screens-rust: success
 
-- commit: f61f2c631a5965a3bf6e72b9a5f49a1425299d33
+- commit: 7b8c2ec3be8ab79b3c1e96f5074edd3855b46c9e
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/49924094862
-- time: 2026-12-16T23:08:40Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/49944114400
+- time: 2026-12-17T01:07:36Z
 
 ## Errors
 ```
@@ -26,15 +26,15 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :app:javaPreCompileDebug
 > Task :shell:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
 > Task :shell:generateDebugAssets UP-TO-DATE
 > Task :shell:parseDebugLocalResources
 > Task :app:parseDebugLocalResources
 > Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
 > Task :app:generateDebugRFile
+> Task :shell:generateDebugRFile
 > Task :app:mergeDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
 
@@ -53,20 +53,18 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
 > Task :shell:writeDebugAarMetadata
-> Task :app:compileDebugNavigationResources
+> Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeLibDexDebug
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:85:9-86:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:85 to replace other declarations but no other declaration present
 
-> Task :shell:mapDebugSourceSetPaths
 > Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
@@ -76,36 +74,38 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 /home/runner/work/plenty-news/plenty-news/android/app/src/debug/AndroidManifest.xml Warning:
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
+> Task :app:mergeLibDexDebug
 > Task :app:processDebugManifest
+> Task :shell:mapDebugSourceSetPaths
+> Task :app:processDebugManifestForPackage
 > Task :shell:compileDebugLibraryResources
 > Task :app:mergeDebugJniLibFolders
+> Task :app:mergeExtDexDebug
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:mergeExtDexDebug
+> Task :app:processDebugResources
 > Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :shell:checkDebugAarMetadata
-> Task :app:processDebugManifestForPackage
-> Task :app:mergeDebugNativeLibs
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_news.so. Run with --info option to learn more.
-
-> Task :app:processDebugResources
+> Task :app:mergeDebugNativeLibs
 > Task :shell:extractDebugAnnotations
-> Task :app:dexBuilderDebug
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
-> Task :app:mergeProjectDexDebug
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_news.so. Run with --info option to learn more.
+
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
 
@@ -115,7 +115,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797461226969.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797468385587.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-news/plenty-news/android/build/reports/problems/problems-report.html
 
@@ -125,7 +125,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 20s
+BUILD SUCCESSFUL in 1m 18s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 made-up person seeded and screenshots allowed (files/rust: 2 files)
