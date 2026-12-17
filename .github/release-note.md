@@ -8,8 +8,9 @@
 - **Saved, Liked and History,** stories shared with you by your household, hidden and watch words, and the day's new stories in one notification at the time you choose.
 - **OPML** in and out, and share a feed or a folder by QR code.
 - Today and unread widgets, and shortcuts for Add a feed and Saved.
-- Syncs through your own Plenty Connect server, or straight to your other phone. A feed's login stays on the phone it was typed on.
+- **Your data:** a backup a day (the last 7 kept), carrying the recycle bin too, so a restored backup brings back what was binned in the last 30 days; OPML and a Plenty News file to move everything.
+- Syncs straight to your other phone (paired by QR code). Syncing through your own Plenty Connect server needs the Plenty Connect release that adds News (coming next; Plenty Connect 0.33.0 doesn't keep News yet). A feed's login stays on the phone it was typed on.
 
 Not in this first release: the reading font Source Serif (Serif uses your phone's own for now), and Play in Music for podcasts (episodes open in another app).
 
-App 0.1.0 · Plenty Core (version set at release).
+App 0.1.0 · Plenty Core 0.29.0 (with News's own pieces, which join Plenty Core's next release).
