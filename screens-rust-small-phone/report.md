@@ -92,7 +92,7 @@ None.
 - `037.png` small-phone: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
 - `038.png` small-phone: Settings › Reading › Swipe sideways in a story for the next one (switched)
-  - Swipe sideways in a story for the next one: switched (no change shown), then back
+  - Swipe sideways in a story for the next one: switched on, then back
 - `039.png` small-phone: Settings › Today
   - Today: opened Today
 - `040.png` small-phone: Settings › Today › Show as, Cards with pictures (over the page)
