@@ -247,6 +247,54 @@ impl crate::AppPhone for Android<'static> {
     fn unmetered(&self) -> bool {
         plenty_shell::media::unmetered(self.0)
     }
+    fn join_link_opened(&self) -> Option<String> {
+        plenty_shell::widget::opened_link(self.0, "plentyconnect")
+    }
+    fn join_host(&self) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        let p: &'static ShellPhone = self.0;
+        let host = plenty_shell::join::ShellJoin::new(
+            p,
+            &w("app_name"),
+            move || client(p).is_some_and(|c| c.is_joined() && !c.needs_rejoin()),
+            move |link, _now| {
+                let c = client(p).ok_or_else(|| w("plenty_connect_bad_link"))?;
+                let name = plenty_shell::phone::device_name(p);
+                c.join(&link, &name, None).map_err(|e| e.message)?;
+                let _ = slint::invoke_from_event_loop(|| {
+                    let Some(win) = crate::window() else { return };
+                    crate::with_state(|st, phone| crate::settings::joined_now(&win, st, phone));
+                });
+                Ok(())
+            },
+        )
+        .with_syncs(vec![w("nw_syncs")]);
+        Some(Rc::new(host))
+    }
+    fn about_phone(&self) -> (String, i32, String) {
+        let sdk = plenty_shell::phone::sdk(self.0);
+        (
+            crate::settings::android_version(sdk),
+            sdk,
+            plenty_shell::phone::device_name(self.0),
+        )
+    }
+    fn clear_sent(&self) {
+        plenty_shell::privacy_round::clear_sent();
+    }
+    fn privacy_apply(&self, shared: &plenty_ui::shared::Shared) -> Option<String> {
+        privacy_on(self.0, shared)
+    }
+    fn privacy(&self, now: i64) -> plenty_ui::privacy::Privacy {
+        let offset = jiff::Timestamp::from_millisecond(now)
+            .map(|t| i64::from(t.to_zoned(news_logic::phone::tz(self)).offset().seconds()) * 1000)
+            .unwrap_or(0);
+        plenty_shell::privacy_round::privacy(
+            plenty_shell::privacy_round::online_pieces(true),
+            plenty_shell::privacy_round::genuine(self.0),
+            now,
+            offset,
+        )
+    }
     fn share_files(&self, files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
         let mut paths = Vec::new();
         for (name, mime, bytes) in files {
@@ -613,7 +661,17 @@ fn other_sync_here(
 }
 
 /// Background jobs: checking feeds, a sync, the daily backup and clean-up.
+/// The privacy round (Plenty Core 0.33.0): News goes online (feeds, pictures, Plenty Connect) and shares files.
+fn privacy_on(p: &ShellPhone, shared: &plenty_ui::shared::Shared) -> Option<String> {
+    plenty_shell::privacy_round::start(p.files(), plenty_shell::privacy_round::online_pieces(true));
+    plenty_shell::privacy_round::apply(shared)
+}
+
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
+    // the privacy round before a background job (offline mode, the proxy, What this app sent)
+    if let Some(k) = kept(p) {
+        let _ = privacy_on(p, &plenty_ui::shared::Shared::from_prefs(&k.state.shared));
+    }
     if job == news_logic::devices::JOB {
         let _ = other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
         return true;

@@ -755,6 +755,11 @@ pub fn open_story(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str
             return;
         }
     }
+    // beside the list on a tablet or sideways; its own page upright on a phone
+    if win.get_screen() == 0 && win.get_list_wide() {
+        st.places.clear();
+        st.beside = true;
+    }
     open(win, st, phone, Place::Story(key.to_string()));
 }
 
@@ -2279,7 +2284,13 @@ pub fn sort_tapped(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
 /// ⋮ on each screen.
 pub fn more_tapped(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let _ = phone;
-    let rows: Vec<(&str, String, bool, bool)> = match st.places.last().cloned() {
+    // the list's own ⋮ while a story shows beside it is the list's menu; the story's is its own ⋮
+    let place = if st.beside && !st.side_more {
+        None
+    } else {
+        st.places.last().cloned()
+    };
+    let rows: Vec<(&str, String, bool, bool)> = match place {
         Some(Place::Story(key)) => {
             let all = st.k.all();
             let feed = feed_of(st, &key);
@@ -2618,10 +2629,6 @@ pub fn asked(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bool) {
 pub fn typed(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
     let about = std::mem::take(&mut st.typing);
     match about.as_str() {
-        "join" => {
-            st.typing = "join".into();
-            crate::settings::link_done(win, st, phone, text);
-        }
         "hidden_words" | "watch_words" => {
             act::add_word(&mut st.k, &about, text, None);
             win.set_dialog(0);
@@ -2659,6 +2666,7 @@ pub fn undo(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
 
 /// What the app was opened with: a widget, a shortcut, a notification, the share sheet, a `feed:` link, an OPML file.
 pub fn opened(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    crate::settings::join_link_opened(win, st, phone);
     if let Some(bytes) = phone.opened_file() {
         crate::settings::bring_in_file(win, st, phone, &bytes);
     }
