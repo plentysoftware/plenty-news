@@ -33,7 +33,7 @@
 </p>
 
 
-Plenty News reads RSS, Atom and JSON Feed straight from each website you add, with no feed service in between. Sort feeds into coloured folders, read stories in a clean reader view, like and save them, and bring your feeds in and out as OPML. New in the family (0.1.0, beta): it syncs with your other phone now, and through your own Plenty Connect server (0.34.0 or newer).
+Plenty News reads RSS, Atom and JSON Feed straight from each website you add, with no feed service in between. Sort feeds into coloured folders, read stories in a clean reader view, like and save them, and bring your feeds in and out as OPML. Version 0.22.0 (beta), on Plenty Core 0.33.0, as every Plenty app: it syncs with your other phone, and through your own Plenty Connect server (0.34.0 or newer).
 
 > **Beta.** Plenty News is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
 

@@ -30,6 +30,7 @@ pub use ui::*;
 plenty_ui::slint_glue!(NewsWindow, app_icon);
 plenty_ui::colour_glue!(NewsWindow, 11);
 plenty_ui::lock_glue!(NewsWindow);
+plenty_ui::join_glue!(NewsWindow);
 
 #[cfg(target_os = "android")]
 mod android;
@@ -100,6 +101,28 @@ pub trait AppPhone: Phone {
     fn nearby(&self) -> Option<(String, String)> {
         None
     }
+    /// The join link the app was opened with (`plentyconnect://join?…`), if any.
+    fn join_link_opened(&self) -> Option<String> {
+        None
+    }
+    /// Plenty Core's join flow's phone side (the shell's `ShellJoin`, with News' own join).
+    fn join_host(&self) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        None
+    }
+    /// Send feedback's details: (Android's version, its API level, the phone's maker and model).
+    fn about_phone(&self) -> (String, i32, String) {
+        ("?".into(), 0, String::new())
+    }
+    /// The privacy round's settings applied; a proxy's problem.
+    fn privacy_apply(&self, _shared: &Shared) -> Option<String> {
+        None
+    }
+    /// What Privacy and security and About show of the privacy round.
+    fn privacy(&self, _now: i64) -> plenty_ui::privacy::Privacy {
+        plenty_ui::privacy::Privacy::default()
+    }
+    /// What this app sent's Clear this list.
+    fn clear_sent(&self) {}
     /// Android's share sheet with files: (name, type, bytes) each.
     fn share_files(&self, _files: &[(String, String, Vec<u8>)]) -> Result<(), String> {
         Err(w("plenty_move_failed"))
@@ -279,6 +302,12 @@ pub struct Ui {
     asking: String,
     /// What typed words are for.
     typing: String,
+    /// The join link last opened with, so it opens Join Plenty Connect once.
+    join_link_seen: String,
+    /// A story shows beside the list (a wide screen).
+    beside: bool,
+    /// The ⋮ tapped is the story's beside the list.
+    side_more: bool,
     /// The open form.
     form: Option<forms::Form>,
     /// The search on each tab.
@@ -326,7 +355,7 @@ impl Ui {
                 (l.on, l.after_ms)
             },
             online: news_logic::pages::online(&self.k.settings, unlocked),
-            privacy: Default::default(),
+            privacy: phone.privacy(phone.now()),
         }
     }
 
@@ -529,8 +558,17 @@ pub(crate) fn show_place(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
             settings::show_settings(win, st, phone);
         }
         None => {
+            st.beside = false;
+            win.set_side_open(false);
             win.set_screen(0);
             refresh(win, st, phone);
+        }
+        // a story chosen on a wide list stays beside it (Plenty Core 0.33.0's two columns)
+        Some(Place::Story(key)) if st.beside && st.places.len() == 1 => {
+            win.set_screen(0);
+            win.set_side_empty(w("nw_side_empty").into());
+            win.set_side_open(true);
+            screens::show_story(win, st, phone, &key);
         }
         Some(Place::Story(key)) => {
             win.set_screen(3);
@@ -664,6 +702,8 @@ pub fn run(win: &NewsWindow, phone: Rc<dyn AppPhone>) {
     };
     let _ = BG.set((dir.clone(), phone.zone()));
     let shared = Shared::from_prefs(&k.state.shared);
+    // the privacy round at the start (Plenty Core 0.33.0)
+    let _ = phone.privacy_apply(&shared);
     let st: St = Rc::new(RefCell::new(Ui {
         k,
         nav: Nav::default(),
@@ -675,6 +715,9 @@ pub fn run(win: &NewsWindow, phone: Rc<dyn AppPhone>) {
         menu: Menu::default(),
         asking: String::new(),
         typing: String::new(),
+        join_link_seen: String::new(),
+        beside: false,
+        side_more: false,
         form: None,
         search: String::new(),
         open_folders: HashSet::new(),
@@ -788,7 +831,14 @@ fn wire(win: &NewsWindow, st: &St, phone: &Rc<dyn AppPhone>) {
     on!(on_back, |win, st, phone| {
         back(&win, st, phone);
     });
+    on!(on_side_more, |win, st, phone| {
+        st.side_more = true;
+        screens::more_tapped(&win, st, phone);
+        st.side_more = false;
+    });
     on!(on_tab_chosen, |win, st, phone, i: i32| {
+        st.beside = false;
+        win.set_side_open(false);
         win.set_tab(i);
         st.places.clear();
         st.over_settings = false;
@@ -953,8 +1003,33 @@ fn wire(win: &NewsWindow, st: &St, phone: &Rc<dyn AppPhone>) {
         settings::show_settings(&win, st, phone);
     });
     on!(on_fo_join, |win, st, phone| {
-        let _ = phone;
-        settings::open_link_dialog(&win, st);
+        let _ = st;
+        settings::open_join(&win, phone);
+    });
+    on!(on_help_web, |win, st, phone| {
+        let _ = (st, &win);
+        phone.open_link(&plenty_ui::help::web_page(&news_logic::pages::app()));
+    });
+    on!(on_fb_sent, |win,
+                     st,
+                     phone,
+                     email: bool,
+                     message: SharedString,
+                     add: bool| {
+        let _ = st;
+        let form = plenty_ui::feedback::Form::new(
+            &news_logic::pages::app(),
+            &settings::feedback_details(phone),
+        );
+        let link = if email {
+            form.email(&message, add)
+        } else {
+            form.github(&message, add)
+        };
+        match link {
+            Some(l) => phone.open_link(&l),
+            None => say(&win, &w("plenty_core_feedback_empty"), false),
+        }
     });
     on!(on_fo_privacy, |win, st, phone| {
         let _ = (win, st);
