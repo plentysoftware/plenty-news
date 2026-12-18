@@ -10,232 +10,249 @@ The app's language: en-AU.
 
 - `001.png` normal: first open 1
 - `002.png` normal: first open 2
-- `003.png` normal: main screen
-- `004.png` normal: the Feeds tab
+- `003.png` normal: Join Plenty Connect
+- `004.png` normal: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` normal: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` normal: main screen
+- `007.png` normal: the Feeds tab
   - Feeds tab: pictured
-- `005.png` normal: the Saved tab
+- `008.png` normal: the Saved tab
   - Saved tab: pictured
-- `006.png` normal: the History tab
+- `009.png` normal: the History tab
   - History tab: pictured
-- `007.png` normal: Settings
-- `008.png` normal: Settings › Plenty Connect
+- `010.png` normal: Settings
+- `011.png` normal: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `009.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `010.png` normal: Settings › Plenty Connect › Feeds and folders (switched)
+- `012.png` normal: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `013.png` normal: Settings › Plenty Connect › Feeds and folders (switched)
   - Feeds and folders: switched on, then back
-- `011.png` normal: Settings › Plenty Connect › What you've read and where you're up to (switched)
+- `014.png` normal: Settings › Plenty Connect › What you've read and where you're up to (switched)
   - What you've read and where you're up to: switched on, then back
-- `012.png` normal: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
+- `015.png` normal: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
   - Liked and saved stories. With their full text, to read on any device: switched on, then back
-- `013.png` normal: Settings › Plenty Connect › Liked and saved stories (switched)
+- `016.png` normal: Settings › Plenty Connect › Liked and saved stories (switched)
   - Liked and saved stories: switched on, then back
-- `014.png` normal: Settings › Plenty Connect › How Today looks (switched)
+- `017.png` normal: Settings › Plenty Connect › How Today looks (switched)
   - How Today looks: switched on, then back
-- `015.png` normal: Settings › Plenty Connect › Settings (switched)
+- `018.png` normal: Settings › Plenty Connect › Settings (switched)
   - Settings: switched on, then back
-- `016.png` normal: Settings › Other ways to sync
+- `019.png` normal: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `017.png` normal: Settings › Other ways to sync › Sync with another device, Off
+- `020.png` normal: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `018.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `021.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `019.png` normal: Settings › Your data
+- `022.png` normal: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `020.png` normal: Settings › Your data › Transfer between devices
+- `023.png` normal: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: opened another app or Android's own screen
   - Share: opened another app or Android's own screen
-- `021.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `024.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `022.png` normal: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
   - Bring in feeds (OPML): opened another app or Android's own screen
   - Export feeds (OPML): opened another app or Android's own screen
-- `023.png` normal: Settings › Your data › What's stored (over the page)
+- `025.png` normal: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `024.png` normal: Settings › Backups
+- `026.png` normal: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 10 minutes ago: opened another app or Android's own screen
-- `025.png` normal: Settings › Recycle bin
+  - Back up now, 11 minutes ago: opened another app or Android's own screen
+- `027.png` normal: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `026.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+- `028.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `027.png` normal: Settings › Feeds and updates
+- `029.png` normal: Settings › Feeds and updates
   - Feeds and updates: opened Feeds and updates
-- `028.png` normal: Settings › Feeds and updates › Check for new stories, Every hour (a list of 9)
-  - Check for new stories, Every hour: opened a list of 9 choices
-- `029.png` normal: Settings › Feeds and updates › Only on Wi-Fi (switched)
+- `030.png` normal: Settings › Feeds and updates › Check for new stories, Every hour (over the page)
+  - Check for new stories, Every hour: opened a dialog
+- `031.png` normal: Settings › Feeds and updates › Only on Wi-Fi (switched)
   - Only on Wi-Fi: switched on, then back
-- `030.png` normal: Settings › Feeds and updates › Only while charging (switched)
+- `032.png` normal: Settings › Feeds and updates › Only while charging (switched)
   - Only while charging: switched on, then back
-- `031.png` normal: Settings › Feeds and updates › Get the full story, Only for feeds I choose (over the page)
+- `033.png` normal: Settings › Feeds and updates › Get the full story, Only for feeds I choose (over the page)
   - Get the full story, Only for feeds I choose: opened a dialog
   - Pictures, Always: did nothing on screen
-- `032.png` normal: Settings › Feeds and updates › Mark as read when I scroll past (switched)
+- `034.png` normal: Settings › Feeds and updates › Mark as read when I scroll past (switched)
   - Mark as read when I scroll past: switched on, then back
-- `033.png` normal: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
+- `035.png` normal: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
   - Show a story once when two feeds post it: switched on, then back
-- `034.png` normal: Settings › Feeds and updates › Hidden words
+- `036.png` normal: Settings › Feeds and updates › Hidden words
   - Hidden words: opened Hidden words
-- `035.png` normal: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
+- `037.png` normal: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
   - Add a word or phrase: opened a dialog
-- `036.png` normal: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
+- `038.png` normal: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
   - See today's hidden stories, 0: opened Hidden today
-- `037.png` normal: Settings › Reading
+- `039.png` normal: Settings › Reading
   - Reading: opened Reading
-- `038.png` normal: Settings › Reading › Text size, 110% (a list of 9)
-  - Text size, 110%: opened a list of 9 choices
-- `039.png` normal: Settings › Reading › Font, Serif (over the page)
+- `040.png` normal: Settings › Reading › Text size, 110% (over the page)
+  - Text size, 110%: opened a dialog
+- `041.png` normal: Settings › Reading › Font, Serif (over the page)
   - Font, Serif: opened a dialog
-- `040.png` normal: Settings › Reading › Line spacing, Normal (over the page)
+- `042.png` normal: Settings › Reading › Line spacing, Normal (over the page)
   - Line spacing, Normal: opened a dialog
-- `041.png` normal: Settings › Reading › Open stories in, Reader view (over the page)
+- `043.png` normal: Settings › Reading › Open stories in, Reader view (over the page)
   - Open stories in, Reader view: opened a dialog
-- `042.png` normal: Settings › Reading › Keep the screen on while reading (switched)
+- `044.png` normal: Settings › Reading › Keep the screen on while reading (switched)
   - Keep the screen on while reading: switched on, then back
   - Read aloud voice, Your phone's voice: opened another app or Android's own screen
-- `043.png` normal: Settings › Reading › Swipe right, Mark as read (over the page)
+- `045.png` normal: Settings › Reading › Swipe right, Mark as read (over the page)
   - Swipe right, Mark as read: opened a dialog
-- `044.png` normal: Settings › Reading › Swipe left, Save (over the page)
+- `046.png` normal: Settings › Reading › Swipe left, Save (over the page)
   - Swipe left, Save: opened a dialog
-- `045.png` normal: Settings › Reading › Double tap a story, Like (over the page)
+- `047.png` normal: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
-- `046.png` normal: Settings › Reading › Swipe sideways in a story for the next one (switched)
+- `048.png` normal: Settings › Reading › Swipe sideways in a story for the next one (switched)
   - Swipe sideways in a story for the next one: switched on, then back
-- `047.png` normal: Settings › Today
+- `049.png` normal: Settings › Today
   - Today: opened Today
-- `048.png` normal: Settings › Today › Show as, Cards with pictures (over the page)
+- `050.png` normal: Settings › Today › Show as, Cards with pictures (over the page)
   - Show as, Cards with pictures: opened a dialog
-- `049.png` normal: Settings › Today › Big top story (switched)
+- `051.png` normal: Settings › Today › Big top story (switched)
   - Big top story: switched on, then back
-- `050.png` normal: Settings › Today › Sort, Newest first (over the page)
+- `052.png` normal: Settings › Today › Sort, Newest first (over the page)
   - Sort, Newest first: opened a dialog
-- `051.png` normal: Settings › Today › Folders shown as chips, All (over the page)
+- `053.png` normal: Settings › Today › Folders shown as chips, All (over the page)
   - Folders shown as chips, All: opened a dialog
-- `052.png` normal: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
+- `054.png` normal: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
   - Mark all as read button. The round button at the bottom of Today: switched on, then back
-- `053.png` normal: Settings › Today › Mark all as read button (switched)
+- `055.png` normal: Settings › Today › Mark all as read button (switched)
   - Mark all as read button: switched on, then back
-- `054.png` normal: Settings › Clean-up
+- `056.png` normal: Settings › Clean-up
   - Clean-up: opened Clean-up
-- `055.png` normal: Settings › Clean-up › Keep read stories, 30 days (over the page)
+- `057.png` normal: Settings › Clean-up › Keep read stories, 30 days (over the page)
   - Keep read stories, 30 days: opened a dialog
-- `056.png` normal: Settings › Clean-up › Keep unread stories, 90 days (over the page)
+- `058.png` normal: Settings › Clean-up › Keep unread stories, 90 days (over the page)
   - Keep unread stories, 90 days: opened a dialog
-- `057.png` normal: Settings › Clean-up › Keep history, Same as read stories (over the page)
+- `059.png` normal: Settings › Clean-up › Keep history, Same as read stories (over the page)
   - Keep history, Same as read stories: opened a dialog
-- `058.png` normal: Settings › Clean-up › Space used, 1.5 MB (over the page)
-  - Space used, 1.5 MB: changed the page
-  - Notifications: did nothing on screen
-- `059.png` normal: Settings › Permissions
-  - Permissions: opened Permissions
-  - Notifications, Allowed: opened another app or Android's own screen
-  - App permissions: opened another app or Android's own screen
-- `060.png` normal: Settings › Make it yours
+- `060.png` normal: Settings › Clean-up › Space used, 1.4 MB (over the page)
+  - Space used, 1.4 MB: changed the page
+- `061.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `062.png` normal: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
+  - New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.: switched on, then back
+- `063.png` normal: Settings › Notifications › New stories from feeds you choose (switched)
+  - New stories from feeds you choose: switched on, then back
+- `064.png` normal: Settings › Notifications › When, As they're posted (over the page)
+  - When, As they're posted: opened a dialog
+- `065.png` normal: Settings › Notifications › Watch words
+  - Watch words: opened Watch words
+- `066.png` normal: Settings › Notifications › Watch words › Add a word or phrase (over the page)
+  - Add a word or phrase: opened a dialog
+- `067.png` normal: Settings › Notifications › Reading aloud (switched)
+  - Reading aloud: switched on, then back
+  - Android's notification settings: opened another app or Android's own screen
+  - Permissions: did nothing on screen
+- `068.png` normal: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
   - Add the unread widget: opened another app or Android's own screen
-- `061.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+- `069.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `062.png` normal: Settings › Make it yours › Theme, True black (over the page)
+- `070.png` normal: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `063.png` normal: Settings › Make it yours › App colour (a list of 10)
+- `071.png` normal: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `064.png` normal: Settings › Make it yours › Accent (a list of 10)
+- `072.png` normal: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `065.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `073.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `066.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+- `074.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `067.png` normal: Settings › Make it yours › Corners, Round (over the page)
+- `075.png` normal: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `068.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+- `076.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `069.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `077.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `070.png` normal: Settings › Accessibility
+- `078.png` normal: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `071.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+- `079.png` normal: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `072.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `080.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `073.png` normal: Settings › Accessibility › Bold text (switched)
+- `081.png` normal: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `074.png` normal: Settings › Accessibility › High contrast (switched)
+- `082.png` normal: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `075.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `083.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `076.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+- `084.png` normal: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `077.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+- `085.png` normal: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `078.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `086.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `079.png` normal: Settings › Accessibility › Bigger buttons (switched)
+- `087.png` normal: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `080.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `088.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `081.png` normal: Settings › Accessibility › No swiping (switched)
+- `089.png` normal: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `082.png` normal: Settings › Accessibility › Less motion (switched)
+- `090.png` normal: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `083.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `091.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `084.png` normal: Settings › Accessibility › Messages stay longer (switched)
+- `092.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `085.png` normal: Settings › Language and region
-  - Language and region: opened Language and region
-- `086.png` normal: Settings › Language and region › Language, English (over the page)
-  - Language, English: opened a dialog
-- `087.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
-  - Region, As the phone: Australia: opened a list of 9 choices
-- `088.png` normal: Settings › Language and region › Format
+  - Language and region: did nothing on screen
+- `093.png` normal: Settings › Format
   - Format: opened Format
-- `089.png` normal: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `094.png` normal: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `090.png` normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `095.png` normal: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `091.png` normal: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
-  - Currency, Region default: AUD: opened a list of 9 choices
-- `092.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `096.png` normal: Settings › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `097.png` normal: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `093.png` normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `098.png` normal: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `094.png` normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `095.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `099.png` normal: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `100.png` normal: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `096.png` normal: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `101.png` normal: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `097.png` normal: Settings › Format
-  - Format: opened Format
-- `098.png` normal: Settings › Privacy and security
+- `102.png` normal: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `099.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
+- `103.png` normal: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `100.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
+- `104.png` normal: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `101.png` normal: Settings › Privacy and security › Pages for the full story (switched)
+- `105.png` normal: Settings › Privacy and security › Pages for the full story (switched)
   - Pages for the full story: switched on, then back
-- `102.png` normal: Settings › Privacy and security › Pictures in stories (switched)
+- `106.png` normal: Settings › Privacy and security › Pictures in stories (switched)
   - Pictures in stories: switched on, then back
-- `103.png` normal: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this (switched)
+- `107.png` normal: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this (switched)
   - Feeds without a locked connection. 0 of your feeds are like this: switched on, then back
-- `104.png` normal: Settings › Privacy and security › Feeds without a locked connection (switched)
+- `108.png` normal: Settings › Privacy and security › Feeds without a locked connection (switched)
   - Feeds without a locked connection: switched on, then back
+- `109.png` normal: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `110.png` normal: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `111.png` normal: Settings › Privacy and security › What this app sent. 4 addresses this month
+  - What this app sent. 4 addresses this month: opened What this app sent
+- `112.png` normal: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `113.png` normal: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
   - Help: did nothing on screen
-- `105.png` normal: Settings › About
+- `114.png` normal: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
-  - Core version, 0.31.2: did nothing on screen
+  - Core version, 0.33.0: did nothing on screen
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: did nothing on screen
-  - Privacy: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen
