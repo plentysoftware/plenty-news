@@ -1,133 +1,133 @@
-# screens-rust-large-text: success
+# screens-rust-large-text: failure
 
-- commit: 3cc93acc301f637b3202786de2ada6a7153b886d
+- commit: 4e3c5a5a03bee437329cad2264aefa43dd53acaa
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/50246225238
-- time: 2026-12-18T08:52:08Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/50375261712
+- time: 2026-12-18T22:37:34Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-news@0.22.0:      |                                                               ^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 1m 40s
-     Copying libraries to /home/runner/work/plenty-news/plenty-news/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :shell:mapDebugSourceSetPaths
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-news/plenty-news/android/app/src/main/AndroidManifest.xml:20:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-news/plenty-news/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:mergeLibDexDebug
-> Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeExtDexDebug
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeDebugNativeLibs
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_news.so. Run with --info option to learn more.
-
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797578822145.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-news/plenty-news/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 36s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-made-up person seeded and screenshots allowed (files/rust: 2 files)
-94 screenshots, 0 problems: out/report.md
+walk: large-text: Settings › Your data › What's stored
+walk: large-text: Settings › Backups
+walk: large-text: Settings › Backups › Backup folder, Not chosen
+walk: large-text: Settings › Backups › Back up now, 12 minutes ago
+walk: large-text: Settings › Recycle bin
+walk: large-text: Settings › Recycle bin › Use the recycle bin
+walk: large-text: Settings › Feeds and updates
+walk: large-text: Settings › Feeds and updates › Check for new stories, Every hour
+walk: large-text: Settings › Feeds and updates › Only on Wi-Fi
+walk: large-text: Settings › Feeds and updates › Only while charging
+walk: large-text: Settings › Feeds and updates › Get the full story, Only for feeds I choose
+walk: large-text: Settings › Feeds and updates › Pictures, Always
+walk: large-text: Settings › Feeds and updates › Mark as read when I scroll past
+walk: large-text: Settings › Feeds and updates › Show a story once when two feeds post it
+walk: large-text: Settings › Feeds and updates › Hidden words
+walk: large-text: Settings › Feeds and updates › Hidden words › Add a word or phrase
+walk: large-text: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
+walk: large-text: Settings › Reading
+walk: large-text: Settings › Reading › Text size, 110%
+walk: large-text: Settings › Reading › Font, Serif
+walk: large-text: Settings › Reading › Line spacing, Normal
+walk: large-text: Settings › Reading › Open stories in, Reader view
+walk: large-text: Settings › Reading › Keep the screen on while reading
+walk: large-text: Settings › Reading › Read aloud voice, Your phone's voice
+walk: large-text: Settings › Reading › Swipe right, Mark as read
+walk: large-text: Settings › Reading › Swipe left, Save
+walk: large-text: Settings › Reading › Double tap a story, Like
+walk: large-text: Settings › Reading › Swipe sideways in a story for the next one
+walk: large-text: Settings › Today
+walk: large-text: Settings › Today › Show as, Cards with pictures
+walk: large-text: Settings › Today › Big top story
+walk: large-text: Settings › Today › Sort, Newest first
+walk: large-text: Settings › Today › Folders shown as chips, All
+walk: large-text: Settings › Today › Mark all as read button. The round button at the bottom of Today
+walk: large-text: Settings › Today › Mark all as read button
+walk: large-text: Settings › Clean-up
+walk: large-text: Settings › Clean-up › Keep read stories, 30 days
+walk: large-text: Settings › Clean-up › Keep unread stories, 90 days
+walk: large-text: Settings › Clean-up › Keep history, Same as read stories
+walk: large-text: Settings › Clean-up › Space used, 1.4 MB
+walk: large-text: Settings › Notifications
+walk: large-text: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.
+walk: large-text: Settings › Notifications › New stories from feeds you choose
+walk: large-text: Settings › Notifications › When, As they're posted
+walk: large-text: Settings › Notifications › Watch words
+walk: large-text: Settings › Notifications › Watch words › Add a word or phrase
+walk: large-text: Settings › Notifications › Reading aloud
+walk: large-text: Settings › Notifications › Android's notification settings
+walk: large-text: Settings › Permissions
+walk: large-text: Settings › Permissions › Notifications, Allowed
+walk: large-text: Settings › Permissions › App permissions
+walk: large-text: Settings › Make it yours
+walk: large-text: Settings › Make it yours › Add the Today widget
+walk: large-text: Settings › Make it yours › Add the unread widget
+walk: large-text: Settings › Make it yours › Widget style, Match the app
+walk: large-text: Settings › Make it yours › Theme, True black
+walk: large-text: Settings › Make it yours › App colour
+walk: large-text: Settings › Make it yours › Accent
+walk: large-text: Settings › Make it yours › Same colours in every Plenty app
+walk: large-text: Settings › Make it yours › Style, Plenty
+walk: large-text: Settings › Make it yours › Corners, Round
+walk: large-text: Settings › Make it yours › Spacing, Normal
+walk: large-text: Settings › Make it yours › Names under the tabs, Always
+walk: large-text: Settings › Accessibility
+walk: large-text: Settings › Accessibility › Text size, Normal
+walk: large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: large-text: Settings › Accessibility › Bold text
+walk: large-text: Settings › Accessibility › High contrast
+walk: large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: large-text: Settings › Accessibility › Easier reading spacing
+walk: large-text: Settings › Accessibility › Show ticks on switches
+walk: large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: large-text: Settings › Accessibility › Bigger buttons
+walk: large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: large-text: Settings › Accessibility › No swiping
+walk: large-text: Settings › Accessibility › Less motion
+walk: large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: large-text: Settings › Accessibility › Messages stay longer
+walk: large-text: Settings › Accessibility › Phone's accessibility settings
+walk: large-text: Settings › Language and region
+walk: large-text: Settings › Language and region › Language, English
+walk: large-text: Settings › Language and region › Region, As the phone: Australia
+walk: large-text: Settings › Language and region › Format
+walk: large-text: Settings › Language and region › Format › Units, Region default: Metric
+walk: large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
+walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: large-text: Settings › Format
+walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Privacy and security › Hide from screenshots
+walk: large-text: Settings › Privacy and security › Pages for the full story
+walk: large-text: Settings › Privacy and security › Pictures in stories
+walk: large-text: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this
+walk: large-text: Settings › Privacy and security › Feeds without a locked connection
+walk: large-text: Settings › Privacy and security › Offline mode
+walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: large-text: Settings › Privacy and security › What this app sent. 4 addresses this month
+walk: large-text: Settings › Privacy and security › Share privately
+walk: large-text: Settings › Privacy and security › Plain file names
+walk: large-text: Settings › Help
+walk: large-text: Settings › Help › Where do the stories come from?
+walk: large-text: Settings › Help › How do I add a site that has no feed?
+walk: large-text: Settings › Help › Can News read a story out loud?
+walk: large-text: Settings › Help › How do I keep stories for later?
+walk: large-text: Settings › Help › How do I move my feeds from another reader?
+walk: large-text: Settings › Help › Is it really free? What's the catch?
+walk: large-text: Settings › Help › Do I need a server or an account?
+walk: large-text: Settings › Help › How do I keep my things safe?
+walk: large-text: Settings › Help › How do I get updates?
+walk: large-text: Settings › Help › More help on the web
+walk: large-text: Settings › About
+walk: large-text: Settings › Plenty Software
+117 screenshots, 1 problems: out/report.md
+Every problem found (1, each printed as PROBLEM when found):
+  1. large-text: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 004.png)
 ```
