@@ -1,5 +1,44 @@
 # Plenty News: status
 
+## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+- **Paused (18 Dec, heat):** 3cc93ac: Build 50246225244 green; Screens 50246225238 was queued. Next: watch it to the end.
+- **Version** 0.22.0, VERSION_CODE 11 (APKs 111, 112, 113). Submodule at Core `origin/main` 43bf3ad (0.32.0's content;
+  `rust` was on 0.31.1, `main` still fetches `screens.py` from Core's `screens-tool` branch until this release reaches
+  it). Release note `.github/release-note.md` for Declan's users.
+- **Core 0.32.0 moves:** `Tapped::Move` answered in `settings::moved` (Save to a folder, Share, Send to a device nearby
+  with `lan::send` and its QR code, From a file, Scan another device's code with `lan::receive`, What's stored with
+  feeds, folders, stories, saved and the cache); Your data's own What's stored row is gone (it would show twice); the
+  round uses `Engine::ready_to_push` and `sync_restoring` with `StoreRestore`; `rekey.rs` gone (`plenty_store::rekey`,
+  `device_part` too); `plenty-backup` added to the logic for `lan`; Slint from `tools/slint.sh`; licence
+  GPL-3.0-only (already); Screens job 150 min. News keeps its own bin in its file.
+- **Phone findings fixed** (click-through 1.2.0 §6): **Read aloud is on the reader's bar** (Like, Save, Text, Read
+  aloud, Website, Share; a podcast's bar is as before); no feed found on a website asks with **Add a feed by hand**
+  (a passing message before); an empty Today says the quickest start is a bundle; Settings search's box shows what the
+  list is searched for after a page is opened and left (only set when they differ, so typing isn't disturbed).
+- **Alignment findings** (part 3 §4): the digest's setting says it gathers what arrives from now on.
+- **Left, and why:**
+  - Join Plenty Connect's QR scan and "use the Plenty Connect on this phone": Core 0.33.0's Join flow, per the brief.
+  - A Household check (part 3 §0.2): written with Core 0.33.0's join flow.
+  - Stories showing in Today about 8 seconds after the first subscribe, with progress only as a message (finding 2),
+    the bare Paste button and the bundles' preview (finding 4): the design's; for Declan's look on the phone.
+  - Core's `ReaderPanel` in the design's form, Source Serif 4 bundled (Held below): Core items.
+  - "Notifications" and "Pictures, Always" doing nothing in one walk: a dialog still in front in that walk; checked in
+    this round's Screens.
+
+### Feature parity (0.22.0)
+News is new (no Kotlin app): parity is the design handover 2.0.0, the outline, the README and its F-Droid description,
+and what was decided since.
+- [x] Four tabs: Today (Unread, All, a chip per folder, by day, Mark all as read), Feeds, Saved (Saved, Liked, Shared with me), History
+- [x] Its own reader (full story fetched once, text size, font, line spacing, keep the screen on), **Read aloud on the bar (0.22.0)**, swipe to the next story
+- [x] Folders, Add a feed (address, website search, a bundle, QR code, OPML, YouTube and podcasts), **Add by hand offered when nothing's found (0.22.0)**
+- [x] Hidden and watch words, notifications (as posted or a day's digest, **its words, 0.22.0**)
+- [x] Bring in and take out (OPML, the News file)
+- [x] Widgets, shortcuts
+- [x] Plenty Connect (shared with me), Sync with your other phone
+- [x] Your data: backups (with the bin); **Transfer between devices and What's stored (0.22.0)**
+- [x] Make it yours, Privacy and security, Send feedback, About
+- [ ] Source Serif 4 for the reader: a Core item (Held below; the phone's own serif meanwhile).
+
 ## Version
 - **On Plenty Core 0.31.1 (17 Dec):** the `plenty-core` submodule is at the released `v0.31.1` (488bed2; a text box opens the keyboard only on a tap), not this app's own Core branch; 0.30.0's changes are in (Help's Plenty Software row answered with `Tapped::Open`, privacy and export at their defaults, Slint's private keyboard patch after the download); the Screens check uses the submodule's own `tools/screens.py` (it carries on after a form's Save) instead of the `screens-tool` branch's. Gradle gets 4 GB on GitHub on the command line (with `-p android` it never read the repo's `gradle.properties`, so packaging ran on the 512 MB default and sometimes ran out). The bin stays in the Plenty News file (its own format, so `binfile` doesn't fit). `rust` b2d7e35: Build 50003505228 green; Screens 50003505518 green (61 pictures on the phone; the normal screen once lost the Settings button on the emulator and passed when run again). `main` (0.1.0) still fetches screens.py from `screens-tool` until the next release.
 
