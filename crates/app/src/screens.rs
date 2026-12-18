@@ -910,6 +910,8 @@ fn action_tabs(liked: bool, saved: bool, podcast: bool) -> Vec<crate::Tab> {
         v.push(t(w("nw_play_in_music"), "play"));
     } else {
         v.push(t(w("nw_text"), "type"));
+        // Read aloud on the bar, a headline feature (it was only in More: the phone check of 18 Dec)
+        v.push(t(w("nw_read_aloud"), "speaker"));
     }
     v.push(t(w("nw_website"), "open-elsewhere"));
     v.push(t(w("nw_share"), "share"));
@@ -1135,11 +1137,10 @@ pub fn story_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, i: i32)
             }
         }
         2 => win.set_dialog(14),
-        3 => {
-            if let Some(l) = &c.link {
-                phone.open_link(&plenty_links::clean::clean(l).url);
-            }
-        }
+        // a story's bar has Read aloud fourth (a podcast's has Play in Music third and no Read aloud)
+        3 if c.audio.is_none() => read_aloud(win, st, phone, &key),
+        3 => open_story_site(phone, &c),
+        4 if c.audio.is_none() => open_story_site(phone, &c),
         _ => share_story(phone, &c),
     }
 }
@@ -1151,6 +1152,12 @@ fn show_story_bar(win: &NewsWindow, st: &Ui, key: &str, podcast: bool) {
         all.is_saved(key),
         podcast,
     )));
+}
+
+fn open_story_site(phone: &dyn AppPhone, c: &Cached) {
+    if let Some(l) = &c.link {
+        phone.open_link(&plenty_links::clean::clean(l).url);
+    }
 }
 
 fn share_story(phone: &dyn AppPhone, c: &Cached) {
@@ -1937,10 +1944,20 @@ pub fn find_feeds(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, address: 
                     open(win, st, phone, Place::Page("several".into()));
                 }
                 fetch::Found::Nothing(why) => {
-                    say(win, &why, false);
                     if let Some(Place::Page(id)) = st.places.last().cloned() {
                         show_page(win, st, phone, &id);
                     }
+                    // what to do next, not only a passing message (the phone check of 18 Dec)
+                    crate::ask(
+                        win,
+                        st,
+                        "by_hand",
+                        &w("nw_no_feed_title"),
+                        &why,
+                        &w("nw_by_hand"),
+                        &w("cancel"),
+                        false,
+                    );
                 }
             }
         });
@@ -2578,6 +2595,8 @@ pub fn show_qr(win: &NewsWindow, title: &str, text: &str, hint: &str) {
 pub fn asked(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, yes: bool) {
     let about = std::mem::take(&mut st.asking);
     match about.as_str() {
+        "by_hand" if yes => crate::forms::open_by_hand(win, st, phone),
+        "stored" => {}
         "clear_history" if yes => {
             act::clear_history(&st.k, phone);
             refresh(win, st, phone);

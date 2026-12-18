@@ -71,6 +71,10 @@ pub fn time_done(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
 pub fn show_settings(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let p = st.page(phone);
     let main = st.nav.depth() == 0;
+    // only when they differ: setting the box while it's typed in would move the cursor
+    if win.get_settings_search().as_str() != st.nav.query {
+        win.set_settings_search(st.nav.query.clone().into());
+    }
     win.set_settings_title(p.title.clone().into());
     win.set_settings_header(
         if main {
@@ -164,6 +168,7 @@ pub fn settings_tapped(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, s: u
             }
         }
         Tapped::Open(url) => phone.open_link(&url),
+        Tapped::Move(m) => moved(win, st, phone, m),
         Tapped::Nothing => {}
     }
 }
@@ -590,7 +595,7 @@ fn pick_backup_folder(win: &NewsWindow, phone: &dyn AppPhone) {
 /// Your data's actions; true when it was one of them.
 pub fn data_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) -> bool {
     match id {
-        "backup_now" | "choose_export" | "move_share" => {
+        "backup_now" | "choose_export" => {
             let f = data::export(&st.k, phone);
             if let Err(e) = phone.share_files(&[f]) {
                 say(win, &e, false);
@@ -602,7 +607,7 @@ pub fn data_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
                 say(win, &e, false);
             }
         }
-        "choose_import" | "move_from_file" | "nw_in_opml" => {
+        "choose_import" | "nw_in_opml" => {
             phone.pick_file(
                 "*/*",
                 Box::new(move |got| {
@@ -614,6 +619,114 @@ pub fn data_action(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
         _ => return false,
     }
     true
+}
+
+/// Transfer between devices' buttons and Your data's What's stored (Plenty Core 0.32.0's `Tapped::Move`): each does
+/// what it says (they did nothing before: the alignment findings, 17 Dec 2026).
+pub fn moved(win: &NewsWindow, st: &mut Ui, phone: &dyn AppPhone, m: plenty_ui::transfer::Move) {
+    use plenty_ui::transfer::Move;
+    match m {
+        Move::Save => {
+            let (name, mime, bytes) = data::export(&st.k, phone);
+            phone.save_file(
+                &name,
+                &mime,
+                bytes,
+                Box::new(|ok| {
+                    later(move |win, _st, _phone| {
+                        if ok {
+                            say(win, &w("nw_move_saved"), false);
+                        }
+                    });
+                }),
+            );
+        }
+        Move::Share => {
+            if let Err(e) = phone.share_files(&[data::export(&st.k, phone)]) {
+                say(win, &e, false);
+            }
+        }
+        Move::FromFile => {
+            let _ = data_action(win, st, phone, "choose_import");
+        }
+        Move::Nearby => {
+            let Some((host, package)) = phone.nearby() else {
+                say(win, &w("plenty_move_no_wifi"), false);
+                return;
+            };
+            let (_, _, bytes) = data::export(&st.k, phone);
+            let app = w("app_home_name");
+            match news_logic::plenty_backup::lan::send(&host, &package, &app, bytes) {
+                Ok((offer, sender)) => {
+                    crate::screens::show_qr(
+                        win,
+                        &w("plenty_move_nearby"),
+                        &offer.link(),
+                        &fill("plenty_move_nearby_hint", &[&app]),
+                    );
+                    std::thread::spawn(move || {
+                        let sent = sender.join().unwrap_or(false);
+                        later(move |win, _st, _phone| {
+                            if win.get_dialog() == 12
+                                && win.get_qr_title().as_str() == w("plenty_move_nearby")
+                            {
+                                win.set_dialog(0);
+                            }
+                            if sent {
+                                say(win, &w("plenty_move_nearby_done"), false);
+                            }
+                        });
+                    });
+                }
+                Err(_) => say(win, &w("plenty_move_no_wifi"), false),
+            }
+        }
+        Move::Scan => phone.scan_code(
+            &w("plenty_move_scan"),
+            Box::new(|code| {
+                let Some(code) = code else { return };
+                later(move |win, _st, _phone| {
+                    let Some(offer) = news_logic::plenty_backup::lan::Offer::parse(code.trim())
+                    else {
+                        say(win, &w("nw_move_failed"), false);
+                        return;
+                    };
+                    say(win, &w("nw_move_receiving"), false);
+                    std::thread::spawn(move || {
+                        let mut got = Vec::new();
+                        let ok = news_logic::plenty_backup::lan::receive(&offer, &mut got).is_ok();
+                        later(move |win, st, phone| {
+                            if ok && !got.is_empty() {
+                                bring_in_file(win, st, phone, &got);
+                            } else {
+                                say(win, &w("nw_move_failed"), false);
+                            }
+                        });
+                    });
+                });
+            }),
+        ),
+        Move::WhatsStored => {
+            let (feeds, folders, stories, saved, bytes) = data::stored(&st.k);
+            let own = vec![
+                fill(
+                    "nw_stored_feeds",
+                    &[&feeds.to_string(), &folders.to_string()],
+                ),
+                fill(
+                    "nw_stored_stories",
+                    &[&stories.to_string(), &saved.to_string()],
+                ),
+                fill(
+                    "nw_stored_cache",
+                    &[&format!("{:.1}", bytes as f64 / 1_048_576.0)],
+                ),
+            ];
+            let dir = phone.data_dir();
+            let (title, text) = plenty_ui::transfer::whats_stored(dir.as_deref(), &own);
+            crate::ask(win, st, "stored", &title, &text, &w("ok"), "", false);
+        }
+    }
 }
 
 /// A file picked or opened to bring in: a Plenty News file (or backup), or OPML.

@@ -514,6 +514,7 @@ export component NewsWindow inherits PlentyWindow {
     in property <[SettingsSectionData]> settings-sections;
     callback settings-back();
     callback settings-searched(string);
+    in-out property <string> settings-search;
     callback settings-tapped(int, int);
     callback settings-toggled(int, int, bool);
     in property <string> choice-title;
@@ -960,6 +961,8 @@ export component NewsWindow inherits PlentyWindow {
         stays: root.long-messages ? 10s : 4s;
         go-back => { root.settings-back(); }
         searched(text) => { root.settings-searched(text); }
+        // the box shows what the list is searched for (it kept old words after a page was opened and left)
+        search <=> root.settings-search;
         SettingsList {
             sections: root.settings-sections;
             tapped(s, r) => { root.settings-tapped(s, r); }
