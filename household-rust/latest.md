@@ -1,141 +1,133 @@
-# household-rust: failure
+# household-rust: success
 
 - commit: 4e3c5a5a03bee437329cad2264aefa43dd53acaa
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-news/actions/runs/50375261792
-- time: 2026-12-18T21:03:14Z
+- time: 2026-12-18T23:41:40Z
 
 ## Errors
 ```
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:processDebugNavigationResources' (registered by plugin 'com.android.internal.application').
-> Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
-   > Could not resolve com.google.guava:guava:31.1-android.
-     Required by:
-         project ':app' > project ':shell' > androidx.health.connect:connect-client:1.1.0
 ```
 ## End of the log
 ```
-   Compiling io_tee v0.1.1
-   Compiling unicode-properties v0.1.5
-   Compiling age-core v0.13.0
-   Compiling stringprep v0.1.5
-   Compiling rusqlite v0.37.0
-   Compiling ammonia v4.2.6
-   Compiling i18n-embed-fl v0.10.1
-   Compiling symphonia-format-riff v0.6.1
-   Compiling scrypt v0.12.0
-   Compiling plenty-sync v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-sync)
-   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-news/plenty-news/plenty-core/vendor/accesskit_android-0.9.1)
-   Compiling libreadability v0.3.0
-   Compiling brotli-decompressor v5.0.3
-   Compiling plenty-pdf v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-pdf)
-   Compiling symphonia-format-isomp4 v0.6.1
-   Compiling symphonia-codec-aac v0.6.1
-   Compiling symphonia-bundle-flac v0.6.1
-   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/plenty-news/slint/internal/backends/selector)
-   Compiling symphonia-bundle-mp3 v0.6.1
-   Compiling symphonia-codec-pcm v0.6.1
-   Compiling aes v0.9.4
-   Compiling ecb v0.2.1
-   Compiling cbc v0.2.1
-   Compiling md-5 v0.11.0
-   Compiling quick-xml v0.38.4
-   Compiling weezl v0.2.1
-warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
-   Compiling jiff-tzdb v0.1.10
-   Compiling rangemap v1.9.0
-   Compiling qrcode v0.15.0
-   Compiling jiff-core v0.1.8
-   Compiling plenty-ui v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-ui)
-   Compiling jiff v0.2.46
-   Compiling lopdf v0.48.0
-   Compiling plenty-links v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-links)
-   Compiling symphonia v0.6.1
-   Compiling age v0.13.0
-   Compiling plenty-store v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-store)
-   Compiling plenty-backup v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-backup)
-   Compiling slint-build v1.20.0 (/home/runner/work/plenty-news/slint/api/rs/build)
-   Compiling md-5 v0.10.6
-   Compiling plenty-photo v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-photo)
-   Compiling plenty-privacy v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-privacy)
-   Compiling plenty-audio v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-audio)
-   Compiling plenty-news v0.22.0 (/home/runner/work/plenty-news/plenty-news/crates/app)
-   Compiling news v0.22.0 (/home/runner/work/plenty-news/plenty-news/crates/news)
-   Compiling plenty-web v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-web)
-   Compiling slint-macros v1.20.0 (/home/runner/work/plenty-news/slint/api/rs/macros)
-   Compiling news-logic v0.22.0 (/home/runner/work/plenty-news/plenty-news/crates/logic)
-   Compiling slint v1.20.0 (/home/runner/work/plenty-news/slint/api/rs/slint)
-   Compiling plenty-shell v0.33.0 (/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-shell)
-warning: plenty-news@0.22.0: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
-warning: plenty-news@0.22.0:     --> /home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-ui/ui/plenty.slint:6304:175
-warning: plenty-news@0.22.0:      |
-warning: plenty-news@0.22.0: 6304 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
-warning: plenty-news@0.22.0:      |                                                            ^^^^^^^^^^^^^^
-warning: plenty-news@0.22.0:      |
-warning: plenty-news@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
-warning: plenty-news@0.22.0:     --> /home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-ui/ui/plenty.slint:6377:13
-warning: plenty-news@0.22.0:      |
-warning: plenty-news@0.22.0: 6377 |             viewport-height: rows.preferred-height;
-warning: plenty-news@0.22.0:      |             ^^^^^^^^^^^^^^^
-warning: plenty-news@0.22.0: The property 'viewport-y' has been deprecated: Please use 'content-y' instead
-warning: plenty-news@0.22.0:     --> /home/runner/work/plenty-news/plenty-news/crates/app/ui/news.slint:650:69
-warning: plenty-news@0.22.0:      |
-warning: plenty-news@0.22.0:  650 |                   enabled: root.tab == 0 && !root.selecting && list.viewport-y >= 0px;
-warning: plenty-news@0.22.0:      |                                                                     ^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 3m 36s
-     Copying libraries to /home/runner/work/plenty-news/plenty-news/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797627775462.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-news/plenty-news/android/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:processDebugNavigationResources' (registered by plugin 'com.android.internal.application').
-> Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
-   > Could not resolve com.google.guava:guava:31.1-android.
-     Required by:
-         project ':app' > project ':shell' > androidx.health.connect:connect-client:1.1.0
-      > Could not resolve com.google.guava:guava:31.1-android.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-android/guava-31.1-android.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-android/guava-31.1-android.pom'.
-               > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.9.0.
-     Required by:
-         project ':app' > project ':shell' > androidx.health.connect:connect-client:1.1.0
-      > Repository MavenRepo is disabled due to earlier error below:
-         > Could not resolve org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.7.3.
-            > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-guava/1.7.3/kotlinx-coroutines-guava-1.7.3.pom'.
-               > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-guava/1.7.3/kotlinx-coroutines-guava-1.7.3.pom'.
-                  > Received status code 429 from server: Too Many Requests
-> There is 1 more failure with an identical cause.
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 17s
-4 actionable tasks: 4 executed
+walk: normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+walk: normal: Settings › Your data
+walk: normal: Settings › Your data › Choose what to export
+walk: normal: Settings › Your data › Choose what to import
+walk: normal: Settings › Your data › Transfer between devices
+walk: normal: Settings › Your data › Transfer between devices › Save to a folder
+walk: normal: Settings › Your data › Transfer between devices › Share
+walk: normal: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: normal: Settings › Your data › Transfer between devices › From a file
+walk: normal: Settings › Your data › Bring in feeds (OPML)
+walk: normal: Settings › Your data › Export feeds (OPML)
+walk: normal: Settings › Your data › What's stored
+walk: normal: Settings › Backups
+walk: normal: Settings › Backups › Backup folder, Not chosen
+walk: normal: Settings › Backups › Back up now, 10 minutes ago
+walk: normal: Settings › Recycle bin
+walk: normal: Settings › Recycle bin › Use the recycle bin
+walk: normal: Settings › Feeds and updates
+walk: normal: Settings › Feeds and updates › Check for new stories, Every hour
+walk: normal: Settings › Feeds and updates › Only on Wi-Fi
+walk: normal: Settings › Feeds and updates › Only while charging
+walk: normal: Settings › Feeds and updates › Get the full story, Only for feeds I choose
+walk: normal: Settings › Feeds and updates › Pictures, Always
+walk: normal: Settings › Feeds and updates › Mark as read when I scroll past
+walk: normal: Settings › Feeds and updates › Show a story once when two feeds post it
+walk: normal: Settings › Feeds and updates › Hidden words
+walk: normal: Settings › Feeds and updates › Hidden words › Add a word or phrase
+walk: normal: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
+walk: normal: Settings › Reading
+walk: normal: Settings › Reading › Text size, 110%
+walk: normal: Settings › Reading › Font, Serif
+walk: normal: Settings › Reading › Line spacing, Normal
+walk: normal: Settings › Reading › Open stories in, Reader view
+walk: normal: Settings › Reading › Keep the screen on while reading
+walk: normal: Settings › Reading › Read aloud voice, Your phone's voice
+walk: normal: Settings › Reading › Swipe right, Mark as read
+walk: normal: Settings › Reading › Swipe left, Save
+walk: normal: Settings › Reading › Double tap a story, Like
+walk: normal: Settings › Reading › Swipe sideways in a story for the next one
+walk: normal: Settings › Today
+walk: normal: Settings › Today › Show as, Cards with pictures
+walk: normal: Settings › Today › Big top story
+walk: normal: Settings › Today › Sort, Newest first
+walk: normal: Settings › Today › Folders shown as chips, All
+walk: normal: Settings › Today › Mark all as read button. The round button at the bottom of Today
+walk: normal: Settings › Today › Mark all as read button
+walk: normal: Settings › Clean-up
+walk: normal: Settings › Clean-up › Keep read stories, 30 days
+walk: normal: Settings › Clean-up › Keep unread stories, 90 days
+walk: normal: Settings › Clean-up › Keep history, Same as read stories
+walk: normal: Settings › Clean-up › Space used, 1.4 MB
+walk: normal: Settings › Notifications
+walk: normal: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.
+walk: normal: Settings › Notifications › New stories from feeds you choose
+walk: normal: Settings › Notifications › When, As they're posted
+walk: normal: Settings › Notifications › Watch words
+walk: normal: Settings › Notifications › Watch words › Add a word or phrase
+walk: normal: Settings › Notifications › Reading aloud
+walk: normal: Settings › Notifications › Android's notification settings
+walk: normal: Settings › Permissions
+walk: normal: Settings › Make it yours
+walk: normal: Settings › Make it yours › Add the Today widget
+walk: normal: Settings › Make it yours › Add the unread widget
+walk: normal: Settings › Make it yours › Widget style, Match the app
+walk: normal: Settings › Make it yours › Theme, True black
+walk: normal: Settings › Make it yours › App colour
+walk: normal: Settings › Make it yours › Accent
+walk: normal: Settings › Make it yours › Same colours in every Plenty app
+walk: normal: Settings › Make it yours › Style, Plenty
+walk: normal: Settings › Make it yours › Corners, Round
+walk: normal: Settings › Make it yours › Spacing, Normal
+walk: normal: Settings › Make it yours › Names under the tabs, Always
+walk: normal: Settings › Accessibility
+walk: normal: Settings › Accessibility › Text size, Normal
+walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: normal: Settings › Accessibility › Bold text
+walk: normal: Settings › Accessibility › High contrast
+walk: normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: normal: Settings › Accessibility › Easier reading spacing
+walk: normal: Settings › Accessibility › Show ticks on switches
+walk: normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: normal: Settings › Accessibility › Bigger buttons
+walk: normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: normal: Settings › Accessibility › No swiping
+walk: normal: Settings › Accessibility › Less motion
+walk: normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: normal: Settings › Accessibility › Messages stay longer
+walk: normal: Settings › Accessibility › Phone's accessibility settings
+walk: normal: Settings › Language and region
+walk: normal: Settings › Format
+walk: normal: Settings › Format › Units, Region default: Metric
+walk: normal: Settings › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Format › Currency, Region default: AUD
+walk: normal: Settings › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Privacy and security › App lock, Off
+walk: normal: Settings › Privacy and security › Hide from screenshots
+walk: normal: Settings › Privacy and security › Pages for the full story
+walk: normal: Settings › Privacy and security › Pictures in stories
+walk: normal: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this
+walk: normal: Settings › Privacy and security › Feeds without a locked connection
+walk: normal: Settings › Privacy and security › Offline mode
+walk: normal: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: normal: Settings › Privacy and security › What this app sent. 4 addresses this month
+walk: normal: Settings › Privacy and security › Share privately
+walk: normal: Settings › Privacy and security › Plain file names
+walk: normal: Settings › Help
+walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
+walk: normal: Settings › Plenty Software
+111 screenshots, 0 problems: out-reinstall/report.md
 ```
