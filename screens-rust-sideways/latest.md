@@ -1,133 +1,133 @@
 # screens-rust-sideways: success
 
-- commit: 3cc93acc301f637b3202786de2ada6a7153b886d
+- commit: 4e3c5a5a03bee437329cad2264aefa43dd53acaa
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/50246225238
-- time: 2026-12-18T08:40:00Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/50375261712
+- time: 2026-12-18T22:05:35Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-news@0.22.0:      |                                                               ^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 1m 40s
-     Copying libraries to /home/runner/work/plenty-news/plenty-news/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-news/plenty-news/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :shell:mapDebugSourceSetPaths
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-news/plenty-news/android/app/src/main/AndroidManifest.xml:20:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-news/plenty-news/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:mergeLibDexDebug
-> Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeExtDexDebug
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeDebugNativeLibs
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_news.so. Run with --info option to learn more.
-
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797578822145.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-news/plenty-news/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 36s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-made-up person seeded and screenshots allowed (files/rust: 2 files)
-91 screenshots, 0 problems: out/report.md
+walk: sideways: Settings › Plenty Connect
+walk: sideways: Settings › Plenty Connect › Join Plenty Connect
+walk: sideways: Settings › Plenty Connect › Feeds and folders
+walk: sideways: Settings › Plenty Connect › What you've read and where you're up to
+walk: sideways: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device
+walk: sideways: Settings › Plenty Connect › Liked and saved stories
+walk: sideways: Settings › Plenty Connect › How Today looks
+walk: sideways: Settings › Plenty Connect › Settings
+walk: sideways: Settings › Other ways to sync
+walk: sideways: Settings › Other ways to sync › Sync with another device, Off
+walk: sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+walk: sideways: Settings › Your data
+walk: sideways: Settings › Your data › Choose what to export
+walk: sideways: Settings › Your data › Choose what to import
+walk: sideways: Settings › Your data › Transfer between devices
+walk: sideways: Settings › Your data › Bring in feeds (OPML)
+walk: sideways: Settings › Your data › Export feeds (OPML)
+walk: sideways: Settings › Your data › What's stored
+walk: sideways: Settings › Backups
+walk: sideways: Settings › Backups › Backup folder, Not chosen
+walk: sideways: Settings › Backups › Back up now, 8 minutes ago
+walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Recycle bin › Use the recycle bin
+walk: sideways: Settings › Feeds and updates
+walk: sideways: Settings › Feeds and updates › Check for new stories, Every hour
+walk: sideways: Settings › Feeds and updates › Only on Wi-Fi
+walk: sideways: Settings › Feeds and updates › Only while charging
+walk: sideways: Settings › Feeds and updates › Get the full story, Only for feeds I choose
+walk: sideways: Settings › Feeds and updates › Pictures, Always
+walk: sideways: Settings › Feeds and updates › Mark as read when I scroll past
+walk: sideways: Settings › Feeds and updates › Show a story once when two feeds post it
+walk: sideways: Settings › Feeds and updates › Hidden words
+walk: sideways: Settings › Feeds and updates › Hidden words › Add a word or phrase
+walk: sideways: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
+walk: sideways: Settings › Reading
+walk: sideways: Settings › Today
+walk: sideways: Settings › Today › Show as, Cards with pictures
+walk: sideways: Settings › Today › Big top story
+walk: sideways: Settings › Today › Sort, Newest first
+walk: sideways: Settings › Today › Folders shown as chips, All
+walk: sideways: Settings › Today › Mark all as read button. The round button at the bottom of Today
+walk: sideways: Settings › Today › Mark all as read button
+walk: sideways: Settings › Clean-up
+walk: sideways: Settings › Clean-up › Keep read stories, 30 days
+walk: sideways: Settings › Clean-up › Keep unread stories, 90 days
+walk: sideways: Settings › Clean-up › Keep history, Same as read stories
+walk: sideways: Settings › Clean-up › Space used, 1.4 MB
+walk: sideways: Settings › Notifications
+walk: sideways: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.
+walk: sideways: Settings › Notifications › New stories from feeds you choose
+walk: sideways: Settings › Notifications › When, As they're posted
+walk: sideways: Settings › Notifications › Watch words
+walk: sideways: Settings › Notifications › Watch words › Add a word or phrase
+walk: sideways: Settings › Notifications › Reading aloud
+walk: sideways: Settings › Notifications › Android's notification settings
+walk: sideways: Settings › Permissions
+walk: sideways: Settings › Permissions › Notifications, Allowed
+walk: sideways: Settings › Permissions › App permissions
+walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Make it yours › Add the Today widget
+walk: sideways: Settings › Make it yours › Add the unread widget
+walk: sideways: Settings › Make it yours › Widget style, Match the app
+walk: sideways: Settings › Make it yours › Theme, True black
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
+walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
+walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
+walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
+walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › Format
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Help
+walk: sideways: Settings › Help › Where do the stories come from?
+walk: sideways: Settings › Help › How do I add a site that has no feed?
+walk: sideways: Settings › Help › Can News read a story out loud?
+walk: sideways: Settings › Help › How do I keep stories for later?
+walk: sideways: Settings › Help › How do I move my feeds from another reader?
+walk: sideways: Settings › Help › Is it really free? What's the catch?
+walk: sideways: Settings › Help › Do I need a server or an account?
+walk: sideways: Settings › Help › How do I keep my things safe?
+walk: sideways: Settings › Help › How do I get updates?
+walk: sideways: Settings › Help › More help on the web
+walk: sideways: Settings › About
+walk: sideways: Settings › About › App version, 0.22.0
+walk: sideways: Settings › About › Core version, 0.33.0
+walk: sideways: Settings › About › Made by, Plenty Software
+walk: sideways: Settings › About › What's new
+walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: sideways: Settings › About › Privacy
+walk: sideways: Settings › Plenty Software
+93 screenshots, 0 problems: out/report.md
 ```
