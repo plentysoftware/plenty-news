@@ -521,6 +521,11 @@ pub fn own_page(id: &str, s: &Settings, x: &Extra<'_>) -> Option<Page> {
                             x.h24,
                         )
                     }))
+                    // the digest gathers what arrives from now on (nothing said so, and the first day's was empty)
+                    .chain(
+                        (s.text("notify_when") == "daily")
+                            .then(|| plenty_ui::settings::make::note(&w("nw_digest_from_now"))),
+                    )
                     .chain([
                         opens(&w("nw_watch"), "bell", WATCH),
                         toggle(
@@ -575,7 +580,7 @@ pub fn your_data() -> Vec<Section> {
         section(
             Some(&w("nw_g_on_phone")),
             vec![
-                action(&w("nw_whats_stored"), None, "nw_stored", None, false),
+                // What's stored is Plenty Core's own row on Your data (it would be there twice)
                 action(&w("nw_reset"), None, "reset_settings", None, true),
             ],
         ),

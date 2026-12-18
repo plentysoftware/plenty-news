@@ -13,6 +13,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 url = "2"
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
 plenty-model = { path = "../../plenty-core/crates/plenty-model" }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 plenty-sync = { path = "../../plenty-core/crates/plenty-sync", default-features = false }
