@@ -4,235 +4,249 @@
 
 None.
 
+The app's language: en-AU.
+
 ## tablet
 
 - `001.png` tablet: first open 1
-- `002.png` tablet: main screen
-- `003.png` tablet: Settings
-- `004.png` tablet: Settings › Plenty Connect
+- `002.png` tablet: first open 2
+- `003.png` tablet: main screen
+- `004.png` tablet: the Feeds tab
+  - Feeds tab: pictured
+- `005.png` tablet: the Saved tab
+  - Saved tab: pictured
+- `006.png` tablet: the History tab
+  - History tab: pictured
+- `007.png` tablet: Settings
+- `008.png` tablet: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `005.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
+- `009.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` tablet: Settings › Plenty Connect › Feeds and folders (switched)
+- `010.png` tablet: Settings › Plenty Connect › Feeds and folders (switched)
   - Feeds and folders: switched on, then back
-- `007.png` tablet: Settings › Plenty Connect › What you've read and where you're up to (switched)
+- `011.png` tablet: Settings › Plenty Connect › What you've read and where you're up to (switched)
   - What you've read and where you're up to: switched on, then back
-- `008.png` tablet: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
+- `012.png` tablet: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
   - Liked and saved stories. With their full text, to read on any device: switched on, then back
-- `009.png` tablet: Settings › Plenty Connect › Liked and saved stories (switched)
+- `013.png` tablet: Settings › Plenty Connect › Liked and saved stories (switched)
   - Liked and saved stories: switched on, then back
-- `010.png` tablet: Settings › Plenty Connect › How Today looks (switched)
+- `014.png` tablet: Settings › Plenty Connect › How Today looks (switched)
   - How Today looks: switched on, then back
-- `011.png` tablet: Settings › Plenty Connect › Settings (switched)
+- `015.png` tablet: Settings › Plenty Connect › Settings (switched)
   - Settings: switched on, then back
-- `012.png` tablet: Settings › Other ways to sync
+- `016.png` tablet: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-  - Sync with another device, Off: did nothing on screen
-- `013.png` tablet: Settings › Your data
+- `017.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `018.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `019.png` tablet: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `014.png` tablet: Settings › Your data › Transfer between devices
+- `020.png` tablet: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-  - Save to a folder: did nothing on screen
+  - Save to a folder: opened another app or Android's own screen
   - Share: opened another app or Android's own screen
-  - Send to a device nearby: did nothing on screen
+- `021.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: did nothing on screen
+  - Scan another device's code: opened another app or Android's own screen
+- `022.png` tablet: Settings › Your data › Transfer between devices › OK (over the page)
+  - OK: changed the page
   - Bring in feeds (OPML): opened another app or Android's own screen
   - Export feeds (OPML): opened another app or Android's own screen
-- `015.png` tablet: Settings › Your data › What's stored (over the page)
-  - What's stored: changed the page
-- `016.png` tablet: Settings › Backups
+- `023.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `024.png` tablet: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 4 minutes ago: opened another app or Android's own screen
-- `017.png` tablet: Settings › Recycle bin
+  - Back up now, 8 minutes ago: opened another app or Android's own screen
+- `025.png` tablet: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `018.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+- `026.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `019.png` tablet: Settings › Feeds and updates
+- `027.png` tablet: Settings › Feeds and updates
   - Feeds and updates: opened Feeds and updates
-- `020.png` tablet: Settings › Feeds and updates › Check for new stories, Every hour (a list of 9)
+- `028.png` tablet: Settings › Feeds and updates › Check for new stories, Every hour (a list of 9)
   - Check for new stories, Every hour: opened a list of 9 choices
-- `021.png` tablet: Settings › Feeds and updates › Only on Wi-Fi (switched)
+- `029.png` tablet: Settings › Feeds and updates › Only on Wi-Fi (switched)
   - Only on Wi-Fi: switched on, then back
-- `022.png` tablet: Settings › Feeds and updates › Only while charging (switched)
+- `030.png` tablet: Settings › Feeds and updates › Only while charging (switched)
   - Only while charging: switched on, then back
-- `023.png` tablet: Settings › Feeds and updates › Get the full story, Only for feeds I choose (over the page)
+- `031.png` tablet: Settings › Feeds and updates › Get the full story, Only for feeds I choose (over the page)
   - Get the full story, Only for feeds I choose: opened a dialog
-- `024.png` tablet: Settings › Feeds and updates › Pictures, Always (over the page)
+- `032.png` tablet: Settings › Feeds and updates › Pictures, Always (over the page)
   - Pictures, Always: opened a dialog
-- `025.png` tablet: Settings › Feeds and updates › Mark as read when I scroll past (switched)
+- `033.png` tablet: Settings › Feeds and updates › Mark as read when I scroll past (switched)
   - Mark as read when I scroll past: switched on, then back
-- `026.png` tablet: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
+- `034.png` tablet: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
   - Show a story once when two feeds post it: switched on, then back
-- `027.png` tablet: Settings › Feeds and updates › Hidden words
+- `035.png` tablet: Settings › Feeds and updates › Hidden words
   - Hidden words: opened Hidden words
-- `028.png` tablet: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
+- `036.png` tablet: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
   - Add a word or phrase: opened a dialog
-- `029.png` tablet: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
+- `037.png` tablet: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
   - See today's hidden stories, 0: opened Hidden today
-- `030.png` tablet: Settings › Reading
+- `038.png` tablet: Settings › Reading
   - Reading: opened Reading
-- `031.png` tablet: Settings › Reading › Text size, 110% (a list of 9)
+- `039.png` tablet: Settings › Reading › Text size, 110% (a list of 9)
   - Text size, 110%: opened a list of 9 choices
-- `032.png` tablet: Settings › Reading › Font, Serif (over the page)
+- `040.png` tablet: Settings › Reading › Font, Serif (over the page)
   - Font, Serif: opened a dialog
-- `033.png` tablet: Settings › Reading › Line spacing, Normal (over the page)
+- `041.png` tablet: Settings › Reading › Line spacing, Normal (over the page)
   - Line spacing, Normal: opened a dialog
-- `034.png` tablet: Settings › Reading › Open stories in, Reader view (over the page)
+- `042.png` tablet: Settings › Reading › Open stories in, Reader view (over the page)
   - Open stories in, Reader view: opened a dialog
-- `035.png` tablet: Settings › Reading › Keep the screen on while reading (switched)
+- `043.png` tablet: Settings › Reading › Keep the screen on while reading (switched)
   - Keep the screen on while reading: switched on, then back
   - Read aloud voice, Your phone's voice: opened another app or Android's own screen
-- `036.png` tablet: Settings › Reading › Swipe right, Mark as read (over the page)
+- `044.png` tablet: Settings › Reading › Swipe right, Mark as read (over the page)
   - Swipe right, Mark as read: opened a dialog
-- `037.png` tablet: Settings › Reading › Swipe left, Save (over the page)
+- `045.png` tablet: Settings › Reading › Swipe left, Save (over the page)
   - Swipe left, Save: opened a dialog
-- `038.png` tablet: Settings › Reading › Double tap a story, Like (over the page)
+- `046.png` tablet: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
-- `039.png` tablet: Settings › Reading › Swipe sideways in a story for the next one (switched)
+- `047.png` tablet: Settings › Reading › Swipe sideways in a story for the next one (switched)
   - Swipe sideways in a story for the next one: switched on, then back
-- `040.png` tablet: Settings › Today
+- `048.png` tablet: Settings › Today
   - Today: opened Today
-- `041.png` tablet: Settings › Today › Show as, Cards with pictures (over the page)
+- `049.png` tablet: Settings › Today › Show as, Cards with pictures (over the page)
   - Show as, Cards with pictures: opened a dialog
-- `042.png` tablet: Settings › Today › Big top story (switched)
+- `050.png` tablet: Settings › Today › Big top story (switched)
   - Big top story: switched on, then back
-- `043.png` tablet: Settings › Today › Sort, Newest first (over the page)
+- `051.png` tablet: Settings › Today › Sort, Newest first (over the page)
   - Sort, Newest first: opened a dialog
-- `044.png` tablet: Settings › Today › Folders shown as chips, All (over the page)
+- `052.png` tablet: Settings › Today › Folders shown as chips, All (over the page)
   - Folders shown as chips, All: opened a dialog
-- `045.png` tablet: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
+- `053.png` tablet: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
   - Mark all as read button. The round button at the bottom of Today: switched on, then back
-- `046.png` tablet: Settings › Today › Mark all as read button (switched)
+- `054.png` tablet: Settings › Today › Mark all as read button (switched)
   - Mark all as read button: switched on, then back
-- `047.png` tablet: Settings › Clean-up
+- `055.png` tablet: Settings › Clean-up
   - Clean-up: opened Clean-up
-- `048.png` tablet: Settings › Clean-up › Keep read stories, 30 days (over the page)
+- `056.png` tablet: Settings › Clean-up › Keep read stories, 30 days (over the page)
   - Keep read stories, 30 days: opened a dialog
-- `049.png` tablet: Settings › Clean-up › Keep unread stories, 90 days (over the page)
+- `057.png` tablet: Settings › Clean-up › Keep unread stories, 90 days (over the page)
   - Keep unread stories, 90 days: opened a dialog
-- `050.png` tablet: Settings › Clean-up › Keep history, Same as read stories (over the page)
+- `058.png` tablet: Settings › Clean-up › Keep history, Same as read stories (over the page)
   - Keep history, Same as read stories: opened a dialog
-- `051.png` tablet: Settings › Clean-up › Space used, 1.3 MB (over the page)
-  - Space used, 1.3 MB: changed the page
-- `052.png` tablet: Settings › Notifications
+- `059.png` tablet: Settings › Clean-up › Space used, 1.5 MB (over the page)
+  - Space used, 1.5 MB: changed the page
+- `060.png` tablet: Settings › Notifications
   - Notifications: opened Notifications
-- `053.png` tablet: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
+- `061.png` tablet: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
   - New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.: switched on, then back
-- `054.png` tablet: Settings › Notifications › New stories from feeds you choose (switched)
+- `062.png` tablet: Settings › Notifications › New stories from feeds you choose (switched)
   - New stories from feeds you choose: switched on, then back
-- `055.png` tablet: Settings › Notifications › When, As they're posted (over the page)
+- `063.png` tablet: Settings › Notifications › When, As they're posted (over the page)
   - When, As they're posted: opened a dialog
-- `056.png` tablet: Settings › Notifications › Watch words
+- `064.png` tablet: Settings › Notifications › Watch words
   - Watch words: opened Watch words
-- `057.png` tablet: Settings › Notifications › Watch words › Add a word or phrase (over the page)
+- `065.png` tablet: Settings › Notifications › Watch words › Add a word or phrase (over the page)
   - Add a word or phrase: opened a dialog
-- `058.png` tablet: Settings › Notifications › Reading aloud (switched)
+- `066.png` tablet: Settings › Notifications › Reading aloud (switched)
   - Reading aloud: switched on, then back
   - Android's notification settings: opened another app or Android's own screen
   - Permissions: did nothing on screen
-- `059.png` tablet: Settings › Make it yours
+- `067.png` tablet: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
   - Add the unread widget: opened another app or Android's own screen
-- `060.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+- `068.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `061.png` tablet: Settings › Make it yours › Theme, True black (over the page)
+- `069.png` tablet: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `062.png` tablet: Settings › Make it yours › App colour (a list of 10)
+- `070.png` tablet: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `063.png` tablet: Settings › Make it yours › Accent (a list of 10)
+- `071.png` tablet: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `064.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `072.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `065.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+- `073.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `066.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+- `074.png` tablet: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `067.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+- `075.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `068.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
-  - Names under the tabs, Always: opened a dialog
-- `069.png` tablet: Settings › Accessibility
+  - Names under the tabs, Always: did nothing on screen
+- `076.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `070.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `077.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `071.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `078.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `072.png` tablet: Settings › Accessibility › Bold text (switched)
+- `079.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `073.png` tablet: Settings › Accessibility › High contrast (switched)
+- `080.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `074.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `081.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `075.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `082.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `076.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `083.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `077.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `084.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `078.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `085.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `079.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `086.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `080.png` tablet: Settings › Accessibility › No swiping (switched)
+- `087.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `081.png` tablet: Settings › Accessibility › Less motion (switched)
+- `088.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `082.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `089.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `083.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `090.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `084.png` tablet: Settings › Language and region
+- `091.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `085.png` tablet: Settings › Language and region › Language, English (over the page)
+- `092.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `086.png` tablet: Settings › Language and region › Region, As the phone: United States (a list of 14)
-  - Region, As the phone: United States: opened a list of 14 choices
-- `087.png` tablet: Settings › Language and region › Format
+- `093.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
+  - Region, As the phone: Australia: opened a list of 14 choices
+- `094.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `088.png` tablet: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
-  - Units, Region default: Imperial: opened a dialog
-- `089.png` tablet: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
-  - Temperature, Region default: Fahrenheit (°F): opened a dialog
-- `090.png` tablet: Settings › Language and region › Format › Currency, Region default: USD (a list of 14)
-  - Currency, Region default: USD: opened a list of 14 choices
-- `091.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `095.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `096.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `097.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 14)
+  - Currency, Region default: AUD: opened a list of 14 choices
+- `098.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `092.png` tablet: Settings › Language and region › Format › Energy, Region default: Calories (Cal) (over the page)
-  - Energy, Region default: Calories (Cal): opened a dialog
-- `093.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
-  - Date format, Region default: 12/17/2026: opened a list of 10 choices
-- `094.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `099.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `100.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 10)
+  - Date format, Region default: 18/12/2026: opened a list of 10 choices
+- `101.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `095.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
-  - First day of the week, Region default: Sunday: opened a dialog
-- `096.png` tablet: Settings › Format
+- `102.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `103.png` tablet: Settings › Format
   - Format: opened Format
-- `097.png` tablet: Settings › Privacy and security
+- `104.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `098.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `105.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `099.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `106.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `100.png` tablet: Settings › Privacy and security › Pages for the full story (switched)
+- `107.png` tablet: Settings › Privacy and security › Pages for the full story (switched)
   - Pages for the full story: switched on, then back
-- `101.png` tablet: Settings › Privacy and security › Pictures in stories (switched)
+- `108.png` tablet: Settings › Privacy and security › Pictures in stories (switched)
   - Pictures in stories: switched on, then back
-- `102.png` tablet: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this (switched)
+- `109.png` tablet: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this (switched)
   - Feeds without a locked connection. 0 of your feeds are like this: switched on, then back
-- `103.png` tablet: Settings › Privacy and security › Feeds without a locked connection (switched)
+- `110.png` tablet: Settings › Privacy and security › Feeds without a locked connection (switched)
   - Feeds without a locked connection: switched on, then back
   - Help: opened another app or Android's own screen
-- `104.png` tablet: Settings › About
+- `111.png` tablet: Settings › About
   - About: opened About
-  - App version, 0.1.0: did nothing on screen
-  - Core version, 0.31.1: did nothing on screen
+  - App version, 0.22.0: did nothing on screen
+  - Core version, 0.31.2: did nothing on screen
   - Made by, Plenty Software: opened another app or Android's own screen
-  - Privacy: opened another app or Android's own screen
   - What's new: did nothing on screen
+  - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen
