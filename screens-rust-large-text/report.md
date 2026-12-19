@@ -2,7 +2,7 @@
 
 ## Problems
 
-- large-text: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 004.png)
+None.
 
 The app's language: en-AU.
 
@@ -11,22 +11,22 @@ The app's language: en-AU.
 - `001.png` large-text: first open 1
 - `002.png` large-text: first open 2
 - `003.png` large-text: Join Plenty Connect
-  - PROBLEM: large-text: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 004.png)
-  - Join Plenty Connect: Scan and Paste together; backed out to Settings
-- `005.png` large-text: main screen
-- `006.png` large-text: the Feeds tab
+- `004.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` large-text: main screen
+- `007.png` large-text: the Feeds tab
   - Feeds tab: pictured
-- `007.png` large-text: the Saved tab
+- `008.png` large-text: the Saved tab
   - Saved tab: pictured
-- `008.png` large-text: the History tab
+- `009.png` large-text: the History tab
   - History tab: pictured
-- `009.png` large-text: Settings
-- `010.png` large-text: Settings › Plenty Connect
+- `010.png` large-text: Settings
+- `011.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `011.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+- `012.png` large-text: Settings › Plenty Connect › Join Plenty Connect
   - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
-- `012.png` large-text: Settings › Plenty Connect › Plenty Connect (over the page)
-  - Plenty Connect: changed the page
 - `013.png` large-text: Settings › Plenty Connect › Feeds and folders (switched)
   - Feeds and folders: switched on, then back
 - `014.png` large-text: Settings › Plenty Connect › What you've read and where you're up to (switched)
@@ -52,7 +52,7 @@ The app's language: en-AU.
 - `023.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
   - Save to a folder: opened another app or Android's own screen
-  - Share: did nothing on screen
+  - Share: opened another app or Android's own screen
 - `024.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
@@ -107,155 +107,153 @@ The app's language: en-AU.
   - Swipe right, Mark as read: opened a dialog
 - `047.png` large-text: Settings › Reading › Swipe left, Save (over the page)
   - Swipe left, Save: opened a dialog
-- `048.png` large-text: Settings › Reading › Double tap a story, Like (over the page)
-  - Double tap a story, Like: opened a dialog
-- `049.png` large-text: Settings › Reading › Swipe sideways in a story for the next one (switched)
+  - Double tap a story, Like: did nothing on screen
+- `048.png` large-text: Settings › Reading › Swipe sideways in a story for the next one (switched)
   - Swipe sideways in a story for the next one: switched on, then back
-- `050.png` large-text: Settings › Today
+- `049.png` large-text: Settings › Today
   - Today: opened Today
-- `051.png` large-text: Settings › Today › Show as, Cards with pictures (over the page)
+- `050.png` large-text: Settings › Today › Show as, Cards with pictures (over the page)
   - Show as, Cards with pictures: opened a dialog
-- `052.png` large-text: Settings › Today › Big top story (switched)
+- `051.png` large-text: Settings › Today › Big top story (switched)
   - Big top story: switched on, then back
-- `053.png` large-text: Settings › Today › Sort, Newest first (over the page)
+- `052.png` large-text: Settings › Today › Sort, Newest first (over the page)
   - Sort, Newest first: opened a dialog
-- `054.png` large-text: Settings › Today › Folders shown as chips, All (over the page)
+- `053.png` large-text: Settings › Today › Folders shown as chips, All (over the page)
   - Folders shown as chips, All: opened a dialog
-- `055.png` large-text: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
+- `054.png` large-text: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
   - Mark all as read button. The round button at the bottom of Today: switched on, then back
-- `056.png` large-text: Settings › Today › Mark all as read button (switched)
+- `055.png` large-text: Settings › Today › Mark all as read button (switched)
   - Mark all as read button: switched on, then back
-- `057.png` large-text: Settings › Clean-up
+- `056.png` large-text: Settings › Clean-up
   - Clean-up: opened Clean-up
-- `058.png` large-text: Settings › Clean-up › Keep read stories, 30 days (over the page)
+- `057.png` large-text: Settings › Clean-up › Keep read stories, 30 days (over the page)
   - Keep read stories, 30 days: opened a dialog
-- `059.png` large-text: Settings › Clean-up › Keep unread stories, 90 days (over the page)
+- `058.png` large-text: Settings › Clean-up › Keep unread stories, 90 days (over the page)
   - Keep unread stories, 90 days: opened a dialog
-- `060.png` large-text: Settings › Clean-up › Keep history, Same as read stories (over the page)
+- `059.png` large-text: Settings › Clean-up › Keep history, Same as read stories (over the page)
   - Keep history, Same as read stories: opened a dialog
-- `061.png` large-text: Settings › Clean-up › Space used, 1.4 MB (over the page)
+- `060.png` large-text: Settings › Clean-up › Space used, 1.4 MB (over the page)
   - Space used, 1.4 MB: changed the page
-- `062.png` large-text: Settings › Notifications
+- `061.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
-- `063.png` large-text: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
+- `062.png` large-text: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
   - New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.: switched on, then back
-- `064.png` large-text: Settings › Notifications › New stories from feeds you choose (switched)
+- `063.png` large-text: Settings › Notifications › New stories from feeds you choose (switched)
   - New stories from feeds you choose: switched on, then back
-- `065.png` large-text: Settings › Notifications › When, As they're posted (over the page)
+- `064.png` large-text: Settings › Notifications › When, As they're posted (over the page)
   - When, As they're posted: opened a dialog
-- `066.png` large-text: Settings › Notifications › Watch words
+- `065.png` large-text: Settings › Notifications › Watch words
   - Watch words: opened Watch words
-- `067.png` large-text: Settings › Notifications › Watch words › Add a word or phrase (over the page)
+- `066.png` large-text: Settings › Notifications › Watch words › Add a word or phrase (over the page)
   - Add a word or phrase: opened a dialog
-- `068.png` large-text: Settings › Notifications › Reading aloud (switched)
+- `067.png` large-text: Settings › Notifications › Reading aloud (switched)
   - Reading aloud: switched on, then back
   - Android's notification settings: opened another app or Android's own screen
-- `069.png` large-text: Settings › Permissions
+- `068.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `070.png` large-text: Settings › Make it yours
+- `069.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Today widget: opened another app or Android's own screen
   - Add the unread widget: opened another app or Android's own screen
   - Widget style, Match the app: did nothing on screen
-- `071.png` large-text: Settings › Make it yours › Theme, True black (over the page)
+- `070.png` large-text: Settings › Make it yours › Theme, True black (over the page)
   - Theme, True black: opened a dialog
-- `072.png` large-text: Settings › Make it yours › App colour (a list of 10)
+- `071.png` large-text: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `073.png` large-text: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `074.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Accent: did nothing on screen
+- `072.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `075.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+- `073.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
   - Corners, Round: did nothing on screen
-- `076.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `074.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `077.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `075.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `078.png` large-text: Settings › Accessibility
+- `076.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `079.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `077.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `080.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `078.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `081.png` large-text: Settings › Accessibility › Bold text (switched)
+- `079.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `082.png` large-text: Settings › Accessibility › High contrast (switched)
+- `080.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `083.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `081.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `084.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `082.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `085.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `083.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `086.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `084.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `087.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `085.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `088.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `086.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `089.png` large-text: Settings › Accessibility › No swiping (switched)
+- `087.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `090.png` large-text: Settings › Accessibility › Less motion (switched)
+- `088.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `091.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `089.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `092.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `090.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `093.png` large-text: Settings › Language and region
+- `091.png` large-text: Settings › Language and region
   - Language and region: opened Language and region
-- `094.png` large-text: Settings › Language and region › Language, English (over the page)
+- `092.png` large-text: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `095.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `093.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `096.png` large-text: Settings › Language and region › Format
+- `094.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `097.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `095.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `098.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `096.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `099.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `097.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `100.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `098.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `101.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `099.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `102.png` large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+- `100.png` large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
   - Date format, Region default: 19/12/2026: opened a dialog
-- `103.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `101.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `104.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `102.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `105.png` large-text: Settings › Format
+- `103.png` large-text: Settings › Format
   - Format: opened Format
-- `106.png` large-text: Settings › Privacy and security
+- `104.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `107.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `105.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `108.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `106.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `109.png` large-text: Settings › Privacy and security › Pages for the full story (switched)
+- `107.png` large-text: Settings › Privacy and security › Pages for the full story (switched)
   - Pages for the full story: switched on, then back
-- `110.png` large-text: Settings › Privacy and security › Pictures in stories (switched)
-  - Pictures in stories: switched on, then back
-- `111.png` large-text: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this (switched)
+- `108.png` large-text: Settings › Privacy and security › Pictures in stories (switched)
+  - Pictures in stories: switched (no change shown), then back
+- `109.png` large-text: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this (switched)
   - Feeds without a locked connection. 0 of your feeds are like this: switched on, then back
-- `112.png` large-text: Settings › Privacy and security › Feeds without a locked connection (switched)
+- `110.png` large-text: Settings › Privacy and security › Feeds without a locked connection (switched)
   - Feeds without a locked connection: switched on, then back
-- `113.png` large-text: Settings › Privacy and security › Offline mode (switched)
-  - Offline mode: switched on, then back
-- `114.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `111.png` large-text: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched (no change shown), then back
+- `112.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `115.png` large-text: Settings › Privacy and security › What this app sent. 4 addresses this month
+- `113.png` large-text: Settings › Privacy and security › What this app sent. 4 addresses this month
   - What this app sent. 4 addresses this month: opened What this app sent
-- `116.png` large-text: Settings › Privacy and security › Share privately (switched)
+- `114.png` large-text: Settings › Privacy and security › Share privately (switched)
   - Share privately: switched on, then back
-- `117.png` large-text: Settings › Privacy and security › Plain file names (switched)
+- `115.png` large-text: Settings › Privacy and security › Plain file names (switched)
   - Plain file names: switched on, then back
-- `118.png` large-text: Settings › Help
+- `116.png` large-text: Settings › Help
   - Help: opened Help
   - Where do the stories come from?: did nothing on screen
   - How do I add a site that has no feed?: did nothing on screen
@@ -267,12 +265,12 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `119.png` large-text: Settings › About
+- `117.png` large-text: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: did nothing on screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: opened another app or Android's own screen
+  - Privacy: did nothing on screen
   - Plenty Software: opened another app or Android's own screen

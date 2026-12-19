@@ -1,15 +1,17 @@
-# screens-rust-large-text: failure
+# screens-rust-large-text: success
 
-- commit: 4e3c5a5a03bee437329cad2264aefa43dd53acaa
+- commit: d0bd86d856aecfefb722f7bd37db8e60cb15e5bb
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/50375261712
-- time: 2026-12-19T01:14:51Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/50430764454
+- time: 2026-12-19T03:23:54Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: large-text: Settings › Recycle bin
+walk: large-text: Settings › Recycle bin › Use the recycle bin
 walk: large-text: Settings › Feeds and updates
 walk: large-text: Settings › Feeds and updates › Check for new stories, Every hour
 walk: large-text: Settings › Feeds and updates › Only on Wi-Fi
@@ -127,7 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-119 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. large-text: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 004.png)
+117 screenshots, 0 problems: out/report.md
 ```
