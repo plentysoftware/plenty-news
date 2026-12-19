@@ -1,6 +1,7 @@
 # Plenty News: status
 
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
+- **On Plenty Core 0.33.0 (19 Dec):** submodule at v0.33.0 (b75dbcd). Join through Core's one flow (links opened from outside too); Help and Send feedback pages; the privacy round; ChoiceDialog; the story beside the list on wide screens (its own ⋮). Household check added: **green at 4e3c5a5 (50375261792)**, Build 50375261810 green; Plenty Connect's page uses the family's own line (News' shorter one left Join Plenty Connect as a sliver at the page's foot at large text, where the check's tap missed it). Runs: **all green at d0bd86d** (Build 50430764402, Screens 50430764454, Household 50430764392). Ready to release; the push to `main` is Declan's call (the permission check refused it, 19 Dec).
 - **Paused (18 Dec, heat):** 3cc93ac: Build 50246225244 green; Screens 50246225238 was queued. Next: watch it to the end.
 - **Version** 0.22.0, VERSION_CODE 11 (APKs 111, 112, 113). Submodule at Core `origin/main` 43bf3ad (0.32.0's content;
   `rust` was on 0.31.1, `main` still fetches `screens.py` from Core's `screens-tool` branch until this release reaches
