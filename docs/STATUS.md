@@ -1,5 +1,13 @@
 # Plenty News: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-news/releases/tag/v0.22.0 (pre-release, beta), from `main` ab48b6d, Release run 50441516761.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50443733373 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50446206769 green; plentysoftware.org/apps/news/ shows 0.22.0.
+- **Old releases:** none deleted (0.1.0 is the only older one, kept as the fallback). Tags kept.
+
 ## 0.22.0 ready (18 Dec 2026, the alignment round): on Plenty Core 0.32.0, not released (the main session releases)
 - **On Plenty Core 0.33.0 (19 Dec):** submodule at v0.33.0 (b75dbcd). Join through Core's one flow (links opened from outside too); Help and Send feedback pages; the privacy round; ChoiceDialog; the story beside the list on wide screens (its own ⋮). Household check added: **green at 4e3c5a5 (50375261792)**, Build 50375261810 green; Plenty Connect's page uses the family's own line (News' shorter one left Join Plenty Connect as a sliver at the page's foot at large text, where the check's tap missed it). Runs: **all green at d0bd86d** (Build 50430764402, Screens 50430764454, Household 50430764392). Ready to release; the push to `main` is Declan's call (the permission check refused it, 19 Dec).
 - **Paused (18 Dec, heat):** 3cc93ac: Build 50246225244 green; Screens 50246225238 was queued. Next: watch it to the end.
