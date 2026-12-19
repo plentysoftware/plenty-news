@@ -3,19 +3,13 @@
 - commit: 4e3c5a5a03bee437329cad2264aefa43dd53acaa
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-news/actions/runs/50375261712
-- time: 2026-12-18T22:37:34Z
+- time: 2026-12-19T01:14:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Your data › What's stored
-walk: large-text: Settings › Backups
-walk: large-text: Settings › Backups › Backup folder, Not chosen
-walk: large-text: Settings › Backups › Back up now, 12 minutes ago
-walk: large-text: Settings › Recycle bin
-walk: large-text: Settings › Recycle bin › Use the recycle bin
 walk: large-text: Settings › Feeds and updates
 walk: large-text: Settings › Feeds and updates › Check for new stories, Every hour
 walk: large-text: Settings › Feeds and updates › Only on Wi-Fi
@@ -98,7 +92,7 @@ walk: large-text: Settings › Language and region › Format › Temperature, R
 walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
 walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
@@ -126,8 +120,14 @@ walk: large-text: Settings › Help › How do I keep my things safe?
 walk: large-text: Settings › Help › How do I get updates?
 walk: large-text: Settings › Help › More help on the web
 walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-117 screenshots, 1 problems: out/report.md
+119 screenshots, 1 problems: out/report.md
 Every problem found (1, each printed as PROBLEM when found):
   1. large-text: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 004.png)
 ```
