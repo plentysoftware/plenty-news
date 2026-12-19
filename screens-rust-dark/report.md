@@ -30,7 +30,7 @@ The app's language: en-AU.
 - `013.png` dark: Settings › Plenty Connect › Feeds and folders (switched)
   - Feeds and folders: switched on, then back
 - `014.png` dark: Settings › Plenty Connect › What you've read and where you're up to (switched)
-  - What you've read and where you're up to: switched on, then back
+  - What you've read and where you're up to: switched (no change shown), then back
 - `015.png` dark: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
   - Liked and saved stories. With their full text, to read on any device: switched on, then back
 - `016.png` dark: Settings › Plenty Connect › Liked and saved stories (switched)
@@ -63,7 +63,7 @@ The app's language: en-AU.
 - `026.png` dark: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-  - Back up now, 10 minutes ago: opened another app or Android's own screen
+  - Back up now, 11 minutes ago: opened another app or Android's own screen
 - `027.png` dark: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
 - `028.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
@@ -109,7 +109,7 @@ The app's language: en-AU.
 - `047.png` dark: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
 - `048.png` dark: Settings › Reading › Swipe sideways in a story for the next one (switched)
-  - Swipe sideways in a story for the next one: switched on, then back
+  - Swipe sideways in a story for the next one: switched (no change shown), then back
 - `049.png` dark: Settings › Today
   - Today: opened Today
 - `050.png` dark: Settings › Today › Show as, Cards with pictures (over the page)
@@ -216,8 +216,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `098.png` dark: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `099.png` dark: Settings › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
+- `099.png` dark: Settings › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
 - `100.png` dark: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `101.png` dark: Settings › Format › First day of the week, Region default: Monday (over the page)
