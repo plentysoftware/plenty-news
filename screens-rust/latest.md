@@ -1,25 +1,15 @@
 # screens-rust: success
 
-- commit: 4e3c5a5a03bee437329cad2264aefa43dd53acaa
+- commit: d0bd86d856aecfefb722f7bd37db8e60cb15e5bb
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/50375261712
-- time: 2026-12-18T22:39:58Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/50430764454
+- time: 2026-12-19T03:13:46Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: normal: Settings › Your data
-walk: normal: Settings › Your data › Choose what to export
-walk: normal: Settings › Your data › Choose what to import
-walk: normal: Settings › Your data › Transfer between devices
-walk: normal: Settings › Your data › Transfer between devices › Save to a folder
-walk: normal: Settings › Your data › Transfer between devices › Share
-walk: normal: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: normal: Settings › Your data › Transfer between devices › From a file
-walk: normal: Settings › Your data › Bring in feeds (OPML)
 walk: normal: Settings › Your data › Export feeds (OPML)
 walk: normal: Settings › Your data › What's stored
 walk: normal: Settings › Backups
@@ -105,7 +95,7 @@ walk: normal: Settings › Format › Temperature, Region default: Celsius (°C)
 walk: normal: Settings › Format › Currency, Region default: AUD
 walk: normal: Settings › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Format › Date format, Region default: 19/12/2026
 walk: normal: Settings › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Privacy and security
@@ -121,6 +111,16 @@ walk: normal: Settings › Privacy and security › What this app sent. 4 addres
 walk: normal: Settings › Privacy and security › Share privately
 walk: normal: Settings › Privacy and security › Plain file names
 walk: normal: Settings › Help
+walk: normal: Settings › Help › Where do the stories come from?
+walk: normal: Settings › Help › How do I add a site that has no feed?
+walk: normal: Settings › Help › Can News read a story out loud?
+walk: normal: Settings › Help › How do I keep stories for later?
+walk: normal: Settings › Help › How do I move my feeds from another reader?
+walk: normal: Settings › Help › Is it really free? What's the catch?
+walk: normal: Settings › Help › Do I need a server or an account?
+walk: normal: Settings › Help › How do I keep my things safe?
+walk: normal: Settings › Help › How do I get updates?
+walk: normal: Settings › Help › More help on the web
 walk: normal: Settings › About
 walk: normal: Settings › About › App version, 0.22.0
 walk: normal: Settings › About › Core version, 0.33.0
