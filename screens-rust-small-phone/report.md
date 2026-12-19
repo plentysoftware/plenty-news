@@ -109,7 +109,7 @@ The app's language: en-AU.
 - `047.png` small-phone: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
 - `048.png` small-phone: Settings › Reading › Swipe sideways in a story for the next one (switched)
-  - Swipe sideways in a story for the next one: switched on, then back
+  - Swipe sideways in a story for the next one: switched (no change shown), then back
 - `049.png` small-phone: Settings › Today
   - Today: opened Today
 - `050.png` small-phone: Settings › Today › Show as, Cards with pictures (over the page)
@@ -223,8 +223,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `101.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `102.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
-  - Date format, Region default: 18/12/2026: opened a dialog
+- `102.png` small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
 - `103.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `104.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
