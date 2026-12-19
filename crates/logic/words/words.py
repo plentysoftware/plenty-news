@@ -249,7 +249,6 @@ W = {
 "nw_send_settings": "Settings",
 "nw_send_settings_line": "Feed logins never leave this phone",
 "nw_stays_here": "Stays on this phone, never sent: Only on Wi-Fi, Only while charging, feed logins and your backup folder.",
-"nw_connect_line": "Keep News in step on all your devices, through your own server",
 "nw_backups_desc": "A backup a day, the newest 7 kept. Saved stories' text is in every backup; stories only cached aren't.",
 "nw_picked_folder": "The folder you picked",
 "nw_restored": "Brought back %1$s records",
