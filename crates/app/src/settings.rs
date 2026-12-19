@@ -553,7 +553,9 @@ pub fn connect_page(st: &Ui, phone: &dyn AppPhone) -> Page {
         _ => Encrypted::No,
     };
     let mut p = plenty_ui::settings::connect(&Connect {
-        description: Some(w("nw_connect_line")),
+        // the family's own line, as every app has (News' shorter one left Join Plenty Connect as a sliver at the foot of
+        // the page at large text, where a tap missed it; 19 Dec 2026)
+        description: None,
         note: None,
         joined,
         needs_rejoin: c.as_ref().is_some_and(|c| c.needs_rejoin()),
