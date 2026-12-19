@@ -1,15 +1,26 @@
 # screens-rust-tablet: success
 
-- commit: 4e3c5a5a03bee437329cad2264aefa43dd53acaa
+- commit: d0bd86d856aecfefb722f7bd37db8e60cb15e5bb
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/50375261712
-- time: 2026-12-18T22:37:56Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/50430764454
+- time: 2026-12-19T03:04:40Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: tablet: Settings › Your data › Choose what to export
+walk: tablet: Settings › Your data › Choose what to import
+walk: tablet: Settings › Your data › Transfer between devices
+walk: tablet: Settings › Your data › Transfer between devices › Save to a folder
+walk: tablet: Settings › Your data › Transfer between devices › Share
+walk: tablet: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: tablet: Settings › Your data › Transfer between devices › From a file
+walk: tablet: Settings › Your data › Bring in feeds (OPML)
+walk: tablet: Settings › Your data › Export feeds (OPML)
+walk: tablet: Settings › Your data › What's stored
+walk: tablet: Settings › Backups
 walk: tablet: Settings › Backups › Backup folder, Not chosen
 walk: tablet: Settings › Backups › Back up now, 9 minutes ago
 walk: tablet: Settings › Recycle bin
@@ -94,22 +105,11 @@ walk: tablet: Settings › Language and region › Format › Temperature, Regio
 walk: tablet: Settings › Language and region › Format › Currency, Region default: AUD
 walk: tablet: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: tablet: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: tablet: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: tablet: Settings › Format
 walk: tablet: Settings › Privacy and security
-walk: tablet: Settings › Privacy and security › App lock, Off
-walk: tablet: Settings › Privacy and security › Hide from screenshots
-walk: tablet: Settings › Privacy and security › Pages for the full story
-walk: tablet: Settings › Privacy and security › Pictures in stories
-walk: tablet: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this
-walk: tablet: Settings › Privacy and security › Feeds without a locked connection
-walk: tablet: Settings › Privacy and security › Offline mode
-walk: tablet: Settings › Privacy and security › Use a proxy or Tor, Off
-walk: tablet: Settings › Privacy and security › What this app sent. 4 addresses this month
-walk: tablet: Settings › Privacy and security › Share privately
-walk: tablet: Settings › Privacy and security › Plain file names
 walk: tablet: Settings › Help
 walk: tablet: Settings › Help › Where do the stories come from?
 walk: tablet: Settings › Help › How do I add a site that has no feed?
@@ -129,5 +129,5 @@ walk: tablet: Settings › About › What's new
 walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: tablet: Settings › About › Privacy
 walk: tablet: Settings › Plenty Software
-119 screenshots, 0 problems: out/report.md
+107 screenshots, 0 problems: out/report.md
 ```

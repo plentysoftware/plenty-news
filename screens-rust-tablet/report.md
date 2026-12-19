@@ -221,39 +221,16 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `101.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `102.png` tablet: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `102.png` tablet: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (a list of 9)
+  - Date format, Region default: 19/12/2026: opened a list of 9 choices
 - `103.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `104.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
 - `105.png` tablet: Settings › Format
   - Format: opened Format
-- `106.png` tablet: Settings › Privacy and security
-  - Privacy and security: opened Privacy and security
-- `107.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
-  - App lock, Off: opened a list of 16 choices
-- `108.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
-  - Hide from screenshots: switched on, then back
-- `109.png` tablet: Settings › Privacy and security › Pages for the full story (switched)
-  - Pages for the full story: switched on, then back
-- `110.png` tablet: Settings › Privacy and security › Pictures in stories (switched)
-  - Pictures in stories: switched on, then back
-- `111.png` tablet: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this (switched)
-  - Feeds without a locked connection. 0 of your feeds are like this: switched on, then back
-- `112.png` tablet: Settings › Privacy and security › Feeds without a locked connection (switched)
-  - Feeds without a locked connection: switched on, then back
-- `113.png` tablet: Settings › Privacy and security › Offline mode (switched)
-  - Offline mode: switched on, then back
-- `114.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
-  - Use a proxy or Tor, Off: opened a dialog
-- `115.png` tablet: Settings › Privacy and security › What this app sent. 4 addresses this month
-  - What this app sent. 4 addresses this month: opened What this app sent
-- `116.png` tablet: Settings › Privacy and security › Share privately (switched)
-  - Share privately: switched on, then back
-- `117.png` tablet: Settings › Privacy and security › Plain file names (switched)
-  - Plain file names: switched on, then back
-- `118.png` tablet: Settings › Help
+  - Privacy and security: did nothing on screen
+- `106.png` tablet: Settings › Help
   - Help: opened Help
   - Where do the stories come from?: did nothing on screen
   - How do I add a site that has no feed?: did nothing on screen
@@ -265,7 +242,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `119.png` tablet: Settings › About
+- `107.png` tablet: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen
