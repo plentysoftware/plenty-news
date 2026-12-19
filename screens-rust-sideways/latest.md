@@ -1,15 +1,22 @@
 # screens-rust-sideways: success
 
-- commit: 4e3c5a5a03bee437329cad2264aefa43dd53acaa
+- commit: d0bd86d856aecfefb722f7bd37db8e60cb15e5bb
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/50375261712
-- time: 2026-12-18T22:05:35Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/50430764454
+- time: 2026-12-19T03:05:12Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 35s
+63 actionable tasks: 63 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+made-up person seeded and screenshots allowed (files/rust: 2 files)
 walk: sideways: Settings › Plenty Connect
 walk: sideways: Settings › Plenty Connect › Join Plenty Connect
 walk: sideways: Settings › Plenty Connect › Feeds and folders
@@ -25,12 +32,16 @@ walk: sideways: Settings › Your data
 walk: sideways: Settings › Your data › Choose what to export
 walk: sideways: Settings › Your data › Choose what to import
 walk: sideways: Settings › Your data › Transfer between devices
+walk: sideways: Settings › Your data › Transfer between devices › Save to a folder
+walk: sideways: Settings › Your data › Transfer between devices › Share
+walk: sideways: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: sideways: Settings › Your data › Transfer between devices › From a file
 walk: sideways: Settings › Your data › Bring in feeds (OPML)
 walk: sideways: Settings › Your data › Export feeds (OPML)
 walk: sideways: Settings › Your data › What's stored
 walk: sideways: Settings › Backups
 walk: sideways: Settings › Backups › Backup folder, Not chosen
-walk: sideways: Settings › Backups › Back up now, 8 minutes ago
+walk: sideways: Settings › Backups › Back up now, 10 minutes ago
 walk: sideways: Settings › Recycle bin
 walk: sideways: Settings › Recycle bin › Use the recycle bin
 walk: sideways: Settings › Feeds and updates
@@ -69,17 +80,6 @@ walk: sideways: Settings › Permissions
 walk: sideways: Settings › Permissions › Notifications, Allowed
 walk: sideways: Settings › Permissions › App permissions
 walk: sideways: Settings › Make it yours
-walk: sideways: Settings › Make it yours › Add the Today widget
-walk: sideways: Settings › Make it yours › Add the unread widget
-walk: sideways: Settings › Make it yours › Widget style, Match the app
-walk: sideways: Settings › Make it yours › Theme, True black
-walk: sideways: Settings › Make it yours › App colour
-walk: sideways: Settings › Make it yours › Accent
-walk: sideways: Settings › Make it yours › Same colours in every Plenty app
-walk: sideways: Settings › Make it yours › Style, Plenty
-walk: sideways: Settings › Make it yours › Corners, Round
-walk: sideways: Settings › Make it yours › Spacing, Normal
-walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
 walk: sideways: Settings › Accessibility › Text size, Normal
 walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
@@ -105,7 +105,7 @@ walk: sideways: Settings › Language and region › Format › Temperature, Reg
 walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
 walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
 walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-93 screenshots, 0 problems: out/report.md
+86 screenshots, 0 problems: out/report.md
 ```
