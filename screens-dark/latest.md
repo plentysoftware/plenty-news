@@ -2,8 +2,8 @@
 
 - commit: 0c57379f565701cbf8645addbdc13ca9b3a5eee4
 - ref: main
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/52233179306
-- time: 2026-12-28T06:40:10Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/52526764240
+- time: 2026-12-29T14:00:51Z
 
 ## Errors
 ```
@@ -95,7 +95,7 @@ walk: dark: Settings › Format › Temperature, Region default: Celsius (°C)
 walk: dark: Settings › Format › Currency, Region default: AUD
 walk: dark: Settings › Format › Thousands marks, $1,234.00
 walk: dark: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: dark: Settings › Format › Date format, Region default: 28/12/2026
+walk: dark: Settings › Format › Date format, Region default: 29/12/2026
 walk: dark: Settings › Format › Time format, Region default: 12-hour
 walk: dark: Settings › Format › First day of the week, Region default: Monday
 walk: dark: Settings › Privacy and security

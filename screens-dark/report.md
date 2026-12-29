@@ -109,7 +109,7 @@ The app's language: en-AU.
 - `047.png` dark: Settings › Reading › Double tap a story, Like (over the page)
   - Double tap a story, Like: opened a dialog
 - `048.png` dark: Settings › Reading › Swipe sideways in a story for the next one (switched)
-  - Swipe sideways in a story for the next one: switched (no change shown), then back
+  - Swipe sideways in a story for the next one: switched on, then back
 - `049.png` dark: Settings › Today
   - Today: opened Today
 - `050.png` dark: Settings › Today › Show as, Cards with pictures (over the page)
@@ -216,8 +216,8 @@ The app's language: en-AU.
   - Thousands marks, $1,234.00: opened a dialog
 - `098.png` dark: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `099.png` dark: Settings › Format › Date format, Region default: 28/12/2026 (over the page)
-  - Date format, Region default: 28/12/2026: opened a dialog
+- `099.png` dark: Settings › Format › Date format, Region default: 29/12/2026 (over the page)
+  - Date format, Region default: 29/12/2026: opened a dialog
 - `100.png` dark: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `101.png` dark: Settings › Format › First day of the week, Region default: Monday (over the page)
