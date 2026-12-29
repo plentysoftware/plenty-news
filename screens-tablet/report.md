@@ -171,66 +171,90 @@ The app's language: en-AU.
   - Corners, Round: opened a dialog
 - `077.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-  - Names under the tabs, Always: did nothing on screen
-- `078.png` tablet: Settings › Accessibility
+- `078.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `079.png` tablet: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `079.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+- `080.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `080.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `081.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `081.png` tablet: Settings › Accessibility › Bold text (switched)
+- `082.png` tablet: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `082.png` tablet: Settings › Accessibility › High contrast (switched)
+- `083.png` tablet: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `083.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `084.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `084.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+- `085.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `085.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+- `086.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `086.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `087.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `087.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+- `088.png` tablet: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `088.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `089.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `089.png` tablet: Settings › Accessibility › No swiping (switched)
+- `090.png` tablet: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `090.png` tablet: Settings › Accessibility › Less motion (switched)
+- `091.png` tablet: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `091.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `092.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `092.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+- `093.png` tablet: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `093.png` tablet: Settings › Language and region
+- `094.png` tablet: Settings › Language and region
   - Language and region: opened Language and region
-- `094.png` tablet: Settings › Language and region › Language, English (over the page)
+- `095.png` tablet: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `095.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
+- `096.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 13)
   - Region, As the phone: Australia: opened a list of 13 choices
-- `096.png` tablet: Settings › Language and region › Format
+- `097.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `097.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `098.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `098.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `099.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `099.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
+- `100.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 13)
   - Currency, Region default: AUD: opened a list of 13 choices
-- `100.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `101.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `101.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `102.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `102.png` tablet: Settings › Language and region › Format › Date format, Region default: 28/12/2026 (a list of 9)
-  - Date format, Region default: 28/12/2026: opened a list of 9 choices
-- `103.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `103.png` tablet: Settings › Language and region › Format › Date format, Region default: 29/12/2026 (a list of 9)
+  - Date format, Region default: 29/12/2026: opened a list of 9 choices
+- `104.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `104.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `105.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `105.png` tablet: Settings › Format
+- `106.png` tablet: Settings › Format
   - Format: opened Format
-  - Privacy and security: did nothing on screen
-- `106.png` tablet: Settings › Help
+- `107.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `108.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `109.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `110.png` tablet: Settings › Privacy and security › Pages for the full story (switched)
+  - Pages for the full story: switched on, then back
+- `111.png` tablet: Settings › Privacy and security › Pictures in stories (switched)
+  - Pictures in stories: switched on, then back
+- `112.png` tablet: Settings › Privacy and security › Feeds without a locked connection. 0 of your feeds are like this (switched)
+  - Feeds without a locked connection. 0 of your feeds are like this: switched on, then back
+- `113.png` tablet: Settings › Privacy and security › Feeds without a locked connection (switched)
+  - Feeds without a locked connection: switched on, then back
+- `114.png` tablet: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `115.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `116.png` tablet: Settings › Privacy and security › What this app sent. 4 addresses this month
+  - What this app sent. 4 addresses this month: opened What this app sent
+- `117.png` tablet: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `118.png` tablet: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `119.png` tablet: Settings › Help
   - Help: opened Help
   - Where do the stories come from?: did nothing on screen
   - How do I add a site that has no feed?: did nothing on screen
@@ -242,7 +266,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `107.png` tablet: Settings › About
+- `120.png` tablet: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen
