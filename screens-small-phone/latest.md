@@ -1,18 +1,15 @@
-# screens-small-phone: cancelled
+# screens-small-phone: success
 
 - commit: 0c57379f565701cbf8645addbdc13ca9b3a5eee4
 - ref: main
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/52233179306
-- time: 2026-12-28T06:45:58Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/52526764240
+- time: 2026-12-29T14:02:47Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: small-phone: Settings › Backups
-walk: small-phone: Settings › Backups › Backup folder, Not chosen
-walk: small-phone: Settings › Backups › Back up now, 11 minutes ago
 walk: small-phone: Settings › Recycle bin
 walk: small-phone: Settings › Recycle bin › Use the recycle bin
 walk: small-phone: Settings › Feeds and updates
@@ -97,7 +94,7 @@ walk: small-phone: Settings › Language and region › Format › Temperature, 
 walk: small-phone: Settings › Language and region › Format › Currency, Region default: AUD
 walk: small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: small-phone: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: small-phone: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Format
@@ -130,4 +127,7 @@ walk: small-phone: Settings › About › Core version, 0.33.0
 walk: small-phone: Settings › About › Made by, Plenty Software
 walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: small-phone: Settings › About › Privacy
+walk: small-phone: Settings › Plenty Software
+118 screenshots, 0 problems: out/report.md
 ```
