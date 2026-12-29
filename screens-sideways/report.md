@@ -32,7 +32,7 @@ The app's language: en-AU.
 - `013.png` sideways: Settings › Plenty Connect › Feeds and folders (switched)
   - Feeds and folders: switched on, then back
 - `014.png` sideways: Settings › Plenty Connect › What you've read and where you're up to (switched)
-  - What you've read and where you're up to: switched on, then back
+  - What you've read and where you're up to: switched (no change shown), then back
 - `015.png` sideways: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device (switched)
   - Liked and saved stories. With their full text, to read on any device: switched on, then back
 - `016.png` sideways: Settings › Plenty Connect › Liked and saved stories (switched)
@@ -60,131 +60,154 @@ The app's language: en-AU.
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
   - Back up now, 8 minutes ago: opened another app or Android's own screen
-  - Recycle bin: did nothing on screen
-- `025.png` sideways: Settings › Feeds and updates
+- `025.png` sideways: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `026.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `027.png` sideways: Settings › Feeds and updates
   - Feeds and updates: opened Feeds and updates
-- `026.png` sideways: Settings › Feeds and updates › Check for new stories, Every hour (over the page)
+- `028.png` sideways: Settings › Feeds and updates › Check for new stories, Every hour (over the page)
   - Check for new stories, Every hour: opened a dialog
-- `027.png` sideways: Settings › Feeds and updates › Only on Wi-Fi (switched)
+- `029.png` sideways: Settings › Feeds and updates › Only on Wi-Fi (switched)
   - Only on Wi-Fi: switched (no change shown), then back
-- `028.png` sideways: Settings › Feeds and updates › Only while charging (switched)
+- `030.png` sideways: Settings › Feeds and updates › Only while charging (switched)
   - Only while charging: switched on, then back
   - Get the full story, Only for feeds I choose: did nothing on screen
-- `029.png` sideways: Settings › Feeds and updates › Pictures, Always (over the page)
+- `031.png` sideways: Settings › Feeds and updates › Pictures, Always (over the page)
   - Pictures, Always: opened a dialog
-- `030.png` sideways: Settings › Feeds and updates › Mark as read when I scroll past (switched)
+- `032.png` sideways: Settings › Feeds and updates › Mark as read when I scroll past (switched)
   - Mark as read when I scroll past: switched (no change shown), then back
-- `031.png` sideways: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
+- `033.png` sideways: Settings › Feeds and updates › Show a story once when two feeds post it (switched)
   - Show a story once when two feeds post it: switched on, then back
-- `032.png` sideways: Settings › Feeds and updates › Hidden words
+- `034.png` sideways: Settings › Feeds and updates › Hidden words
   - Hidden words: opened Hidden words
-- `033.png` sideways: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
+- `035.png` sideways: Settings › Feeds and updates › Hidden words › Add a word or phrase (over the page)
   - Add a word or phrase: opened a dialog
-- `034.png` sideways: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
+- `036.png` sideways: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
   - See today's hidden stories, 0: opened Hidden today
   - Reading: did nothing on screen
-- `035.png` sideways: Settings › Today
+- `037.png` sideways: Settings › Today
   - Today: opened Today
-- `036.png` sideways: Settings › Today › Show as, Cards with pictures (over the page)
+- `038.png` sideways: Settings › Today › Show as, Cards with pictures (over the page)
   - Show as, Cards with pictures: opened a dialog
-- `037.png` sideways: Settings › Today › Big top story (switched)
+- `039.png` sideways: Settings › Today › Big top story (switched)
   - Big top story: switched on, then back
-- `038.png` sideways: Settings › Today › Sort, Newest first (over the page)
+- `040.png` sideways: Settings › Today › Sort, Newest first (over the page)
   - Sort, Newest first: opened a dialog
-- `039.png` sideways: Settings › Today › Folders shown as chips, All (over the page)
+- `041.png` sideways: Settings › Today › Folders shown as chips, All (over the page)
   - Folders shown as chips, All: opened a dialog
-- `040.png` sideways: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
+- `042.png` sideways: Settings › Today › Mark all as read button. The round button at the bottom of Today (switched)
   - Mark all as read button. The round button at the bottom of Today: switched (no change shown), then back
-- `041.png` sideways: Settings › Today › Mark all as read button (switched)
+- `043.png` sideways: Settings › Today › Mark all as read button (switched)
   - Mark all as read button: switched (no change shown), then back
-- `042.png` sideways: Settings › Clean-up
+- `044.png` sideways: Settings › Clean-up
   - Clean-up: opened Clean-up
-- `043.png` sideways: Settings › Clean-up › Keep read stories, 30 days (over the page)
+- `045.png` sideways: Settings › Clean-up › Keep read stories, 30 days (over the page)
   - Keep read stories, 30 days: opened a dialog
-- `044.png` sideways: Settings › Clean-up › Keep unread stories, 90 days (over the page)
+- `046.png` sideways: Settings › Clean-up › Keep unread stories, 90 days (over the page)
   - Keep unread stories, 90 days: opened a dialog
-- `045.png` sideways: Settings › Clean-up › Keep history, Same as read stories (over the page)
+- `047.png` sideways: Settings › Clean-up › Keep history, Same as read stories (over the page)
   - Keep history, Same as read stories: opened a dialog
-- `046.png` sideways: Settings › Clean-up › Space used, 1.6 MB (over the page)
-  - Space used, 1.6 MB: changed the page
-- `047.png` sideways: Settings › Notifications
+- `048.png` sideways: Settings › Clean-up › Space used, 2.3 MB (over the page)
+  - Space used, 2.3 MB: changed the page
+- `049.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `048.png` sideways: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
+- `050.png` sideways: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen. (switched)
   - New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.: switched on, then back
-- `049.png` sideways: Settings › Notifications › New stories from feeds you choose (switched)
+- `051.png` sideways: Settings › Notifications › New stories from feeds you choose (switched)
   - New stories from feeds you choose: switched on, then back
-- `050.png` sideways: Settings › Notifications › When, As they're posted (over the page)
+- `052.png` sideways: Settings › Notifications › When, As they're posted (over the page)
   - When, As they're posted: opened a dialog
-- `051.png` sideways: Settings › Notifications › Watch words
+- `053.png` sideways: Settings › Notifications › Watch words
   - Watch words: opened Watch words
-- `052.png` sideways: Settings › Notifications › Watch words › Add a word or phrase (over the page)
+- `054.png` sideways: Settings › Notifications › Watch words › Add a word or phrase (over the page)
   - Add a word or phrase: opened a dialog
-- `053.png` sideways: Settings › Notifications › Reading aloud (switched)
+- `055.png` sideways: Settings › Notifications › Reading aloud (switched)
   - Reading aloud: switched on, then back
   - Android's notification settings: opened another app or Android's own screen
-- `054.png` sideways: Settings › Permissions
+- `056.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed: opened another app or Android's own screen
   - App permissions: did nothing on screen
-  - Make it yours: did nothing on screen
-- `055.png` sideways: Settings › Accessibility
+- `057.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Today widget: opened another app or Android's own screen
+  - Add the unread widget: did nothing on screen
+- `058.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+  - Theme, True black: did nothing on screen
+- `059.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `060.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `061.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `062.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `063.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `064.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `065.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `066.png` sideways: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `056.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+- `067.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `057.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `068.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
-- `058.png` sideways: Settings › Accessibility › Bold text (switched)
+- `069.png` sideways: Settings › Accessibility › Bold text (switched)
   - Bold text: switched (no change shown), then back
-- `059.png` sideways: Settings › Accessibility › High contrast (switched)
+- `070.png` sideways: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `060.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `071.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `061.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+- `072.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `062.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+- `073.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `063.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `074.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `064.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+- `075.png` sideways: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `065.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `076.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `066.png` sideways: Settings › Accessibility › No swiping (switched)
+- `077.png` sideways: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `067.png` sideways: Settings › Accessibility › Less motion (switched)
+- `078.png` sideways: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `068.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `079.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `069.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+- `080.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: did nothing on screen
-- `070.png` sideways: Settings › Language and region
+- `081.png` sideways: Settings › Language and region
   - Language and region: opened Language and region
-- `071.png` sideways: Settings › Language and region › Language, English (over the page)
+- `082.png` sideways: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `072.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `083.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `073.png` sideways: Settings › Language and region › Format
+- `084.png` sideways: Settings › Language and region › Format
   - Format: opened Format
-- `074.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `085.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `075.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `086.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `076.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `087.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `077.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `088.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `078.png` sideways: Settings › Language and region › Format › Date format, Region default: 28/12/2026 (over the page)
-  - Date format, Region default: 28/12/2026: opened a dialog
-- `079.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `089.png` sideways: Settings › Language and region › Format › Date format, Region default: 29/12/2026 (over the page)
+  - Date format, Region default: 29/12/2026: opened a dialog
+- `090.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `080.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `091.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `081.png` sideways: Settings › Format
+- `092.png` sideways: Settings › Format
   - Format: opened Format
   - Privacy and security: did nothing on screen
-- `082.png` sideways: Settings › Help
+- `093.png` sideways: Settings › Help
   - Help: opened Help
   - Where do the stories come from?: did nothing on screen
   - How do I add a site that has no feed?: did nothing on screen
@@ -196,7 +219,7 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `083.png` sideways: Settings › About
+- `094.png` sideways: Settings › About
   - About: opened About
   - App version, 0.22.0: did nothing on screen
   - Core version, 0.33.0: did nothing on screen

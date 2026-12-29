@@ -2,26 +2,14 @@
 
 - commit: 0c57379f565701cbf8645addbdc13ca9b3a5eee4
 - ref: main
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/52233179306
-- time: 2026-12-28T06:38:11Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/52526764240
+- time: 2026-12-29T13:55:39Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-news/plenty-news/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 32s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-made-up person seeded and screenshots allowed (files/rust: 2 files)
 walk: sideways: Settings › Plenty Connect
 walk: sideways: Settings › Plenty Connect › Join Plenty Connect
 walk: sideways: Settings › Plenty Connect › Feeds and folders
@@ -44,6 +32,7 @@ walk: sideways: Settings › Backups
 walk: sideways: Settings › Backups › Backup folder, Not chosen
 walk: sideways: Settings › Backups › Back up now, 8 minutes ago
 walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Recycle bin › Use the recycle bin
 walk: sideways: Settings › Feeds and updates
 walk: sideways: Settings › Feeds and updates › Check for new stories, Every hour
 walk: sideways: Settings › Feeds and updates › Only on Wi-Fi
@@ -67,7 +56,7 @@ walk: sideways: Settings › Clean-up
 walk: sideways: Settings › Clean-up › Keep read stories, 30 days
 walk: sideways: Settings › Clean-up › Keep unread stories, 90 days
 walk: sideways: Settings › Clean-up › Keep history, Same as read stories
-walk: sideways: Settings › Clean-up › Space used, 1.6 MB
+walk: sideways: Settings › Clean-up › Space used, 2.3 MB
 walk: sideways: Settings › Notifications
 walk: sideways: Settings › Notifications › New stories from feeds you choose. 0 feeds chosen. Choose them in each feed's Change feed screen.
 walk: sideways: Settings › Notifications › New stories from feeds you choose
@@ -80,6 +69,17 @@ walk: sideways: Settings › Permissions
 walk: sideways: Settings › Permissions › Notifications, Allowed
 walk: sideways: Settings › Permissions › App permissions
 walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Make it yours › Add the Today widget
+walk: sideways: Settings › Make it yours › Add the unread widget
+walk: sideways: Settings › Make it yours › Widget style, Match the app
+walk: sideways: Settings › Make it yours › Theme, True black
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
 walk: sideways: Settings › Accessibility › Text size, Normal
 walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
@@ -105,7 +105,7 @@ walk: sideways: Settings › Language and region › Format › Temperature, Reg
 walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
 walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Format
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-83 screenshots, 0 problems: out/report.md
+94 screenshots, 0 problems: out/report.md
 ```
