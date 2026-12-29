@@ -1,39 +1,15 @@
-# screens-large-text: cancelled
+# screens-large-text: success
 
 - commit: 0c57379f565701cbf8645addbdc13ca9b3a5eee4
 - ref: main
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/52233179306
-- time: 2026-12-28T06:45:58Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/52526764240
+- time: 2026-12-29T14:11:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: large-text: Settings › Plenty Connect › Join Plenty Connect
-walk: large-text: Settings › Plenty Connect › Feeds and folders
-walk: large-text: Settings › Plenty Connect › What you've read and where you're up to
-walk: large-text: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device
-walk: large-text: Settings › Plenty Connect › Liked and saved stories
-walk: large-text: Settings › Plenty Connect › How Today looks
-walk: large-text: Settings › Plenty Connect › Settings
-walk: large-text: Settings › Other ways to sync
-walk: large-text: Settings › Other ways to sync › Sync with another device, Off
-walk: large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: large-text: Settings › Your data
-walk: large-text: Settings › Your data › Choose what to export
-walk: large-text: Settings › Your data › Choose what to import
-walk: large-text: Settings › Your data › Transfer between devices
-walk: large-text: Settings › Your data › Transfer between devices › Save to a folder
-walk: large-text: Settings › Your data › Transfer between devices › Share
-walk: large-text: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: large-text: Settings › Your data › Transfer between devices › From a file
-walk: large-text: Settings › Your data › Bring in feeds (OPML)
-walk: large-text: Settings › Your data › Export feeds (OPML)
-walk: large-text: Settings › Your data › What's stored
-walk: large-text: Settings › Backups
-walk: large-text: Settings › Backups › Backup folder, Not chosen
-walk: large-text: Settings › Backups › Back up now, 12 minutes ago
 walk: large-text: Settings › Recycle bin
 walk: large-text: Settings › Recycle bin › Use the recycle bin
 walk: large-text: Settings › Feeds and updates
@@ -45,6 +21,8 @@ walk: large-text: Settings › Feeds and updates › Pictures, Always
 walk: large-text: Settings › Feeds and updates › Mark as read when I scroll past
 walk: large-text: Settings › Feeds and updates › Show a story once when two feeds post it
 walk: large-text: Settings › Feeds and updates › Hidden words
+walk: large-text: Settings › Feeds and updates › Hidden words › Add a word or phrase
+walk: large-text: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
 walk: large-text: Settings › Reading
 walk: large-text: Settings › Reading › Text size, 110%
 walk: large-text: Settings › Reading › Font, Serif
@@ -116,7 +94,7 @@ walk: large-text: Settings › Language and region › Format › Temperature, R
 walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
 walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
 walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
-walk: large-text: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 29/12/2026
 walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
 walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
 walk: large-text: Settings › Format
@@ -130,4 +108,26 @@ walk: large-text: Settings › Privacy and security › Feeds without a locked c
 walk: large-text: Settings › Privacy and security › Offline mode
 walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
 walk: large-text: Settings › Privacy and security › What this app sent. 4 addresses this month
+walk: large-text: Settings › Privacy and security › Share privately
+walk: large-text: Settings › Privacy and security › Plain file names
+walk: large-text: Settings › Help
+walk: large-text: Settings › Help › Where do the stories come from?
+walk: large-text: Settings › Help › How do I add a site that has no feed?
+walk: large-text: Settings › Help › Can News read a story out loud?
+walk: large-text: Settings › Help › How do I keep stories for later?
+walk: large-text: Settings › Help › How do I move my feeds from another reader?
+walk: large-text: Settings › Help › Is it really free? What's the catch?
+walk: large-text: Settings › Help › Do I need a server or an account?
+walk: large-text: Settings › Help › How do I keep my things safe?
+walk: large-text: Settings › Help › How do I get updates?
+walk: large-text: Settings › Help › More help on the web
+walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
+walk: large-text: Settings › Plenty Software
+118 screenshots, 0 problems: out/report.md
 ```
