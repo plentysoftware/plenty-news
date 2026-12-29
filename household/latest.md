@@ -1,15 +1,32 @@
-# household: cancelled
+# household: success
 
 - commit: 0c57379f565701cbf8645addbdc13ca9b3a5eee4
 - ref: main
-- run: https://github.com/plentysoftware/plenty-news/actions/runs/52233179337
-- time: 2026-12-28T06:45:56Z
+- run: https://github.com/plentysoftware/plenty-news/actions/runs/52526771002
+- time: 2026-12-29T14:51:08Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Your data › Export feeds (OPML)
+walk: normal: Settings › Your data › What's stored
+walk: normal: Settings › Backups
+walk: normal: Settings › Backups › Backup folder, Not chosen
+walk: normal: Settings › Backups › Back up now, 10 minutes ago
+walk: normal: Settings › Recycle bin
+walk: normal: Settings › Recycle bin › Use the recycle bin
+walk: normal: Settings › Feeds and updates
+walk: normal: Settings › Feeds and updates › Check for new stories, Every hour
+walk: normal: Settings › Feeds and updates › Only on Wi-Fi
+walk: normal: Settings › Feeds and updates › Only while charging
+walk: normal: Settings › Feeds and updates › Get the full story, Only for feeds I choose
+walk: normal: Settings › Feeds and updates › Pictures, Always
+walk: normal: Settings › Feeds and updates › Mark as read when I scroll past
+walk: normal: Settings › Feeds and updates › Show a story once when two feeds post it
+walk: normal: Settings › Feeds and updates › Hidden words
+walk: normal: Settings › Feeds and updates › Hidden words › Add a word or phrase
 walk: normal: Settings › Feeds and updates › Hidden words › See today's hidden stories, 0
 walk: normal: Settings › Reading
 walk: normal: Settings › Reading › Text size, 110%
@@ -78,7 +95,7 @@ walk: normal: Settings › Format › Temperature, Region default: Celsius (°C)
 walk: normal: Settings › Format › Currency, Region default: AUD
 walk: normal: Settings › Format › Thousands marks, $1,234.00
 walk: normal: Settings › Format › Energy, Region default: Kilojoules (kJ)
-walk: normal: Settings › Format › Date format, Region default: 28/12/2026
+walk: normal: Settings › Format › Date format, Region default: 29/12/2026
 walk: normal: Settings › Format › Time format, Region default: 12-hour
 walk: normal: Settings › Format › First day of the week, Region default: Monday
 walk: normal: Settings › Privacy and security
@@ -112,22 +129,5 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-112 screenshots, 0 problems: out/report.md
-made-up person seeded and screenshots allowed (files/rust: 2 files)
-walk: normal: Settings › Plenty Connect
-walk: normal: Settings › Plenty Connect › Sync now
-walk: normal: Settings › Plenty Connect › Sync in the background, Every 15 minutes
-walk: normal: Settings › Plenty Connect › Encrypted link, On
-walk: normal: Settings › Plenty Connect › Feeds and folders
-walk: normal: Settings › Plenty Connect › What you've read and where you're up to
-walk: normal: Settings › Plenty Connect › Liked and saved stories. With their full text, to read on any device
-walk: normal: Settings › Plenty Connect › Liked and saved stories
-walk: normal: Settings › Plenty Connect › How Today looks
-walk: normal: Settings › Plenty Connect › Settings
-walk: normal: Settings › Other ways to sync
-walk: normal: Settings › Other ways to sync › Sync with another device, Off
-walk: normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: normal: Settings › Your data
-walk: normal: Settings › Your data › Choose what to export
-walk: normal: Settings › Your data › Choose what to import
+112 screenshots, 0 problems: out-reinstall/report.md
 ```
